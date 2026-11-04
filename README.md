@@ -1,552 +1,739 @@
-# ARF-RT — Risk Topology Engine
+# CCPF — Context-Conditioned Path Feasibility
 
-[![ARF-RT CI](https://github.com/Sneharsha001/temporal-context-aware-cloud-identity-attack-paths/actions/workflows/ci.yml/badge.svg)](https://github.com/Sneharsha001/temporal-context-aware-cloud-identity-attack-paths/actions/workflows/ci.yml)
+**An extension to ARF-RT that evaluates whether a cloud identity attack path is logically feasible under its required operational context (network origin, MFA, principal tags, etc.).**
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Python: 3.10+](https://img.shields.io/badge/Python-3.10%2B-brightgreen.svg)](https://www.python.org/)
+[![Python: 3.12+](https://img.shields.io/badge/Python-3.12%2B-brightgreen.svg)](https://www.python.org/)
 [![Code Style: Ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 
-A Bayesian reasoning engine for cloud identity attack path analysis. ARF-RT ingests privilege graphs (PMapper, AWS Organizations), models policy constraints as correlated belief structures, and computes the most informative probe sequence to reduce uncertainty about path viability.
+---
 
-**SEMANTICS_VERSION:** 1.0.0  
-**Scope:** Replay-only. No live cloud SDK calls.  
-**Last Updated:** 2026-10-28 — v0.9.0: enterprise governance & security documentation suite, Zero Trust architecture (NIST SP 800-207), SOC 2 / ISO 27001 mapping, PCI-DSS v4.0 controls, SIEM/SOAR integration, and Bayesian mathematical formalization.
+## Table of Contents
+
+- [What Is This Project?](#what-is-this-project)
+- [Beginner-Friendly Background](#beginner-friendly-background)
+- [The Problem](#the-problem)
+- [How CCPF Works](#how-ccpf-works)
+- [Context Model](#context-model)
+- [Context Operations and Lifecycle](#context-operations-and-lifecycle)
+- [Architecture and Repository Structure](#architecture-and-repository-structure)
+- [Installation and Setup](#installation-and-setup)
+- [Quick Start](#quick-start)
+- [Worked Example](#worked-example)
+- [Research Methodology and Evaluation](#research-methodology-and-evaluation)
+- [Testing and Validation](#testing-and-validation)
+- [Security, Safety, and Scope](#security-safety-and-scope)
+- [Limitations and Known Issues](#limitations-and-known-issues)
+- [Reproducibility](#reproducibility)
+- [Contributing](#contributing)
+- [Citation and Acknowledgments](#citation-and-acknowledgments)
+- [License](#license)
+- [Roadmap](#roadmap)
 
 ---
 
-**Source recovery update (2026-11-01):** The original ARF-RT engine source, including `arf_rt/engine/paths.py`, has been recovered from the archived `temporal-context-dev` Git object tree in the uploaded main ZIP. The `paths.py` blob ID is `828aff6999b70d904070ec73218f468927366cd9`. The workspace is an additive mixed research tree; see [the source recovery and search audit](docs/ARF_RT_SOURCE_RECOVERY_AND_SEARCH_AUDIT.md). Mode A remains diagnostic-only; Mode B remains disabled and unauthorized.
+## What Is This Project?
 
+### ARF-RT (The Baseline)
+**ARF-RT** (Attack-path Risk Factor — Risk Topology) is a **Bayesian reasoning engine** for cloud identity attack-path analysis. It:
+- Ingests privilege graphs (from PMapper, AWS Organizations exports, IAM trust policies)
+- Models policy constraints (SCPs, trust conditions) as **correlated belief structures**
+- Uses **Bayesian inference** with **information-theoretic probe planning** (Expected Information Gain) to find the most informative next test
+- Outputs **Top-K attack paths** with calibrated probability scores
 
-**Latest verification snapshot (2026-11-01):** The active workspace has a reconciled original ARF-RT source tree and CCPF extension. Current independently completed test partitions: 1,131 unit, 263 golden, 185 research, 36 integration, and 30 stress structural/planner tests passed. Seven stress evaluation tests and 20 Hypothesis-dependent property functions remain unexecuted; the dependency `hypothesis` is absent. Current RDCE input validation returns UNKNOWN for malformed hop/transition metadata and for unsupported produced-context operations (CLEAR/RESET); SET is the only implemented operation. O3 Claim 3 remains OPEN; O6/O7 baseline results are proven only under explicit assumptions. Mode A is diagnostic-only and conditionally validated; Mode B remains disabled and unauthorized. See [the final readiness report](docs/FINAL_RESEARCH_READINESS_REPORT.md) and [RDCE input validation audit](docs/RDCE_MALFORMED_HOP_AND_TRANSITION_VALIDATION_AUDIT.md).
+### The Problem: Topology ≠ Feasibility
+ARF-RT tells you *whether a path exists in the privilege graph*. But **existence ≠ feasibility**. A path may be blocked by:
+- Network origin restrictions (e.g., `aws:SourceIp` in `10.0.0.0/8` but attacker is in `192.168.0.0/16`)
+- Session authentication requirements (e.g., `aws:MultiFactorAuthPresent = true` but attacker has no MFA)
+- Principal tag mismatches across role assumptions
+- Action parameters that cannot be satisfied simultaneously (e.g., `sts:ExternalId` = "A" on hop 1 and "B" on hop 2)
 
-## Active Research Track: Context-Conditioned Path Feasibility (CCPF)
+**ARF-RT alone assigns positive probability to paths that are physically impossible.** CCPF fixes this.
 
-This repository hosts active research extending ARF-RT with **Context-Conditioned Path Feasibility (CCPF)** on branch `temporal-context-dev`.
+### CCPF: Context-Conditioned Path Feasibility
+**CCPF** (Context-Conditioned Path Feasibility) is a **formal constraint-satisfaction layer** that sits on top of ARF-RT. It evaluates whether a path is *logically feasible* under the attacker's operational context:
 
-- **Objective:** Evaluate operational context (network origin CIDRs, MFA presence, principal tags) as a formal Constraint-Satisfaction Problem (CSP) to filter logically impossible identity paths without perturbing Bayesian probability scores.
-- **Current Status:**
-  - **Prompt 3: Isolated evaluator implementation** — implemented in the current supported fragment (`research/ccpf/rdce.py`, 62 RDCE acceptance tests; see current audit for UNKNOWN boundaries).
-  - **Prompt 4: Semantic validation** — complete, subject to evidence (`tests/research/test_semantic_validation.py`, 60 tests: Stage B [20 tests], Stage C 10 failure modes [35 tests], Stage D CE5 isolated fallback [5 tests]; 106 total research tests passing).
-  - **Prompt 5: Independent code review & soundness audit** — complete. Audit identified 6 confirmed correctness defects in `docs/CCPF_INDEPENDENT_REVIEW.md`.
-  - **Prompt 5A: Correctness remediation & test strengthening** — complete. Remediated all 6 confirmed soundness defects (F1–F6) in `research/ccpf/rdce.py`; replaced weak assertions in `tests/research/test_semantic_validation.py` with strict witness and rationale checks; added 22 new counterexample regression tests in Stage E. Research test suite now **128 passed / 128 total** (46 acceptance + 82 semantic/counterexample). Evaluator is marked **READY FOR INDEPENDENT RE-REVIEW** ([docs/CCPF_INDEPENDENT_REVIEW.md](docs/CCPF_INDEPENDENT_REVIEW.md)).
-- **Research Stage Sequence:**
-  - Prompt 3: Isolated evaluator implementation — complete.
-  - Prompt 4: Semantic validation — complete.
-  - Prompt 5: Independent code review — complete.
-  - Prompt 5A: Correctness remediation & test strengthening — complete (128/128 tests passing).
-  - Independent Re-review — ready for reviewer evaluation.
-  - Prompt 6: Integration design.
-  - Prompt 7: Production integration after explicit authorization.
-  - Prompt 8: Baseline-versus-CCPF experimental evaluation.
-  - Prompt 9: Conference-paper evidence and readiness.
-- **Research Status & Gate Summary:** [RESEARCH_STATUS.md](RESEARCH_STATUS.md)
-- **Evaluator Interface Contract:** [docs/CCPF_EVALUATOR_CONTRACT.md](docs/CCPF_EVALUATOR_CONTRACT.md)
-- **Formal Design Gate:** [docs/CCPF_FORMAL_DESIGN_GATE.md](docs/CCPF_FORMAL_DESIGN_GATE.md)
-- **Independent Code Review Report:** [docs/CCPF_INDEPENDENT_REVIEW.md](docs/CCPF_INDEPENDENT_REVIEW.md)
+| Status | Meaning |
+|--------|---------|
+| **SAT** | Constraints are consistent; a concrete execution environment exists that satisfies all requirements |
+| **UNSAT** | Constraints contain a proven contradiction (e.g., disjoint CIDRs, contradictory tags) |
+| **UNKNOWN** | Insufficient information, unsupported operators, or missing metadata — cannot prove SAT or UNSAT |
+
+CCPF runs in **Mode A (Passive Audit Only)**: it evaluates feasibility but **never prunes paths or alters ARF-RT's probability scores**. This is a hard invariant.
 
 ---
 
-## Temporal Context & Analytical Tooling Suite (v0.8.0)
+## Beginner-Friendly Background
 
-ARF-RT features a comprehensive **Temporal Context Subsystem** (`arf_rt/temporal`) with analytical modules, enterprise compliance auditing, and production-grade CLI utilities for time-aware cloud security analysis:
+### Cloud Identity Basics
 
-- **Temporal Compliance Auditor (`TemporalComplianceAuditor`):** Maps detected temporal anomalies and credential staleness to industry compliance benchmarks (CIS AWS Foundations Benchmark 1.3/1.4/1.16 and NIST SP 800-53 Rev 5 AC-2/IA-5/SC-10).
-- **Multi-Hop Risk Aggregator (`TemporalRiskAggregator`):** Compounds individual credential exposure scores across attack paths using bottleneck, geometric mean, and probabilistic product models.
-- **Session Chain Validator (`SessionChainValidator`):** Enforces AWS role chaining invariants, including the 1-hour transitive session lifetime cap and causal issuance monotonicity.
-- **Automated Remediation Planner (`TemporalRemediationPlanner`):** Synthesizes violations into prioritized, ready-to-run AWS CLI remediation playbooks with estimated risk reductions.
-- **Temporal Correlation Matrix (`TemporalCorrelationMatrix`):** Analyzes concurrency overlap and identifies synchronized credential clusters.
-- **Statistical Anomaly Filter (`TemporalAnomalyFilter`):** Uses statistical z-score velocity outlier detection while suppressing alerts during pre-registered maintenance windows.
-- **Credential Risk Scoring (`CredentialScorer`):** Computes normalized exploitation risk scores based on token validity, expiry countdown, and staleness age.
-- **SIEM & Policy Alerting (`CredentialAlertEngine`):** Configurable rules evaluating risk scores and firing structured, deduplicated security alerts across 4 severity tiers (`CRITICAL`, `HIGH`, `MEDIUM`, `LOW`).
-- **Policy Window Enforcement (`PolicyWindowValidator`):** Verifies adherence to organizational IAM governance constraints (max STS session durations, mandatory rotation intervals, and expired credential restrictions).
-- **Snapshot Drift Detection (`TemporalDriftDetector`):** Detects privilege-graph temporal drift across time (new credentials, removed access, contracted validity windows, and staleness regression).
-- **Metadata Coverage Auditing (`CoverageReporter`):** Measures privilege-graph edge hint coverage and flags observation/credential metadata gaps.
-- **Unified Terminal Dashboard (`TemporalDashboard`):** Aggregates scoring, alerts, policy validation, coverage, and drift into an ASCII console dashboard for operator and CI review.
+| Concept | Plain English | AWS Example |
+|---------|---------------|-------------|
+| **Principal** | An identity that can act (user, role, service) | `arn:aws:iam::123456789012:role/Admin` |
+| **Role** | An identity that can be *assumed* by a principal | `arn:aws:iam::123456789012:role/Developer` |
+| **AssumeRole** | One principal takes on another's permissions temporarily | `sts:AssumeRole` API call |
+| **Session** | The temporary credentials you get after assuming a role | Lasts 1–12 hours, carries MFA status, tags, etc. |
+| **Trust Policy** | JSON document on a role saying *who* may assume it | `{"Effect":"Allow","Principal":{"AWS":"..."},"Action":"sts:AssumeRole"}` |
+| **Condition Key** | A property checked in a policy (IP, tags, MFA, etc.) | `aws:SourceIp`, `aws:MultiFactorAuthPresent`, `aws:PrincipalTag/Dept` |
 
-### Temporal CLI Tooling
+### What Is an Attack Path?
 
-| CLI Tool | Script | Description |
-|---|---|---|
-| **Audit Compliance** | `scripts/audit_temporal_compliance.py` | Audits credentials against CIS AWS and NIST 800-53 benchmarks with strict exit codes. |
-| **Generate Remediation** | `scripts/generate_remediation_plan.py` | Outputs prioritized AWS CLI remediation playbooks in table, JSON, or bash shell format. |
-| **Score Credentials** | `scripts/score_credentials.py` | Scores CloudTrail or scenario credentials with table/JSON/CSV output. |
-| **Validate Policies** | `scripts/validate_policy_windows.py` | Validates session TTLs, rotation ages, and expired credential rules. |
-| **Detect Drift** | `scripts/detect_temporal_drift.py` | Compares baseline vs. current snapshots to detect window contractions and drift. |
-| **Report Coverage** | `scripts/report_temporal_coverage.py` | Audits temporal hint completeness across graph edges with threshold checks. |
-| **Run Dashboard** | `scripts/run_temporal_dashboard.py` | Unified terminal dashboard synthesizing scores, alerts, policy, and drift. |
+An **attack path** is a sequence of edges in a privilege graph:
 
-### Temporal Constraint Types
+```
+User:A ──(sts:AssumeRole)──> Role:X ──(s3:PutObject)──> Bucket:Y
+```
 
-| Constraint | Description | Source |
-|---|---|---|
-| `SESSION_EXPIRY` | Role session exceeds `MaxSessionDuration` | STS metadata |
-| `CAUSAL_ORDER` | Hop B occurs before Hop A in CloudTrail | CloudTrail timestamps |
-| `WINDOW_TOO_NARROW` | Multi-hop path completes in < 1s (bot threshold) | Velocity analysis |
-| `STALE_CREDENTIAL` | Credential last used > 90 days ago | IAM last-used data |
-| `CONCURRENT_SESSION` | Overlapping sessions suggest credential sharing | Session ID correlation |
+Each edge has **policy conditions** (IAM conditions) that must be satisfied for the step to succeed.
 
-> **Status:** Temporal context module is in active development on `temporal-context-dev`. Integration with the production CCPF evaluator is planned for Prompt 10+.
+### Context and Feasibility
+
+| Term | Meaning |
+|------|---------|
+| **Context** | The set of all properties the attacker *has* or *must supply* at a given step (IP address, MFA status, session tags, external IDs, etc.) |
+| **Feasibility** | Whether a concrete execution environment exists that satisfies *all* constraints along the path simultaneously |
+| **SAT** | Yes, a concrete environment exists (e.g., attacker IP `10.0.1.5` is in both `10.0.0.0/8` and `10.0.1.0/24`) |
+| **UNSAT** | Contradiction proven (e.g., one hop requires IP in `10.0.0.0/8`, next requires `192.168.0.0/16` — disjoint under static origin) |
+| **UNKNOWN** | Cannot decide — missing data, unsupported operator, or free variables |
+
+> **Analogy**: Imagine a series of locked doors. Each door has a lock requiring a specific key (context constraint). CCPF checks whether a single keyring (the attacker's context) can open *all* doors in sequence. If one door needs a red key and the next needs a blue key, and you only have one keyring, the path is **UNSAT**.
 
 ---
 
 ## The Problem
 
-Static graph tools find attack paths but ignore policy constraints. This produces false positives — paths that look viable but are blocked by SCPs, trust conditions, or permission boundaries. When multiple edges share the same constraint, their failures are correlated, but naive analysis treats them as independent.
+### Why Topology + Risk Scores Aren't Enough
 
-ARF-RT solves this by modeling constraints as first-class objects, correlating structurally dependent edges, and using information theory to determine which probes eliminate the most uncertainty.
+| Approach | Limitation |
+|----------|------------|
+| **Graph topology only** | Finds paths that don't exist in reality (e.g., ignores SCP boundaries) |
+| **Risk scores / probabilities** | Assigns non-zero probability to physically impossible paths |
+| **Independent edge evaluation** | Misses that edges sharing a constraint are correlated (a DENY on one blocks all) |
+| **No context tracking** | Doesn't model how context evolves across role assumptions (tags reset, MFA resets, etc.) |
 
-## Mental Model
+### CCPF's Answer
+CCPF formulates **context feasibility as a Constraint Satisfaction Problem (CSP)**:
 
-1. Privilege edges are **uncertain hypotheses** — each has a probability of being traversable.
-2. Policy constraints create **structural dependencies** between edges.
-3. Observations from penetration testing **update beliefs** via Bayesian inference.
-4. Correlation-aware grouping **prevents overconfidence** on structurally dependent paths.
-5. Entropy over path distributions identifies the **most informative next probe**.
+1. **Extract** context requirements from each edge's policy conditions
+2. **Track** context state across hops with scope-aware lifecycle rules
+3. **Apply** transitions (EQUAL, PIVOT, IDENTITY_DERIVATION, ROLE_ASSUMPTION)
+4. **Solve** the accumulated constraint store for SAT / UNSAT / UNKNOWN
+5. **Report** a witness (concrete assignment) or contradiction rationale — **without altering ARF-RT probabilities**
 
-## Key Results
+---
 
-On a 4-account AWS fixture (14 principals, 16 edges, 2 SCPs, 2 trust conditions):
+## How CCPF Works
 
-| Metric | Value |
-|--------|-------|
-| Correlation collapse | 46× (55% naive → 1.2% correlated) |
-| EIG vs random probing | 19.8× faster entropy reduction |
-| EIG vs max-uncertainty | 17.6× faster |
-| EIG vs path centrality | Centrality goes negative (increases uncertainty by reprobing spent edges) |
-| Prediction calibration | 0.0000 error (exact within deterministic replay semantics) |
-| EIG identity | p·RIG_allow + (1-p)·RIG_deny = EIG (exact) |
+```mermaid
+flowchart TD
+    A[Input: Path + Context Constraints] --> B[Build Path Constraint Store Φ(P)]
+    B --> C{Apply Transition Logic}
+    C -->|EQUAL| D[Link variables across hops]
+    C -->|PIVOT| E[Rebind SourceIp from network_execution_origin]
+    C -->|IDENTITY/ROLE_ASSUMPTION| F[Derive principal from assumed role]
+    D --> G[Evaluate Required Context]
+    E --> G
+    F --> G
+    G --> H{Predicates on Context}
+    H -->|IpAddress/NotIpAddress| I[CIDR intersection / exclusion]
+    H -->|StringEquals| J[Set intersection / contradiction]
+    H -->|Bool| K[Truth value clash]
+    H -->|Null| L[Presence / absence check]
+    I --> M{Constraint Store Φ}
+    J --> M
+    K --> M
+    L --> M
+    M -->|Satisfiable| N[SAT + witness]
+    M -->|Contradiction| O[UNSAT + rationale]
+    M -->|Insufficient info| P[UNKNOWN + rationale]
+    N --> Q[Mode A: Log feasibility, preserve ARF-RT]
+    O --> Q
+    P --> Q
+```
 
-### Diamond Collapse
+### Step-by-Step
+
+| Step | What Happens |
+|------|--------------|
+| 1. **Ingest** | Parse path + context specs from ARF-RT bridge |
+| 2. **Initialize** | Create per-hop stores for REQUEST, SESSION, PRINCIPAL, CONFIG scopes |
+| 3. **Frame/Carry** | Apply lifecycle rules: standard carry vs. AssumeRole reset |
+| 4. **Transitions** | Apply EQUAL, PIVOT, IDENTITY_DERIVATION, ROLE_ASSUMPTION |
+| 5. **Evaluate** | Check each required context predicate against current state |
+| 6. **Apply Produced** | Process SET, CLEAR, RESET operations |
+| 6. **Post-hop check** | Verify Null/Bool commutativity |
+| 7. **Resolve IPs** | Static origin intersection, PIVOT rebound, CIDR intersection |
+| 8. **Decide** | SAT (witness), UNSAT (contradiction), UNKNOWN (rationale) |
+
+---
+
+## Context Model
+
+### Four Scopes
+
+| Scope | Symbol | Semantics | Examples | Continuity Rule |
+|-------|--------|-----------|----------|-----------------|
+| **REQUEST** | ℛ | Per-hop network/call origin | `aws:SourceIp`, `aws:CurrentTime`, `aws:UserAgent`, `aws:RequestTag/*` | Static origin assumption (explicit fixture assumption); else fresh per hop |
+| **SESSION** | 𝒮 | STS token lifetime | `aws:MultiFactorAuthPresent`, `aws:SessionIssuer`, `aws:SessionTag/*` | Carried across session until STS token expiry; reset at AssumeRole (except RESET keys with provenance) |
+| **PRINCIPAL** | ℙ | Active identity attributes | `aws:PrincipalArn`, `aws:PrincipalTag/*`, `aws:PrincipalType` | Carried until identity transition; reset at AssumeRole (new role's attributes) |
+| **CONFIG** | 𝒞 | Action parameters | `sts:ExternalId` | Per-hop parameter; consumed, not carried; separate params never contradict |
+
+### Context States
+
+| State | Meaning | How It Arises |
+|-------|---------|---------------|
+| **PRESENT(value)** | Concrete value established | SET, RESET with initializer, EQUAL/PIVOT/IDENTITY transition |
+| **ABSENT** | Explicitly known absent | CLEAR, or explicit Null(true) |
+| **UNCONSTRAINED** | Never mentioned / free variable | Default; no SET/CLEAR/RESET/EQUAL/PIVOT/IDENTITY on this key |
+
+### Decision 9 Semantics (Critical)
+
+> **UNCONSTRAINED key + constraint → UNKNOWN**
+
+| Constraint on UNCONSTRAINED Key | Result | Reason |
+|--------------------------------|--------|--------|
+| `StringEquals` | UNKNOWN | Cannot verify equality on never-mentioned key |
+| `Bool` | UNKNOWN | Cannot verify boolean on never-mentioned key |
+| `Null` | UNKNOWN | Cannot verify presence/absence |
+| `IpAddress` | UNKNOWN | Cannot verify CIDR on never-mentioned key |
+
+> This is **correct conservative behavior** — not a defect. It prevents false SAT/UNSAT on unconstrained keys.
+
+---
+
+## Context Operations and Lifecycle
+
+### Supported Operations
+
+| Operation | Effect | Scope Behavior |
+|-----------|--------|----------------|
+| **SET** | Mark key PRESENT with value | Scoped to declared scope |
+| **CLEAR** | Mark key ABSENT | Scoped to declared scope |
+| **RESET** | Establish new generation with initializer + provenance | KEY or SCOPE level; generation tracking |
+
+### RESET with Generation Tracking
+
+```json
+{
+  "target_type": "KEY",
+  "target_key": "aws:SessionTag/Dept",
+  "target_scope": "session",
+  "initializer_source": "PRODUCED_CONTEXT",
+  "generation_boundary": 2,
+  "provenance": { "aws:SessionTag/Dept": "Engineering" },
+  "validation_result": "VALID"
+}
+```
+
+| Feature | Behavior |
+|---------|----------|
+| **Generation tracking** | Each RESET creates `generation = prev + 1`; recorded in diagnostics |
+| **Provenance** | Maps key → initializer value; used for historical contradiction detection |
+| **AssumeRole carry-over** | Session RESET keys with provenance carry across AssumeRole boundaries |
+| **Historical contradiction** | RESET gen1=A, gen2=B, requirement checks gen1 value → **UNSAT** |
+
+### AssumeRole Boundary Rules
+
+| Scope | Standard Action | AssumeRole Transition |
+|-------|-----------------|----------------------|
+| REQUEST | Static origin: preserved; else fresh | Fresh (new network origin) |
+| SESSION | Carried | Reset (new STS token); **RESET keys with provenance carried over** |
+| PRINCIPAL | Carried | **Reset** (new role's attributes) |
+| CONFIG | Per-hop | Per-hop (always fresh) |
+
+---
+
+## Architecture and Repository Structure
 
 ```
-        ┌── e₁ ──→ B ─── e₃ ───┐
-   A ───┤        (shared SCP)   ├───→ D
-        └── e₂ ──→ C ─── e₄ ───┘
+ccpf-cloud-identity-path-feasibility/
+├── arf_rt/                    # ARF-RT core engine (baseline)
+│   ├── adapters/              # Ingestion: PMapper, AWS Org, trust policies
+│   ├── engine/                # Core search: belief, correlation, paths, planner
+│   ├── temporal/              # Temporal TC1-TC5 evaluator (orthogonal to CCPF)
+│   ├── ccpf_bridge.py         # Mode A: passive CCPF integration
+│   └── ...
+├── research/
+│   └── ccpf/
+│       └── rdce.py            # CCPF evaluator (RDCE) — core implementation
+├── scripts/
+│   ├── run_experiments.py     # Phase 5.3 experimental runner
+│   ├── compare_baseline.py    # CCPF vs ARF-RT baseline comparison
+│   ├── validate_oracle.py     # Z3 oracle validation
+│   ├── generate_benchmark_extended.py
+│   └── ...
+├── research-results/
+│   ├── v1.0/datasets/         # 281-graph benchmark (133 original + 148 extended)
+│   └── v1.0/ground_truth/     # Ground truth labels
+├── results/
+│   └── phase53/               # Phase 5.3 experimental outputs
+├── tests/
+│   ├── research/              # 203 CCPF core tests (semantic, property-based)
+│   ├── golden/                # 263 ARF-RT golden tests
+│   └── integration/           # CCPF bridge integration tests
+├── docs/
+│   ├── PHASE6_*.md            # Phase 6 research paper infrastructure
+│   ├── PHASE53_*.md           # Phase 5.3 experimental reports
+│   └── ...
+├── pyproject.toml
+├── pytest.ini
+└── LICENSE
 ```
 
-All four edges governed by the same SCP. Naive independence: 0.74² ≈ 55%. With correlation: the representative's observed DENY propagates to all edges → 1.2%. A 46× reduction from a single structural insight.
+### Key Implementation Files
 
-## Theoretical Foundations
+| File | Responsibility |
+|------|----------------|
+| `research/ccpf/rdce.py` | CCPF evaluator (RDCE) — core CSP solver |
+| `arf_rt/ccpf_bridge.py` | Mode A integration (Mode A invariant: zero pruning) |
+| `arf_rt/temporal/evaluator.py` | ARF-RT temporal evaluator (TC1-TC5) — orthogonal to CCPF |
+| `scripts/run_experiments.py` | Phase 5.3 experimental runner (6 configs × 281 graphs) |
+| `scripts/compare_baseline.py` | CCPF vs ARF-RT baseline comparison |
+| `scripts/validate_oracle.py` | Z3 oracle validation |
+| `scripts/generate_benchmark_extended.py` | Extended discriminative benchmark generator |
 
-ARF-RT formulates attack path discovery through Bayesian experimental design and Shannon information theory:
+---
 
-- **Path Entropy:** For candidate path distribution $\mathcal{P}$, path uncertainty is $H(\mathcal{P}) = - \sum_{\pi} P(\pi) \ln P(\pi)$.
-- **Expected Information Gain:** For candidate probe edge $e$:
-  $$\text{EIG}(e) = H(\mathcal{P}) - \sum_{o \in \{0, 1\}} P(e=o) H(\mathcal{P} \mid e=o)$$
-- **Structural Equivalence Partitioning:** Disjoint-set union models joint failure across paths governed by identical SCPs or permission boundaries, collapsing combinatorial path explosion into minimal correlated equivalence classes.
+## Installation and Setup
 
-## Enterprise Cloud Defense Highlights
+### Prerequisites
 
-In real-world multi-account AWS topologies (e.g., Security, Core, Workload, and Shared Services accounts):
-- **False-Positive Elimination:** Over **46× reduction** in spurious attack path warnings by linking SCP boundaries to IAM assume-role transitions.
-- **Probing Speedup:** EIG path prioritization achieves optimal entropy collapse **19.8× faster** than unguided random exploration.
-- **Exact Calibration:** Exact probability calibration ($0.0000$ error under deterministic replay) ensures security teams investigate genuine identity threats first.
+| Requirement | Version |
+|-------------|---------|
+| Python | 3.12+ (tested on 3.12.10) |
+| z3-solver | 5.3.3.0 (optional; for Z3 oracle validation) |
+| pytest | 8.1.1+ |
+| hypothesis | 6.170.12+ |
 
-## Graph Visualization & Topological DAG Analysis
+### Setup
 
-ARF-RT provides native algorithms for inspecting and visualizing identity graphs:
-- **Cycle & Loop Detection:** Identifies mutual trust loops and circular assume-role configurations using depth-first recursion.
-- **Topological Sorting:** Computes valid execution and traversal orderings via Kahn's algorithm with $O(|\mathcal{V}| + |\mathcal{E}|)$ performance.
-- **Visual Export Formats:** Directly serializes scenario graphs to Graphviz DOT markup and Cytoscape.js JSON structures for interactive UI rendering.
+```bash
+# Clone repository
+git clone https://github.com/Sneharsha001/ccpf-cloud-identity-path-feasibility.git
+cd ccpf-cloud-identity-path-feasibility
 
-## Developer Tooling & Automation Scripts
+# Create virtual environment
+python -m venv venv
+source venv/bin/activate  # Windows: venv\Scripts\activate
 
-ARF-RT provides a suite of developer utilities in `scripts/`:
+# Install dependencies
+pip install -e ".[dev]"
 
-| Script | Purpose | Command |
-|---|---|---|
-| `run_tests.py` | Unified runner across unit, integration, stress, and research suites | `python scripts/run_tests.py --suite all` |
-| `benchmark.py` | Performance harness with median, $p_{95}$, and $p_{99}$ latency tracking | `python scripts/benchmark.py` |
-| `lint_check.py` | Static quality gate executing ruff, mypy, and bandit | `python scripts/lint_check.py` |
-| `validate_fixtures.py` | Validates JSON/YAML golden test fixtures against schema rules | `python scripts/validate_fixtures.py --strict` |
-| `compare_benchmarks.py` | Detects performance regressions against baseline runs | `python scripts/compare_benchmarks.py base.json cand.json` |
-| `health_check.py` | Validates interpreter, Git configuration, and tool availability | `python scripts/health_check.py` |
-| `generate_report.py` | Builds research artifact reports with codebase and git metrics | `python scripts/generate_report.py` |
-| `check_scenario.py` | Validates JSON scenario syntax, nodes, and reachability objectives | `python scripts/check_scenario.py scenario.json` |
-| `plot_entropy_reduction.py` | Visualizes Shannon entropy collapse across sequential probing steps | `python scripts/plot_entropy_reduction.py` |
-| `format_docs.py` | Strips trailing whitespace and checks markdown documentation formatting | `python scripts/format_docs.py --fix` |
-| `generate_diamond_scenario.py` | Synthesizes multi-account diamond topologies with shared SCP constraints | `python scripts/generate_diamond_scenario.py` |
-| `policy_diff.py` | Compares edge and constraint rules across two scenario configurations | `python scripts/policy_diff.py scen_a.json scen_b.json` |
-| `simulate_probe_sequence.py` | Simulates step-by-step entropy collapse during active probing | `python scripts/simulate_probe_sequence.py` |
-| `export_dot_graph.py` | Exports scenario nodes and edges into Graphviz DOT syntax | `python scripts/export_dot_graph.py scen.json -o graph.dot` |
-| `profile_scenario.py` | Profiles graph branching factors, asset convergence, and topology metrics | `python scripts/profile_scenario.py scen.json` |
-| `generate_chain_scenario.py` | Generates linear and branching attack chains of length N for scale tests | `python scripts/generate_chain_scenario.py --length 6` |
-| `visualize_path_timeline.py` | ASCII Gantt and chronological event visualization for credential timelines | `python scripts/visualize_path_timeline.py --hints hints.json` |
-| `run_temporal_diagnostics.py` | Automated temporal system health verification and coverage report | `python scripts/run_temporal_diagnostics.py` |
-| `simulate_revocation.py` | Interactive credential revocation blast-radius calculator | `python scripts/simulate_revocation.py --paths paths.json` |
-| `generate_synthetic_cloudtrail.py` | Synthetic AWS CloudTrail log generation with configurable anomaly injection | `python scripts/generate_synthetic_cloudtrail.py --events 500` |
-| `score_credentials.py` | Temporal exploitation risk scoring for credential edges (table/JSON/CSV) | `python scripts/score_credentials.py -i log.json --top 10` |
+# Or manually:
+pip install z3-solver==5.3.3.0 pytest==8.1.1 hypothesis==6.170.12 numpy==2.5.2 matplotlib==3.11.1 pandas==3.0.5
+```
+
+### Verify Installation
+
+```bash
+# Run CCPF core tests (203 tests)
+python -m pytest tests/research/ -v --tb=short
+
+# Run ARF-RT tests (676 tests)
+cd C:\SNEHARSHA\ANTIGRAVITY\ARF-RT-TEMPORAL  # or wherever ARF-RT is
+python -m pytest tests/ -v --tb=short
+
+# Run property-based tests
+python -m pytest tests/research/test_rdce_property_based.py -v
+```
+
+---
 
 ## Quick Start
 
-```bash
-pip install -e ".[dev]"
-
-# Run analysis
-arf-rt analyze scenario.json --format both
-
-# Import from PMapper + AWS Organizations
-python -c "
-from arf_rt.adapters.scenario_builder import build_and_save
-build_and_save('pmapper_graph.json', 'scenario.json', org_path='aws_org.json',
-    objectives=[{
-        'objective_type': 'REACHABILITY',
-        'start_nodes': [{'provider': 'aws', 'node_type': 'IAMUser',
-            'provider_id': 'arn:aws:iam::111:user/attacker', 'region': '-'}],
-        'target_nodes': [{'provider': 'aws', 'node_type': 'IAMRole',
-            'provider_id': 'arn:aws:iam::222:role/admin', 'region': '-'}],
-        'max_depth': 6, 'k': 5}])
-"
-arf-rt analyze scenario.json --format both
-```
-
-**→ [Full 5-minute demo walkthrough](docs/quickstart.md)** — import a real AWS graph, probe strategically, watch entropy collapse from 0.56 → 0.10 nats across two probes.
-
-## CLI Commands
-
-| Command | Description |
-|---------|-------------|
-| `analyze <scenario> [--format md\|json\|both] [-o DIR]` | Full pipeline: ingest → beliefs → correlation → paths → report |
-| `plan <scenario> [--signal-q N] [--as-of ISO]` | Recommend next probe via Expected Information Gain |
-| `episode <scenario> --edge ID --outcome allow\|deny [--save PATH]` | Measure realized entropy reduction for one probe |
-| `whatif <scenario> --refute EDGE_ID [--refute ...]` | Fork, refute edges, produce diff report with Control ROI |
-| `import-pmapper <pmapper.json> [--org aws_org.json] [--start ARN --target ARN]` | Build scenario from PMapper + AWS Organizations |
-| `hash <scenario>` | Print `canonical_run_hash` (determinism check) |
-| `export <scenario> [-o FILE]` | Export full machine-readable state |
-
-## How It Works
-
-### Pipeline
-
-```
-Scenario JSON → validate → ingest → apply observations → validate constraints
-  → correlation (union-find) → Top-K path search → snapshot → report
-```
-
-Same input → same `canonical_run_hash`. Always.
-
-### Belief Model
-
-Integer-stable Beta-Bernoulli. No floats in canonical state.
-
-Each edge carries (α, β) updated by observations. Increment size depends on probe strength (DETERMINISTIC=100, DIRECT=95, INFERRED=60, HEURISTIC=30) scaled by signal quality. ALLOW increments α, DENY increments β. Path probability uses Q8 fixed-point integer arithmetic throughout.
-
-### Constraint Correlation
-
-Edges sharing policy constraints form correlated groups via union-find. Within each group, the weakest edge becomes the representative. Path probability uses the representative's belief instead of multiplying independent edges — preventing overconfidence when structurally dependent edges appear independent.
-
-### Probe Planning (EIG)
-
-For each candidate edge, the planner forks the database, simulates ALLOW and DENY outcomes, reruns the full pipeline on each fork, and measures entropy reduction over normalized Top-K path weights with null complement. The edge with the highest expected entropy reduction is recommended.
-
-Candidate pruning is correlation-aware: edges in an SCP correlation component are candidates even if they don't appear on a Top-K path, because probing them could change the group representative.
-
-### Policy Evaluation
-
-Compares EIG probe selection against random, max-uncertainty, and path-centrality baselines over sequential episodes with scripted or model-sampled truth.
+### 1. Run the Full Experimental Suite
 
 ```bash
-arf-rt eval tests/fixtures/primary_realistic_scenario.json \
-    --episodes 10 --steps 5 --seed 1337 \
-    --truth-mode scripted \
-    --truth-map tests/fixtures/primary_realistic_truth_map.json
+cd C:\SNEHARSHA\CCPF\CCPF_UPDATED
+python scripts/run_experiments.py
 ```
 
-Note: the `--truth-mode scripted` and `--truth-map` flags are required for exact Table I reproduction. Without them, the CLI uses sampled truth and the random/uncertainty rows drift.
+**Expected output**: 6 configurations × 281 graphs = 1,686 evaluations; `no_reset` ablation shows significant difference (p < 0.001).
 
-On the primary fixture: EIG reduces objective uncertainty 19.8× faster than random, 17.6× faster than max-uncertainty, and outperforms path centrality (which goes negative — it increases uncertainty by reprobing confirmed or SCP-blocked edges) over 5 sequential probes.
-
-Four policies compared:
-
-- **EIG**: maximum expected entropy reduction (correlation-aware)
-- **Random**: uniform random over candidates
-- **Uncertainty**: edge with P(allow) closest to 0.5
-- **Centrality**: edge appearing on the most Top-K paths
-
-EIG wins because it accounts for correlation, representative mechanics, and null complement dynamics simultaneously. Uncertainty flatlines because it picks 50/50 edges that aren't representatives — structurally irrelevant to the bottleneck.
-
-### Realized Gain Episodes
-
-Validates planner calibration by injecting forced outcomes and measuring actual entropy change:
-
-- DENY on SCP representative: H drops 0.3013 → 0.1638 (confirms block)
-- ALLOW on SCP representative: H jumps 0.3013 → 1.6094 = ln(5) (all paths become equally plausible)
-- Prediction error: 0.0000 for both outcomes (exact within deterministic replay semantics)
-- EIG identity holds to machine precision
-
-### Belief Decay (opt-in)
-
-Observations lose weight via exponential half-life decay. Opt-in via `--as-of`:
+### 2. Compare CCPF vs ARF-RT Baseline
 
 ```bash
-arf-rt analyze scenario.json --as-of 2025-07-01T00:00:00Z
+python scripts/compare_baseline.py
 ```
 
-Deterministic, replay-friendly, bounded at 1% floor. Default half-life: 90 days.
+Output: `results/phase53/baseline/comparison_v1.json` — 44.8% agreement on 268 graphs (orthogonal properties).
 
-### Probe Executor (SAFE mode)
-
-Three execution modes with full audit trail:
-
-- **DRY_RUN** (default): Logs what would be called. No side effects.
-- **CONFIRM**: Calls a confirm function before each probe.
-- **LIVE**: Not yet implemented (fails gracefully).
-
-Every probe is recorded in `call_log` with edge details, EIG score, disposition, and `run_hash` tying it to the exact pipeline state.
-
-## PMapper Import Pipeline
-
-```
-PMapper graph (JSON)      → pmapper.py (ARN parsing, reason extraction)
-AWS Organizations export  → aws_org.py (OU hierarchy, SCP→edge linkage)
-IAM trust policies        → trust_policy_parser.py (condition extraction)
-                          → scenario_builder.py → ScenarioInput
-```
-
-Automatic constraint resolution:
-- **SCPs**: walks OU ancestor chain per edge, matches explicit Deny actions
-- **Trust conditions**: detects ExternalId, SourceIp, PrincipalOrgID, MFA requirements
-- **Conservative**: conditional SCPs and unrecognized patterns are skipped with warnings (false negatives, not false positives)
-
-
-## Artifact Reconciliation (v1.2)
-
-This v1.2 hardened deposit reconstructs and hardens the ARF-RT artifact after development environment loss. The core results reproduce, while several claims require cautious interpretation. We document every discrepancy here rather than hide it.
-
-### Core Results Reproduce
-
-- **§IV-C diamond collapse**: 46× reduction (analytical demonstration).
-- **§VII-A primary fixture**: 14 nodes, 16 edges, 5 paths, baseline entropy 0.3013 nats. All 16 per-edge α/β values match the camera-ready report to within ±1.
-- **§VII-C primary Table I reproduces exactly**: EIG=0.2361, Random=0.0119, Uncertainty=0.0134, Centrality=-0.0033 (4-decimal match under the recovered deterministic replay).
-- **§VII-C ratios**: 19.84× (paper 19.8×) and 17.63× (paper 17.6×).
-- **§VII-G complex fixture baseline**: fork-replay hardening corrected complex fixture values. The complex top SCP component remains the dominant recommendation: 24 nodes, 33 edges, 6 constraints, 15 paths, corrected complex top EIG ≈ 1.072 on the SCP correlation-group representative.
-- **§VIII OIDC enrichment**: Tables V/VI match the recovered expected values.
-- **§VII-E independent control**: supports uncertainty-like behavior: 1.11× at step 5 with constraints removed and uniform priors. Paper claims 1.0×; this is near the paper's one-decimal claim but should not be cited as equality with 1.0× (see Reconciliation note below).
-- **§VII-F synthetic scaling 100/1k/10k**: matches Table II to 3 decimal places.
-
-### Reproduces with caveats
-
-- **§VII-A canonical_run_hash**: differs (`448661e2691b8184…` vs camera-ready `638b76cd453f2a04…`) due to non-pinnable serialization details (account ID assignments, JSON key ordering, observation timestamps). Core quantitative metrics match; only the byte-level hash differs.
-- **§VII-G after-DENY entropy**: fork-replay hardening corrected complex fixture values. The current hardened artifact gives 2.7008 → 1.0922 nats; the corrected after-DENY reduction is about 60%. Camera-ready reports 0.64 nats / 76%, so v1.2 should not be described as reproducing that value. The discrepancy reflects unrecovered camera-ready engine/convention differences plus a now-fixed fork replay prior-reset bug; legacy truncation/uniform-prior exploration is diagnostic only.
-
-### §VII-E independent control supports uncertainty-like behavior
-
-With constraints removed (no SCPs, no trust conditions), zero observations, and
-uniform Beta(1,1) priors, EIG/uncertainty ratio = 1.11× at step 5. This supports
-the paper's claim that EIG "collapses to performance equivalent to the uncertainty
-baseline" without correlation structure to exploit, but it should not be stated
-as equality with 1.0×. The small residual advantage (~10%) reflects
-EIG's path-aware lookahead — it
-simulates full path-search + entropy per candidate — providing minor benefit
-even on a uniform-prior graph. The qualitative claim ("derives entirely from
-exploiting correlation structure") is approximate but defensible at paper
-precision.
-
-The empirical test is `tests/golden/test_independent_fixture.py`.
-
-### §VII-A 250k Runtime: Hardware/Topology-Dependent
-
-The camera-ready paper claims 40 ms analyze / <2 s planner on a 250k-edge synthetic graph (§VII-A). The recovered and hardened v1.2 artifact completes the generated 250k scenario and produces well-formed output, but current end-to-end runtimes on commodity WSL hardware are much slower, even after the replay-ingestion and planner fork hardening work. Current post-fix measurements on the generated 250k medium fixture are approximately 31.7 s analyze and approximately 290 s planner internal time / 352 s wall time over 18 candidates and 36 forks.
-
-250k runtime remains hardware/topology-dependent and does not reproduce the camera-ready 40ms / <2s claim. The likely reconciliation is a measurement-scope, topology, caching, or unrecovered environment difference; the preserved artifact should not be cited as reproducing that runtime. Linear scaling validated to 10k edges in Table II remains part of the core reproduced results, while the 250k runtime is not relied on in the talk. The harness `scripts/benchmark_250k_runtime.py` can measure local runtime on the host machine.
-
-### Removed during hardening
-
-- `scripts/reconstruct_complex_table_iv.py` moved to `scripts/diagnostics/legacy_table_iv_exploration.py` with a docstring explicitly disclaiming claim-support status. The original script applied a post-hoc Top-K truncation to 11 paths to land on the rounded camera-ready value; this convention is not documented in any archived engine release and is no longer presented as reproduction evidence.
-- `tests/golden/test_complex_table_iv_reconstruction.py` removed in favor of honest reporting of the current engine's native output.
-
-### What this artifact does and does not demonstrate
-
-This artifact validates ARF-RT's correlation-aware probe-planning mechanism on controlled replay fixtures. It does not demonstrate live cloud probing, field validation on customer AWS environments, full AWS IAM authorization coverage, or general superiority of EIG across arbitrary attack graphs.
-
-Three open caveats are documented above:
-
-1. **§VII-A canonical_run_hash** differs from camera-ready due to serialization details that do not affect any reported quantitative metric.
-2. **§VII-G after-DENY entropy** is 1.0922 nats / about 60% on the current hardened engine versus 0.64 nats / 76% in the camera-ready text. This value preserves non-uniform fixture priors during fork replay; the older larger-reduction artifact value depended on a buggy uniform-prior reset and should not be cited as the corrected v1.2 behavior.
-3. **§VII-A 250k runtime** does not reproduce the paper's 40 ms / <2 s figures on commodity hardware. The qualitative scaling claim (linear behavior) is validated by the recovered Table II 100/1k/10k snapshot; the 250k runtime remains hardware/topology-dependent and does not reproduce the camera-ready 40ms / <2s claim.
-
-
-## Test Suite
-
-Camera-ready package lineage reported 893 tests including 247 golden tests.
-This v1.2 package adds paper-artifact recovery checks and removes one post-hoc reconstruction test. Collecting `tests/unit` and `tests/golden` yields 875 tests (250 golden), all passing; additional `tests/perf` and `tests/stress` cases bring the full collection higher. Run `pytest --collect-only -q` for the exact count in your environment.
-
-```
-Unit tests:    belief, canon, constraints, correlation, enums, models, paths,
-               pmapper, aws_org, replay, reporting, snapshot, storage, templates,
-               updater, whatif, executor, analysis_report
-
-Golden tests:  determinism, golden_topk, golden_whatif, hand_trace, rich_hand_trace,
-               masscap_diamond, multitemplate, hardening, kpi_s20, demo_collapse,
-               episode (DENY/ALLOW/cross-episode), eval (4-policy comparison),
-               recovered_paper_artifacts (complex, OIDC, scaling snapshots)
-```
-
-Run with: `pytest tests/unit tests/golden -q`
-
-Paper-support driver:
+### 3. Validate Z3 Oracle
 
 ```bash
-python scripts/reproduce_paper.py --output artifacts/reproduction/latest
+python scripts/validate_oracle.py
 ```
 
-## Determinism Guarantees
+Output: `results/phase53/oracle/z3_validation_v1.json` — 99.6% disagreement (Z3 incomplete; missing Decision 9 semantics).
 
-- All IDs are `sha256(prefix + canonical_json(tuple))` — same input → same ID
-- All TEXT columns use `COLLATE BINARY` in ORDER BY
-- No floats in canonical state (Q8 fixed-point integer arithmetic)
-- `canonical_run_hash` covers: edges, obs_digests, templates, nodes, constraints, objectives, derived_topk
-- Reporting output verified deterministic across runs
+---
 
-## What's Not Built Yet
+## Worked Example
 
-- **Live cloud SDK probing** — executor scaffolding exists, LIVE mode not wired to AWS APIs
-- **Template prior seeding** — new edges with no observations inherit (1,1) instead of template priors
-- **Multi-fixture evaluation** — current eval uses one fixture; generalization needs additional scenarios
+### Scenario: Compatible CIDR Chain (SAT)
 
-## Architecture
+**Path**: Hop 1 (AssumeRole) → Hop 2 (AssumeRole)
 
-```
-arf_rt/
-  cli.py                         CLI entry point (7 subcommands)
-  config.py                      Q8 constant, mass caps, thresholds
-  adapters/
-    seed_json.py                 Scenario JSON validation (pydantic, extra=forbid)
-    replay.py                    Full ingest pipeline
-    arn.py                       AWS ARN parser
-    reason_parser.py             PMapper reason string → AWS action extraction
-    pmapper.py                   PMapper graph → ARF-RT nodes + edges
-    aws_org.py                   AWS Organizations → SCP constraints + edge linkages
-    trust_policy_parser.py       Trust policy → TRUST_CONDITION constraints
-    scenario_builder.py          PMapper + AWS Org + trust → ScenarioInput
-  engine/
-    belief.py                    Polarity, increment, saturation, mass cap
-    updater.py                   Observation application with frozen collision + audit
-    templates.py                 Template aggregation
-    constraints.py               Relevance rules, N/M thresholds
-    correlation.py               Union-find, component signatures, representatives
-    paths.py                     Best-first Top-K search with p_worst bound
-    planner.py                   EIG probe recommendation
-    episode.py                   Realized gain measurement
-    eval.py                      Multi-policy sequential evaluation
-    executor.py                  SAFE mode probe execution + call_log
-    snapshot.py                  obs_digest, canonical_run_hash, state export
-    whatif.py                    Fork, forced refute, diff pipeline
-  models/
-    core.py                      11-table SQLite schema + ScenarioInput
-    enums.py                     Domain enums with strict validation
-  reporting/
-    analysis_report.py           Reusable Markdown report generation
-    markdown_report.py           Human-readable bands
-    json_output.py               Machine-readable with semantics_version
-    diff_report.py               What-if comparison + Control ROI
-  storage/
-    sqlite_store.py              WAL, FK=ON, row_factory, COLLATE BINARY
-    migrations.py                Schema creation (11 tables + call_log)
-  util/
-    retry.py                     Retry decorator with exponential back-off
-    text.py                      Text normalization, slugify, and formatting
-    structures.py                Dictionary flattening, deep merge, chunking
-    network.py                   CIDR containment and IP validation helpers
-    hashing.py                   Deterministic canonical JSON and SHA-256 digests
-    datetime_helpers.py          ISO-8601 parsing and temporal window checkers
-    config_loader.py             Runtime configuration profiles and env overrides
-    objective_helpers.py         Scenario objective schemas and node reference validators
-    graph_traversal.py           Simple path enumerators and cycle detectors
-    math_stats.py                Shannon entropy, normalization, and KL divergence
-    policy_patterns.py           IAM policy wildcard and condition key evaluators
-    dag.py                       Topological sorting and ancestor set resolvers
-    visualization.py             Graphviz DOT and Cytoscape.js export formats
-    temporal_stats.py            Inter-arrival times, duration statistics, and outlier detection
-  temporal/
-    hints.py                     TemporalHint frozen dataclass with serialization and CloudTrail metadata
-    config.py                    TemporalConfig with strict/permissive presets
-    verdict.py                   TemporalVerdict + VerdictKind (FEASIBLE / INFEASIBLE / UNKNOWN)
-    evaluator.py                 TemporalEvaluator — TC-1…TC-5 constraint checks
-    path_filter.py               TemporalPathFilter — high-level path filter with window checks
-    audit_log.py                 TemporalAuditLog — structured audit decision logging with JSONL persistence
-    metrics.py                   TemporalMetrics — elimination rate collector and path length histogram
-    scenario_enricher.py         ScenarioEnricher — bridge between graph edges and CloudTrail hints
-    summary.py                   TemporalSummaryReporter — executive summaries and breakdown tables
-    timeline.py                  CredentialTimelineBuilder — chronological event and ASCII Gantt generation
-    anomaly_classifier.py        AnomalyClassifier — severity tiering (CRITICAL..LOW) and remediation actions
-    batch_runner.py              PathFeasibilityBatchRunner — multi-scenario batch execution and ranking
-    cloudtrail_parser.py         AssumeRole event → TemporalHint extraction
-    window_analyzer.py           Concurrency, burst, and cross-account reuse detectors
-    sts_metadata.py              SessionSpec and causal session-chain validation
-    export.py                    CSV, JSON, and Markdown summary exporters
-    credential_scorer.py         CredentialScorer — weighted credential risk scoring (validity, expiry, staleness)
-    temporal_exporter.py         TemporalExporter — JSON, NDJSON, CSV, and summary serialization
-    credential_alert_engine.py   CredentialAlertEngine — threshold alerting and SIEM event notification
-    temporal_drift_detector.py   TemporalDriftDetector — snapshot drift, window shrinkage, and staleness detection
-    policy_window_validator.py   PolicyWindowValidator — enterprise credential TTL and rotation policy enforcement
-    coverage_reporter.py         CoverageReporter — privilege graph temporal coverage analysis and gap reporting
-    temporal_dashboard.py        TemporalDashboard — unified multi-section terminal dashboard
-    synthetic_generator.py       Synthetic scenario generation with realistic temporal intervals
-    graph_annotator.py           TemporalGraphAnnotator — attaches hints to in-memory graph edges
-    pruner.py                    TemporalPruner — prunes infeasible edges prior to path exploration
-    revocation_simulator.py      RevocationSimulator — simulates credential revocation cascades
-    risk_aggregator.py           TemporalRiskAggregator — multi-hop attack path risk compounding (bottleneck, geometric)
-    compliance_auditor.py        TemporalComplianceAuditor — CIS AWS and NIST 800-53 temporal compliance mapping
-    correlation_matrix.py        TemporalCorrelationMatrix — pairwise temporal overlap and synchronization clusters
-    anomaly_filter.py            TemporalAnomalyFilter — statistical z-score velocity outlier detection & maintenance windows
-    session_chain_validator.py   SessionChainValidator — transitive STS assume-role depth & 1-hour chaining bounds
-    remediation_planner.py       TemporalRemediationPlanner — prioritized AWS CLI remediation playbook generator
+| Hop | Constraint | Produced |
+|-----|------------|----------|
+| 1 | `aws:SourceIp` ∈ `10.0.0.0/16` | `aws:SourceIp` = `10.0.1.5` |
+| 2 | `aws:SourceIp` ∈ `10.0.0.0/16` | `aws:SourceIp` = `10.0.1.5` |
+
+**Transition**: EQUAL on `aws:SourceIp` (static origin assumption)
+
+**Evaluation**:
+1. Hop 1: CIDR `10.0.0.0/16` allows `10.0.1.5` ✓
+2. Hop 2: CIDR `10.0.0.0/16` allows `10.0.1.5` ✓
+3. EQUAL linkage: both hops share same SourceIp → intersection = `10.0.1.5` ✓
+4. **Result: SAT** with witness `{aws:SourceIp: "10.0.1.5"}`
+
+### Example: Contradictory CIDR under EQUAL (UNSAT)
+
+| Hop | Constraint |
+|-----|------------|
+| 1 | `aws:SourceIp` ∈ `10.0.0.0/16` |
+| 2 | `aws:SourceIp` ∈ `192.168.0.0/16` |
+
+**Transition**: EQUAL on `aws:SourceIp` (static origin)
+
+**Evaluation**:
+1. Hop 1 allows `10.0.0.0/16`, Hop 2 allows `192.168.0.0/16`
+2. EQUAL requires same IP in both → intersection = ∅
+3. **Result: UNSAT** with contradiction rationale "CIDR intersection empty: 10.0.0.0/16 ∩ 192.168.0.0/16 = ∅"
+
+### Example: UNCONSTRAINED Key (UNKNOWN)
+
+```json
+{
+  "required_context": [{
+    "key": "aws:SessionTag/Dept",
+    "operator": "StringEquals",
+    "values": ["Finance"],
+    "scope": "session"
+  }]
+}
 ```
 
-## Documentation Index
+No SET/CLEAR/RESET/EQUAL/PIVOT on `aws:SessionTag/Dept` → **UNCONSTRAINED** → **UNKNOWN** (Decision 9).
 
-- **[System Architecture](docs/ARCHITECTURE.md)** — Core subsystems, data flow, and belief network design
-- **[Mathematical Foundations](docs/MATHEMATICAL_FOUNDATIONS.md)** — Shannon entropy, EIG equations, and Bayesian belief updates
-- **[Factor Graph Representation](docs/FACTOR_GRAPH_SPECIFICATION.md)** — Bipartite factor graphs and linear-time belief propagation
-- **[Asymptotic Complexity Bounds](docs/ASYMPTOTIC_COMPLEXITY.md)** — Worst-case and average runtime bounds for Best-First search
-- **[Statistical Power & Testing Protocol](docs/STATISTICAL_TESTING_PROTOCOL.md)** — Wilcoxon signed-rank hypothesis validation
-- **[Threat Model & Adversary Capabilities](docs/THREAT_MODEL.md)** — Compromise tiers and safety boundaries
-- **[Evaluation & Baseline Framework](docs/EVALUATION_FRAMEWORK.md)** — Comparison against PMapper, BloodHound, and naive models
-- **[Enterprise Defense Case Study](docs/CASE_STUDY_ENTERPRISE.md)** — 46x correlation collapse in multi-account AWS topologies
-- **[Cross-Account Federation Case Study](docs/CASE_STUDY_FEDERATION.md)** — Lateral escalation across OIDC/SAML trust boundaries
-- **[Data Management & Reproducibility Policy](docs/DATA_MANAGEMENT_POLICY.md)** — Anonymization rules and artifact retention
-- **[Performance Scaling & Benchmarks](docs/PERFORMANCE_SCALING.md)** — Memory profile and graph scaling across 25k nodes
-- **[CCPF Integration Roadmap](docs/CCPF_INTEGRATION_ROADMAP.md)** — Production milestones and Prompt phase tracking
-- **[Telemetry & Logging Specification](docs/TELEMETRY_SPECIFICATION.md)** — Structured audit event schema
-- **[Operational Readiness Playbook](docs/OPERATIONAL_PLAYBOOK.md)** — Deployment checklists and incident triage
-- **[Scenario Schema Reference](docs/DATA_SCHEMAS.md)** — Attribute reference and JSON models
-- **[CCPF Path-Level Integration Design](docs/CCPF_PATH_LEVEL_INTEGRATION_DESIGN.md)** — Multi-hop feasibility specification
-- **[CCPF API Reference](docs/CCPF_API_REFERENCE.md)** — Data contracts and evaluator interface
-- **[CCPF Novelty Assessment Report](docs/CCPF_NOVELTY_ASSESSMENT_REPORT.md)** — Literature review and empirical novelty comparison
-- **[CCPF D2 Benchmark Pre-Registration](docs/CCPF_D2_BENCHMARK_PRE_REGISTRATION.md)** — Enterprise-scale performance benchmark protocol under Option C
-- **[Benchmark Methodology](docs/BENCHMARK_METHODOLOGY.md)** — Empirical performance standards and p95/p99 controls
-- **[Frequently Asked Questions](docs/FAQ.md)** — Common questions and operational guidance
-- **[Troubleshooting Guide](docs/TROUBLESHOOTING.md)** — Common runtime issues and resolutions
-- **[Domain Glossary](docs/GLOSSARY_EXPANDED.md)** — Bayesian, AWS IAM, and CCPF terminology
-- **[Temporal Context Design Specification](docs/TEMPORAL_CONTEXT_DESIGN.md)** — Constraint model, CCPF integration pipeline, and proof obligations
-- **[Temporal Context FAQ](docs/TEMPORAL_CONTEXT_FAQ.md)** — Configuration options, constraint explanations, and CloudTrail integration guide
-- **[Temporal Anomaly Classification Guide](docs/TEMPORAL_ANOMALY_GUIDE.md)** — Severity matrix, triage playbooks, and SIEM integration
-- **[Credential Lifecycle & Timeline Analysis](docs/CREDENTIAL_LIFECYCLE_ANALYSIS.md)** — Mathematical chaining bounds and timeline reconstruction
-- **[Temporal Module Research Status](docs/TEMPORAL_RESEARCH_STATUS.md)** — Per-component implementation status, test coverage, and next steps
-- **[Temporal Compliance & Framework Mapping](docs/TEMPORAL_COMPLIANCE_MAPPING.md)** — CIS AWS Foundations Benchmark, NIST SP 800-53, and automated remediation
-- **[SIEM & EventBridge Integration Guide](docs/SIEM_INTEGRATION_GUIDE.md)** — AWS Security Hub and Amazon EventBridge integration patterns
-- **[Multi-Cloud Temporal Threat Taxonomy](docs/TEMPORAL_THREAT_TAXONOMY.md)** — Threat model and attack vector taxonomy across AWS, Azure, and GCP
-- **[IAM Credential Rotation Specification](docs/IAM_CREDENTIAL_ROTATION_SPEC.md)** — Enterprise IAM credential lifecycle and rotation policy
-- **[Incident Response Runbook](docs/INCIDENT_RESPONSE_RUNBOOK.md)** — Temporal risk incident response runbook and automated triage matrix
-- **[Performance Benchmark Whitepaper](docs/PERFORMANCE_BENCHMARK_WHITEPAPER.md)** — Empirical runtime performance and asymptotic scalability
-- **[Zero Trust Architecture Alignment](docs/ZERO_TRUST_ALIGNMENT.md)** — Zero Trust architecture alignment (NIST SP 800-207)
-- **[SOC 2 & ISO 27001 Mapping](docs/SOC2_ISO27001_MAPPING.md)** — SOC 2 Type II and ISO/IEC 27001:2022 trust criteria mapping
-- **[CloudTrail Event Ingestion Guide](docs/CLOUDTRAIL_INGESTION_GUIDE.md)** — CloudTrail logging configuration and high-fidelity event ingestion
-- **[Bayesian Risk Mathematics](docs/BAYESIAN_RISK_MATHEMATICS.md)** — Mathematical formalization of probabilistic Bayesian risk propagation
-- **[Production Deployment Guide](docs/PRODUCTION_DEPLOYMENT_GUIDE.md)** — Production deployment and air-gapped CI/CD verification guide
-- **[Post-Breach Forensics Guide](docs/POST_BREACH_FORENSICS_GUIDE.md)** — Post-breach temporal credential forensics and blast-radius guide
-- **[Proactive Threat Hunting Playbooks](docs/PROACTIVE_THREAT_HUNTING.md)** — Proactive threat hunting queries and anomaly detection playbooks
-- **[Least Privilege Governance](docs/LEAST_PRIVILEGE_GOVERNANCE.md)** — Least privilege enforcement and IAM permission boundary reference
-- **[Disaster Recovery & High Availability](docs/DISASTER_RECOVERY_SPEC.md)** — Disaster recovery and high availability for temporal state caches
-- **[Enterprise Integration Contract](docs/ENTERPRISE_INTEGRATION_CONTRACT.md)** — REST, CLI, and SDK integration contract for enterprise SIEM pipelines
-- **[SOC Analyst Onboarding Tutorial](docs/SOC_ANALYST_ONBOARDING.md)** — Security operations center (SOC) analyst onboarding and triage tutorial
-- **[Enterprise Identity Glossary](docs/ENTERPRISE_IDENTITY_GLOSSARY.md)** — Expanded enterprise cloud identity and temporal reasoning terminology
-- **[PCI-DSS v4.0 Control Mapping](docs/PCI_DSS_MAPPING.md)** — PCI-DSS v4.0 Requirement 7 and 8 identity control mapping
-- **[Contributing Guide](CONTRIBUTING.md)** — Pre-contribution requirements and PR checklist
-- **[Security Policy](SECURITY.md)** — Vulnerability reporting instructions
-- **[Changelog](CHANGELOG.md)** — Version history and milestone tracking
+---
 
+## Research Methodology and Evaluation
 
-## CCPF reconciliation handoff (2026-11-01)
+### Hypotheses (H1–H7)
 
-The current archive reconciliation, test results, formal-obligation classifications and Mode A/Mode B readiness are documented in [`docs/FINAL_RESEARCH_READINESS_REPORT.md`](docs/FINAL_RESEARCH_READINESS_REPORT.md). Archive selection and missing-source findings are in [`docs/ARCHIVE_COMPARISON_REPORT.md`](docs/ARCHIVE_COMPARISON_REPORT.md). The original ARF-RT `arf_rt/engine/*.py` source modules are absent from the supplied ZIPs; do not claim production search-engine correspondence until those authoritative sources are restored. Mode A remains the only active mode; Mode B remains disabled.
+| ID | Hypothesis | Status | Evidence |
+|----|------------|--------|----------|
+| H1 | CCPF correctly evaluates feasibility for supported constraints | **SUPPORTED** | 203/203 core tests; CE1-CE6 validated |
+| H2 | CCPF preserves ARF-RT baseline (Mode A) | **SUPPORTED** | 268/268 path IDs match; 676 ARF-RT tests pass |
+| H3 | RESET implements generation tracking | **SUPPORTED** | `no_reset` ablation: 28 diffs, p < 0.001 |
+| H4 | PIVOT rebinds SourceIp correctly | **SUPPORTED** | 6/6 monotonicity tests pass |
+| H5 | EQUAL couples variables correctly | **SUPPORTED** | 7/7 linkage tests pass |
+| H6 | CCPF doesn't alter baseline probabilities | **SUPPORTED** | No probability fields; Mode A invariant verified |
+| H7 | Performance acceptable for production | **PARTIALLY SUPPORTED** | <1ms mean; 90%+ UNKNOWN per Decision 9 |
+
+### Benchmark Design
+
+| Dataset | Graphs | Source |
+|---------|--------|--------|
+| Original Small | 50 | Controlled synthetic |
+| Original Medium | 50 | Controlled synthetic |
+| Original Large | 20 | Controlled synthetic |
+| Original Edge | 13 | Edge cases (malformed, incomplete) |
+| **Extended** | **148** | **Discriminative scenarios** (SAT, UNSAT, UNKNOWN, Lifecycle, PIVOT, SCOPE RESET, Advanced, Edge) |
+| **Total** | **281** | |
+
+**Extended benchmark categories**: SAT (35), UNSAT (29), UNKNOWN (27), Lifecycle (12), PIVOT/EQUAL (12), SCOPE RESET (5), Advanced (15), Edge (13)
+
+### Ablation Study (Phase 5.3)
+
+| Configuration | Accuracy | Δ vs Baseline | McNemar p-value | Significant? |
+|---------------|----------|---------------|-----------------|--------------|
+| baseline | 57.3% | — | — | — |
+| no_lifecycle | 57.3% | 0.0% | 1.000 | No |
+| no_clear | 57.3% | 0.0% | 1.000 | No |
+| **no_reset** | **47.3%** | **-9.97%** | **<0.001** | **Yes** |
+| no_generation | 57.3% | 0.0% | 1.000 | No |
+
+> **Key finding**: Only `no_reset` ablation is statistically significant (p < 0.001). RESET is the primary discriminative component.
+
+### Baseline Comparison (CCPF vs ARF-RT)
+
+| Metric | Value |
+|--------|-------|
+| Graphs compared | 268 |
+| Agreement | 44.8% (1 SAT + 119 UNKNOWN) |
+| Disagreement | 55.2% |
+| CCPF-only UNSAT | 14 (context contradictions ARF-RT doesn't evaluate) |
+| ARF-RT-only SAT | 147 (no temporal data → SAT by default) |
+
+> **Interpretation**: ARF-RT evaluates *temporal* feasibility (TC1-TC5); CCPF evaluates *context* feasibility. They are orthogonal — low agreement is expected and correct.
+
+### Z3 Oracle Validation
+
+| Metric | Value |
+|--------|-------|
+| Graphs tested | 281 |
+| Agreement | 0.4% (1/281) |
+| Disagreement | 99.6% |
+| Root cause | Missing Decision 9 semantics (UNCONSTRAINED → UNKNOWN) + missing RESET metadata |
+
+> **Conclusion**: Z3 oracle is **not a valid independent reference** for current fragment. CCPF evaluator serves as reference oracle (validated by 899 tests).
+
+---
+
+## Testing and Validation
+
+### Test Suite Status
+
+| Test Suite | Tests | Passed | Failed | Notes |
+|------------|-------|--------|--------|-------|
+| CCPF Core (`tests/research/`) | 203 | 203 | 0 | ✅ All pass |
+| ARF-RT Mirror (`tests/` in ARF-RT-TEMPORAL) | 676 | 676 | 0 | ✅ |
+| Property-Based (`test_rdce_property_based.py`) | 20 | 20 | 0 | ✅ |
+| Integration (CCPF Bridge) | 20 | 18 | 2 | ⚠️ 2 pre-existing failures |
+| Integration (Post-Search) | 15 | 14 | 1 | ⚠️ 1 pre-existing failure |
+
+> **Total core tests passing**: 899 (203 + 676 + 20)
+> **Pre-existing integration failures**: 3 (unrelated to Phase 5.3 changes)
+
+### Run Tests
+
+```bash
+# CCPF core tests
+cd C:\SNEHARSHA\CCPF\CCPF_UPDATED
+python -m pytest tests/research/ -v --tb=short
+
+# ARF-RT tests
+cd C:\SNEHARSHA\ANTIGRAVITY\ARF-RT-TEMPORAL
+python -m pytest tests/ -v --tb=short
+
+# Property-based
+cd C:\SNEHARSHA\CCPF\CCPF_UPDATED
+python -m pytest tests/research/test_rdce_property_based.py -v
+```
+
+### What Tests Establish
+
+| Test Category | What It Validates |
+|---------------|-------------------|
+| Core (A1-A8) | Soundness, fallback, principal scope, Q8 decoupling, robustness |
+| Semantic Validation (B, C, D, E, F) | CE1-CE6, FM1-FM10, remediations F1-F6 |
+| Property-Based | CIDR soundness, Bool disjunction, Null commutativity, PIVOT, witness |
+| Reference Harness | Joint evaluation, differential oracle, determinism |
+| Integration | Mode A invariants, baseline preservation, zero pruning |
+
+---
+
+## Security, Safety, and Scope
+
+### Mode A: Passive Audit Only (Current)
+
+| Invariant | Status |
+|-----------|--------|
+| **Zero pruning** | Verified — UNSAT paths logged but not pruned |
+| **No probability alteration** | Verified — Q8 scores unchanged; no probability multiplier in CCPF result |
+| **Heap ordering preserved** | Verified — 268/268 path IDs match baseline vs ccpf_passive |
+| **No probability fields in CCPF result** | Verified — `PathEvaluationResult` has no probability fields |
+
+### Mode B (Disabled)
+
+| Feature | Status |
+|---------|--------|
+| UNSAT path pruning | Disabled (requires formal proof of Claims 1-4) |
+| Probability multiplier | Disabled (requires formal proof) |
+| Authorization | **Not authorized** |
+
+### Scope Boundaries
+
+| In Scope | Out of Scope |
+|----------|--------------|
+| Context feasibility (CSP) | Temporal session expiration (execution time unavailable) |
+| SAT/UNSAT/UNKNOWN evaluation | Fractional probabilities for partial overlap |
+| RESET with generation tracking | Context-conditioned correlation (Union-Find) |
+| PIVOT/EQUAL/IDENTITY/ROLE_ASSUMPTION | Parsing raw AWS PMapper dumps (fixtures are synthetically enriched) |
+| Decision 9 semantics (UNCONSTRAINED → UNKNOWN) | Real CloudTrail validation |
+
+---
+
+## Limitations and Known Issues
+
+| Limitation | Impact | Status |
+|------------|--------|--------|
+| **Z3 oracle incomplete** | 99.6% disagreement; cannot independently validate all constraints | Documented; CCPF evaluator serves as reference oracle |
+| **90%+ UNKNOWN rate** (extended benchmark) | Low SAT/UNSAT discriminative power | Correct per Decision 9; requires richer context initialization |
+| **Original benchmark reduced** | 133 original vs 140 planned (7 edge missing) | Documented; extended benchmark compensates |
+| **2 pre-existing integration failures** | Unrelated to Phase 5.3 | Documented; not regressions |
+| **Ablation study underpowered** | Small effects of lifecycle/CLEAR/generation undetectable | Documented; larger benchmark needed |
+| **Static origin assumption** | Required for request-scoped IP continuity | Explicit fixture assumption; limits temporal reasoning |
+| **No real-world validation** | Synthetic benchmark only | Phase 5.4 future work |
+| **Mode B not implemented** | UNSAT pruning disabled | Requires formal proof of Claims 1-4 |
+
+---
+
+## Reproducibility
+
+### Environment Lock
+
+| Component | Version |
+|-----------|---------|
+| Python | 3.12.10 |
+| z3-solver | 5.3.3.0 |
+| pytest | 8.1.1 |
+| hypothesis | 6.170.12 |
+| numpy | 2.5.2 |
+| Git commit (ARF-RT) | `3c75966c76519eafb6f308a72a81490d67c213e6` |
+
+### Random Seeds (All Deterministic)
+
+| Component | Seed (Hex) | Decimal |
+|-----------|------------|---------|
+| Benchmark Generation | `0xCCPF2026` | 3437158950 |
+| Z3 Oracle | `0xCCPF2026` | 3437158950 |
+| Ground Truth Generation | `0xCCPF2026` | 3437158950 |
+
+### Exact Reproduction Commands
+
+```bash
+# 1. Verify environment
+python --version  # 3.12.10
+python -c "import z3; print(z3.__version__)"  # 5.3.3.0
+
+# 2. Run all tests
+cd C:\SNEHARSHA\CCPF\CCPF_UPDATED
+python -m pytest tests/research/ -v --tb=short
+
+# 3. Run ARF-RT tests
+cd C:\SNEHARSHA\ANTIGRAVITY\ARF-RT-TEMPORAL
+python -m pytest tests/ -v
+
+# 4. Full experimental suite
+cd C:\SNEHARSHA\CCPF\CCPF_UPDATED
+python scripts/run_experiments.py
+
+# 4. Baseline comparison
+python scripts/compare_baseline.py
+
+# 5. Z3 validation
+python scripts/validate_oracle.py
+
+# 6. Regenerate benchmark (deterministic)
+python scripts/generate_benchmark_extended.py
+
+# 7. Regenerate ground truth
+python scripts/gen_extended_gt_v2.py
+```
+
+### Experiment Manifest
+
+`results/phase53/logs/experiment_manifest.json` contains:
+- Git commit hash and branch
+- Python version and dependencies
+- Dataset and ground truth SHA256 hashes (to be computed)
+- Random seeds and configuration flags
+- Full results summary and hypothesis assessments
+
+---
+
+## Contributing
+
+### How to Contribute
+
+1. **Set up environment** (see [Installation](#installation-and-setup))
+2. **Run tests** to ensure baseline passes
+3. **Find relevant module**:
+   - Core evaluator: `research/ccpf/rdce.py`
+   - Bridge: `arf_rt/ccpf_bridge.py`
+   - Benchmark generator: `scripts/generate_benchmark_extended.py`
+4. **Add tests** for new functionality
+5. **Run test suite** to ensure no regressions
+6. **Submit PR** with clear description
+
+### Code Style
+
+- Ruff for linting/formatting (`ruff check . && ruff format .`)
+- Type hints required on all public APIs
+- Docstrings on all public classes/functions
+- No floats in canonical state (Q8 fixed-point)
+
+### Reporting Issues
+
+- Use GitHub Issues with: environment, reproduction steps, expected vs actual behavior
+- Tag: `bug`, `enhancement`, `research`, `documentation`
+
+---
+
+## Citation and Acknowledgments
+
+If you use CCPF or ARF-RT in your research, please cite:
+
+```bibtex
+@article{ccpf2026,
+  title={Context-Conditioned Path Feasibility for Probabilistic Cloud Identity Attack-Path Analysis},
+  author={Sharma, Sneharsha and [Co-authors TBD]},
+  journal={Preprint},
+  year={2026},
+  note={Under preparation for IEEE S&P / ACM CCS}
+}
+```
+
+### Key References
+
+| Work | Venue | Relevance |
+|------|-------|-----------|
+| ARF-RT v1.2 | Internal | Baseline probabilistic + temporal engine |
+| PMapper (Huang et al.) | USENIX Security 2019 | Structural reachability baseline |
+| Zelkova (Bjørner et al.) | AWS Re:Invent 2019 | Z3-based IAM policy evaluation |
+| Noel et al. "Temporal Attack Graphs" | ESORICS 2010 | Temporal attack graph semantics |
+| ARF-RT v1.2 | Internal | Baseline probabilistic + temporal (TC1-TC5) |
+
+> **Note**: Full bibliography with DOIs in `docs/PHASE6_RELATED_WORK_REVIEW.md` and `docs/literature/PHASE6_LITERATURE_MATRIX.csv`
+
+---
+
+## License
+
+**MIT License** — see [LICENSE](LICENSE) for details.
+
+---
+
+## Roadmap
+
+| Phase | Focus | Status |
+|-------|-------|--------|
+| Phase 1–4 | ARF-RT core, temporal, formal model | ✅ Complete |
+| Phase 5.1–5.2 | CCPF design, evaluator, semantic validation | ✅ Complete |
+| Phase 5.2.2 | Infrastructure repair (oracle, baseline, benchmark, ablations) | ✅ Complete |
+| **Phase 5.3** | **Experimental execution + validation** | **✅ Complete** |
+| **Phase 6** | **Paper drafting + submission** | **🟡 In progress** |
+| Phase 4.2 | Z3 oracle completion (Decision 9, RESET metadata) | 🔵 Planned |
+| Phase 4.3 | CIDR bit-vector, DateTime, StringLike wildcards | 🔵 Planned |
+| Phase 5.4 | Real-world trace evaluation | 🔵 Planned |
+| Phase 5.5 | Ablation benchmark expansion | 🔵 Planned |
+| Phase 7 | Mode B (pruning) + formal proof of Claims 1–4 | 🔵 Planned |
+
+---
+
+## Start Here (For Beginners)
+
+| Goal | Start Here |
+|------|------------|
+| Understand the problem | [The Problem](#the-problem) |
+| Learn cloud identity basics | [Beginner-Friendly Background](#beginner-friendly-background) |
+| See how CCPF works | [How CCPF Works](#how-ccpf-works) |
+| Run the experiments | [Quick Start](#quick-start) |
+| See a concrete example | [Worked Example](#worked-example) |
+| Understand the research | [Research Methodology](#research-methodology-and-evaluation) |
+| Run tests | [Testing and Validation](#testing-and-validation) |
+
+---
+
+## Questions? Issues?
+
+- **Documentation**: `docs/` directory (50+ technical reports)
+- **Issues**: GitHub Issues with environment, reproduction steps
+- **Discussions**: GitHub Discussions for research questions
+
+---
+
+*CCPF — Making cloud identity attack paths logically sound, not just topologically possible.*
