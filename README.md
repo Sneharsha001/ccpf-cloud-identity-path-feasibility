@@ -1,5 +1,5 @@
 # CCPF — Context-Conditioned Path Feasibility
-
+............
 **An extension to ARF-RT that evaluates whether a cloud identity attack path is logically feasible under its required operational context (network origin, MFA, principal tags, etc.).**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
