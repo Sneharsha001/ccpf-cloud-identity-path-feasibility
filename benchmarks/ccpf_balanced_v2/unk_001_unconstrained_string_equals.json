@@ -1,0 +1,35 @@
+{
+  "graph_id": "unk_001_unconstrained_string_equals",
+  "category": "Unconstrained Key",
+  "expected_status": "UNKNOWN",
+  "rationale": "StringEquals on unconstrained key aws:SessionTag/Dept - never mentioned",
+  "witness": null,
+  "contradiction_rationale": null,
+  "unknown_rationale": "StringEquals on unconstrained key 'aws:SessionTag/Dept' on hop 1: Cannot verify equality on never-mentioned key",
+  "graph": {
+    "graph_id": "unk_001",
+    "size_tier": "small",
+    "context_specifications": [
+      {
+        "hop": 1,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "aws:SessionTag/Dept",
+            "operator": "StringEquals",
+            "values": [
+              "Engineering"
+            ],
+            "scope": "session"
+          }
+        ],
+        "produced_context": []
+      }
+    ],
+    "transitions": [],
+    "context_variables": [],
+    "paths": []
+  }
+}

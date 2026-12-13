@@ -1,0 +1,35 @@
+{
+  "graph_id": "unk_010",
+  "category": "Malformed Input",
+  "expected_status": "UNKNOWN",
+  "rationale": "Malformed CIDR value - not parseable",
+  "witness": null,
+  "contradiction_rationale": null,
+  "unknown_rationale": "MALFORMED_CIDR_VALUE: 'invalid-cidr'",
+  "graph": {
+    "graph_id": "unk_010",
+    "size_tier": "small",
+    "context_specifications": [
+      {
+        "hop": 1,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "aws:SourceIp",
+            "operator": "IpAddress",
+            "values": [
+              "invalid-cidr"
+            ],
+            "scope": "request"
+          }
+        ],
+        "produced_context": []
+      }
+    ],
+    "transitions": [],
+    "context_variables": [],
+    "paths": []
+  }
+}

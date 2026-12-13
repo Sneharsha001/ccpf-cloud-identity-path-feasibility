@@ -1,0 +1,43 @@
+{
+  "graph_id": "unsat_007",
+  "category": "Null Constraint",
+  "expected_status": "UNSAT",
+  "rationale": "Null(true) requires key absent, but key is PRESENT",
+  "witness": null,
+  "contradiction_rationale": "Null(true) assertion failed on hop 1 for 'aws:SessionTag/Dept': Key is present with concrete value",
+  "unknown_rationale": null,
+  "graph": {
+    "graph_id": "unsat_007",
+    "size_tier": "small",
+    "context_specifications": [
+      {
+        "hop": 1,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "aws:SessionTag/Dept",
+            "operator": "Null",
+            "values": [
+              "true"
+            ],
+            "scope": "session"
+          }
+        ],
+        "produced_context": [
+          {
+            "key": "aws:SessionTag/Dept",
+            "operation": "SET",
+            "value": "Engineering",
+            "scope": "session",
+            "attributes": {}
+          }
+        ]
+      }
+    ],
+    "transitions": [],
+    "context_variables": [],
+    "paths": []
+  }
+}

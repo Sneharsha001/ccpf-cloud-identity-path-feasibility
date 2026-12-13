@@ -1,0 +1,58 @@
+{
+  "graph_id": "unsat_031_cidr_disjoint",
+  "category": "CIDR Disjointness",
+  "expected_status": "UNSAT",
+  "rationale": "Disjoint CIDR under static origin - scenario 31",
+  "witness": null,
+  "contradiction_rationale": "CIDR intersection empty under static origin",
+  "unknown_rationale": null,
+  "graph": {
+    "graph_id": "unsat_031_cidr_disjoint",
+    "size_tier": "small",
+    "context_specifications": [
+      {
+        "hop": 1,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "aws:SourceIp",
+            "operator": "IpAddress",
+            "values": [
+              "10.0.0.0/16"
+            ],
+            "scope": "request"
+          }
+        ],
+        "produced_context": []
+      },
+      {
+        "hop": 2,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "aws:SourceIp",
+            "operator": "IpAddress",
+            "values": [
+              "192.168.0.0/16"
+            ],
+            "scope": "request"
+          }
+        ],
+        "produced_context": []
+      }
+    ],
+    "transitions": [],
+    "context_variables": [
+      {
+        "key": "aws:SourceIp",
+        "scope": "request",
+        "persistence_model": "persistent_under_static_origin_assumption"
+      }
+    ],
+    "paths": []
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "graph_id": "unsat_056_session_contradiction",
+  "category": "Session Tag Conflict",
+  "expected_status": "UNSAT",
+  "rationale": "Session tag contradiction - scenario 56",
+  "witness": null,
+  "contradiction_rationale": "Session string contradiction: active value clashes with required",
+  "unknown_rationale": null,
+  "graph": {
+    "graph_id": "unsat_056_session_contradiction",
+    "size_tier": "small",
+    "context_specifications": [
+      {
+        "hop": 1,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [],
+        "produced_context": [
+          {
+            "key": "aws:SessionTag/Dept",
+            "operation": "SET",
+            "value": "Sales",
+            "scope": "session",
+            "attributes": {}
+          }
+        ]
+      },
+      {
+        "hop": 2,
+        "edge_type": "s3:PutObject",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "aws:SessionTag/Dept",
+            "operator": "StringEquals",
+            "values": [
+              "Engineering"
+            ],
+            "scope": "session"
+          }
+        ],
+        "produced_context": []
+      }
+    ],
+    "transitions": [],
+    "context_variables": [],
+    "paths": []
+  }
+}

@@ -1,0 +1,7 @@
+# Submission Abstract
+
+We present CCPF (Context-Conditioned Path Feasibility), a domain-restricted deterministic constraint evaluator for multi-hop AWS identity attack paths. CCPF operates as a passive feasibility diagnostic (Mode A) layered on ARF-RT, a probabilistic attack-graph engine with temporal reasoning (TC1–TC5). CCPF evaluates IAM condition constraints—CIDR intersections, session/principal tag propagation, MFA requirements, ExternalId checks, and RESET operations with generation tracking—returning SAT, UNSAT, or UNKNOWN under a sound three-valued logic (Decision 9: UNCONSTRAINED → UNKNOWN).
+
+On a balanced benchmark of 160 scenarios (60 SAT, 60 UNSAT, 40 UNKNOWN) covering CIDR intersections, PIVOT transitions, EQUAL linkages, session/principal tag propagation, MFA, ExternalId, RESET with generation tracking, and unsupported operators, CCPF achieves 63.75% accuracy with zero false SAT/UNSAT predictions (precision 1.0 for SAT/UNSAT). The RESET operation with generation tracking is the primary discriminative component (McNemar χ²=24, p<0.001). CCPF integrates as a passive Mode A layer preserving ARF-RT's Top-K path IDs (268/268 match), probabilities, and heap ordering.
+
+We discuss limitations: synthetic benchmark, restricted IAM operator fragment (Tier 2 only), high UNKNOWN rate by Decision 9 design, static-origin assumption, lack of real-world trace validation, Mode B (UNSAT pruning) not implemented, and Z3 oracle incomplete (99.6% disagreement). The balanced benchmark and open-source implementation enable reproducible evaluation.

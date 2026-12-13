@@ -1,0 +1,78 @@
+{
+  "graph_id": "unsat_010_historical_reset_contradiction",
+  "category": "RESET Historical Contradiction",
+  "expected_status": "UNSAT",
+  "rationale": "RESET gen1 sets Dept=Sales, RESET gen2 sets Dept=Engineering, requirement checks gen1 value",
+  "witness": null,
+  "contradiction_rationale": "Historical RESET contradiction: generation 1 had value 'Sales', generation 2 has value 'Engineering', but requirement checks generation 1 value",
+  "unknown_rationale": null,
+  "graph": {
+    "graph_id": "unsat_010",
+    "size_tier": "small",
+    "context_specifications": [
+      {
+        "hop": 1,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [],
+        "produced_context": [
+          {
+            "key": "aws:SessionTag/Dept",
+            "operation": "SET",
+            "value": "Sales",
+            "scope": "session",
+            "attributes": {}
+          }
+        ]
+      },
+      {
+        "hop": 2,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [],
+        "produced_context": [
+          {
+            "key": "aws:SessionTag/Dept",
+            "operation": "RESET",
+            "value": "Engineering",
+            "scope": "session",
+            "attributes": {
+              "reset_metadata": {
+                "target_type": "KEY",
+                "target_key": "aws:SessionTag/Dept",
+                "target_scope": "session",
+                "initializer_source": "NEW_SESSION_ATTRIBUTES",
+                "generation_boundary": 2,
+                "provenance": {
+                  "aws:SessionTag/Dept": "Engineering"
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "hop": 3,
+        "edge_type": "s3:PutObject",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "aws:SessionTag/Dept",
+            "operator": "StringEquals",
+            "values": [
+              "Sales"
+            ],
+            "scope": "session"
+          }
+        ],
+        "produced_context": []
+      }
+    ],
+    "transitions": [],
+    "context_variables": [],
+    "paths": []
+  }
+}

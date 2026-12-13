@@ -1,0 +1,182 @@
+{
+  "version": "1.0",
+  "seed": "0xccpf2026",
+  "description": "Enterprise case study: Developer -> DeveloperRole -> PrivilegedRole -> S3 Resource",
+  "graph_id": "enterprise_case_study",
+  "size_tier": "small",
+  "context_specifications": [
+    {
+      "hop": 1,
+      "edge_type": "sts:AssumeRole",
+      "src_node_id": "dev_user",
+      "dst_node_id": "developer_role",
+      "required_context": [
+        {
+          "key": "aws:SourceIp",
+          "operator": "IpAddress",
+          "values": ["203.0.113.0/24"],
+          "scope": "request"
+        }
+      ],
+      "produced_context": [
+        {
+          "key": "aws:SessionTag/Project",
+          "operation": "SET",
+          "value": "ProjectAlpha",
+          "scope": "session",
+          "attributes": {}
+        },
+        {
+          "key": "aws:SessionTag/Environment",
+          "operation": "SET",
+          "value": "Development",
+          "scope": "session",
+          "attributes": {}
+        },
+        {
+          "key": "aws:PrincipalTag/Team",
+          "operation": "SET",
+          "value": "Engineering",
+          "scope": "principal",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "hop": 2,
+      "edge_type": "sts:AssumeRole",
+      "src_node_id": "developer_role",
+      "dst_node_id": "privileged_role",
+      "required_context": [
+        {
+          "key": "aws:PrincipalTag/Team",
+          "operator": "StringEquals",
+          "values": ["Engineering"],
+          "scope": "principal"
+        },
+        {
+          "key": "sts:ExternalId",
+          "operator": "StringEquals",
+          "values": ["ext-dev-12345"],
+          "scope": "config"
+        }
+      ],
+      "produced_context": [
+        {
+          "key": "aws:PrincipalTag/Team",
+          "operation": "SET",
+          "value": "Security",
+          "scope": "principal",
+          "attributes": {}
+        },
+        {
+          "key": "aws:SessionTag/Clearance",
+          "operation": "SET",
+          "value": "High",
+          "scope": "session",
+          "attributes": {}
+        },
+        {
+          "key": "aws:PrincipalTag/Department",
+          "operation": "RESET",
+          "value": "Security",
+          "scope": "principal",
+          "attributes": {
+            "reset_metadata": {
+              "target_type": "key",
+              "target_key": "aws:PrincipalTag/Department",
+              "target_scope": "principal",
+              "initializer_source": "target_role_attributes",
+              "generation_boundary": 1,
+              "provenance": {
+                "aws:PrincipalTag/Department": "Security"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "hop": 3,
+      "edge_type": "s3:PutObject",
+      "src_node_id": "privileged_role",
+      "dst_node_id": "s3_bucket",
+      "required_context": [
+        {
+          "key": "aws:SessionTag/Clearance",
+          "operator": "StringEquals",
+          "values": ["High"],
+          "scope": "session"
+        },
+        {
+          "key": "aws:PrincipalTag/Team",
+          "operator": "StringEquals",
+          "values": ["Security"],
+          "scope": "principal"
+        }
+      ],
+      "produced_context": []
+    }
+  ],
+  "transitions": [
+    {
+      "from_hop": 1,
+      "to_hop": 2,
+      "variable": "aws:PrincipalTag/Team",
+      "relation_type": "IDENTITY_DERIVATION",
+      "formula": "principal_tag_derived",
+      "rationale": "Principal tags derived from assumed role"
+    },
+    {
+      "from_hop": 2,
+      "to_hop": 3,
+      "variable": "aws:SessionTag/Clearance",
+      "relation_type": "EQUAL",
+      "formula": "session_tag_equal",
+      "rationale": "Session tags persist across standard actions"
+    }
+  ],
+  "context_variables": [
+    {
+      "key": "aws:SourceIp",
+      "scope": "request",
+      "persistence_model": "persistent_under_static_origin_assumption"
+    },
+    {
+      "key": "sts:ExternalId",
+      "scope": "config",
+      "persistence_model": "hop_local"
+    }
+  ],
+  "caller_config_inputs": {
+    "1": {
+      "hop": 1,
+      "inputs": {
+        "aws:MultiFactorAuthPresent": {
+          "key": "aws:MultiFactorAuthPresent",
+          "status": "present",
+          "value": "true",
+          "validation_error": null
+        }
+      }
+    },
+    "2": {
+      "hop": 2,
+      "inputs": {
+        "sts:ExternalId": {
+          "key": "sts:ExternalId",
+          "status": "present",
+          "value": "ext-dev-12345",
+          "validation_error": null
+        }
+      }
+    }
+  },
+  "paths": [
+    {
+      "path_id": "enterprise_case_study_path",
+      "hops": [1, 2, 3],
+      "description": "Developer -> DeveloperRole -> PrivilegedRole -> S3 Resource"
+    }
+  ]
+}

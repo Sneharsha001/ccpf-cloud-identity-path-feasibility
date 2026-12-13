@@ -1,0 +1,52 @@
+{
+  "graph_id": "unsat_045_mfa_contradiction",
+  "category": "MFA Contradiction",
+  "expected_status": "UNSAT",
+  "rationale": "MFA Bool contradiction - scenario 45",
+  "witness": null,
+  "contradiction_rationale": "Boolean identity contradiction: true vs false",
+  "unknown_rationale": null,
+  "graph": {
+    "graph_id": "unsat_045_mfa_contradiction",
+    "size_tier": "small",
+    "context_specifications": [
+      {
+        "hop": 1,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "aws:MultiFactorAuthPresent",
+            "operator": "Bool",
+            "values": [
+              "true"
+            ],
+            "scope": "session"
+          }
+        ],
+        "produced_context": []
+      },
+      {
+        "hop": 2,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "aws:MultiFactorAuthPresent",
+            "operator": "Bool",
+            "values": [
+              "false"
+            ],
+            "scope": "session"
+          }
+        ],
+        "produced_context": []
+      }
+    ],
+    "transitions": [],
+    "context_variables": [],
+    "paths": []
+  }
+}

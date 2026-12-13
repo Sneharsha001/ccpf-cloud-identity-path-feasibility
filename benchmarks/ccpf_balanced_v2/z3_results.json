@@ -1,0 +1,1476 @@
+{
+  "version": "1.0",
+  "oracle_version": "1.0",
+  "seed": "0xCCPF2026",
+  "results": [
+    {
+      "graph_id": "sat_001",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"10.0.0.0/16\"",
+        "hop_2_aws:SourceIp": "\"10.0.1.0/24\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_002",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"10.0.0.0/16\"",
+        "hop_2_aws:SourceIp": "\"10.0.1.0/24\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_003",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"10.0.0.0/16\"",
+        "hop_2_aws:SourceIp": "\"10.0.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_004",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"203.0.113.0/24\"",
+        "hop_2_aws:SourceIp": "\"198.51.100.0/24\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_005",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"10.0.0.0/16\"",
+        "hop_2_aws:SourceIp": "\"10.0.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_006",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_3_aws:SessionTag/Dept": "\"Engineering\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_007",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:MultiFactorAuthPresent": "\"true\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_008",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_sts:ExternalId": "\"ext-123\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_009",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_2_aws:PrincipalTag/Dept": "\"Engineering\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_010",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_3_aws:SessionTag/Dept": "\"Engineering\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_011",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"10.0.0.0/8\"",
+        "hop_2_aws:SourceIp": "\"10.0.0.0/16\"",
+        "hop_3_aws:SourceIp": "\"10.0.1.0/24\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_012",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"10.0.0.0/16\"",
+        "hop_2_aws:SourceIp": "\"\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_013",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_3_aws:SessionTag/Dept": "\"Engineering\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_014",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_2_aws:PrincipalTag/Dept": "\"Engineering\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_015",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_sts:ExternalId": "\"ext-123\"",
+        "hop_2_sts:ExternalId": "\"ext-123\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_016",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_5_aws:SessionTag/Dept": "\"Engineering\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_017",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:MultiFactorAuthPresent": "\"false\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_018",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"10.0.0.0/8\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_019",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_2_aws:RequestTag/Project": "\"Alpha\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_020",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SessionIssuer": "\"arn:aws:iam::123456789012:role/RoleB\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_021_cidr_compatible",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"10.0.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_022_session_tag_compatible",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SessionTag/Dept": "\"Engineering\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_023_mfa_satisfied",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:MultiFactorAuthPresent": "\"true\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_024_cidr_compatible",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"10.0.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_025_session_tag_compatible",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SessionTag/Dept": "\"Engineering\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_026_mfa_satisfied",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:MultiFactorAuthPresent": "\"true\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_027_cidr_compatible",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"10.0.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_028_session_tag_compatible",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SessionTag/Dept": "\"Engineering\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_029_mfa_satisfied",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:MultiFactorAuthPresent": "\"true\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_030_cidr_compatible",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"10.0.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_031_session_tag_compatible",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SessionTag/Dept": "\"Engineering\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_032_mfa_satisfied",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:MultiFactorAuthPresent": "\"true\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_033_cidr_compatible",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"10.0.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_034_session_tag_compatible",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SessionTag/Dept": "\"Engineering\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_035_mfa_satisfied",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:MultiFactorAuthPresent": "\"true\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_036_cidr_compatible",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"10.0.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_037_session_tag_compatible",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SessionTag/Dept": "\"Engineering\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_038_mfa_satisfied",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:MultiFactorAuthPresent": "\"true\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_039_cidr_compatible",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"10.0.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_040_session_tag_compatible",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SessionTag/Dept": "\"Engineering\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_041_mfa_satisfied",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:MultiFactorAuthPresent": "\"true\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_042_cidr_compatible",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"10.0.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_043_session_tag_compatible",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SessionTag/Dept": "\"Engineering\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_044_mfa_satisfied",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:MultiFactorAuthPresent": "\"true\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_045_cidr_compatible",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"10.0.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_046_session_tag_compatible",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SessionTag/Dept": "\"Engineering\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_047_mfa_satisfied",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:MultiFactorAuthPresent": "\"true\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_048_cidr_compatible",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"10.0.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_049_session_tag_compatible",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SessionTag/Dept": "\"Engineering\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_050_mfa_satisfied",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:MultiFactorAuthPresent": "\"true\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_051_cidr_compatible",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"10.0.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_052_session_tag_compatible",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SessionTag/Dept": "\"Engineering\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_053_mfa_satisfied",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:MultiFactorAuthPresent": "\"true\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_054_cidr_compatible",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"10.0.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_055_session_tag_compatible",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SessionTag/Dept": "\"Engineering\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_056_mfa_satisfied",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:MultiFactorAuthPresent": "\"true\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_057_cidr_compatible",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"10.0.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_058_session_tag_compatible",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SessionTag/Dept": "\"Engineering\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_059_mfa_satisfied",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:MultiFactorAuthPresent": "\"true\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "sat_060_cidr_compatible",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"10.0.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_001",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"10.0.0.0/16\"",
+        "hop_2_aws:SourceIp": "\"192.168.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_002",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_2_aws:SessionTag/Dept": "\"Engineering\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_003",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:MultiFactorAuthPresent": "\"true\"",
+        "hop_2_aws:MultiFactorAuthPresent": "\"false\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_004",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"203.0.113.0/24\"",
+        "hop_2_aws:SourceIp": "\"192.168.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_005",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"10.0.0.0/16\"",
+        "hop_2_aws:SourceIp": "\"192.168.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_006",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_2_aws:PrincipalTag/Dept": "\"Engineering\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_007",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {},
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_008",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {},
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_009",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"203.0.113.0/24\"",
+        "hop_2_aws:SourceIp": "\"\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_010",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_3_aws:SessionTag/Dept": "\"Sales\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_011_equal_disjoint",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"10.0.0.0/16\"",
+        "hop_2_aws:SourceIp": "\"192.168.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_012_principal_conflict",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_2_aws:PrincipalTag/Dept": "\"Engineering\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_013_cidr_disjoint",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"10.0.0.0/16\"",
+        "hop_2_aws:SourceIp": "\"192.168.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_014_session_contradiction",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_2_aws:SessionTag/Dept": "\"Engineering\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_015_mfa_contradiction",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:MultiFactorAuthPresent": "\"true\"",
+        "hop_2_aws:MultiFactorAuthPresent": "\"false\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_016_pivot_outside",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"203.0.113.0/24\"",
+        "hop_2_aws:SourceIp": "\"192.168.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_017_equal_disjoint",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"10.0.0.0/16\"",
+        "hop_2_aws:SourceIp": "\"192.168.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_018_principal_conflict",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_2_aws:PrincipalTag/Dept": "\"Engineering\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_019_cidr_disjoint",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"10.0.0.0/16\"",
+        "hop_2_aws:SourceIp": "\"192.168.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_020_session_contradiction",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_2_aws:SessionTag/Dept": "\"Engineering\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_021_mfa_contradiction",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:MultiFactorAuthPresent": "\"true\"",
+        "hop_2_aws:MultiFactorAuthPresent": "\"false\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_022_pivot_outside",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"203.0.113.0/24\"",
+        "hop_2_aws:SourceIp": "\"192.168.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_023_equal_disjoint",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"10.0.0.0/16\"",
+        "hop_2_aws:SourceIp": "\"192.168.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_024_principal_conflict",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_2_aws:PrincipalTag/Dept": "\"Engineering\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_025_cidr_disjoint",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"10.0.0.0/16\"",
+        "hop_2_aws:SourceIp": "\"192.168.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_026_session_contradiction",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_2_aws:SessionTag/Dept": "\"Engineering\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_027_mfa_contradiction",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:MultiFactorAuthPresent": "\"true\"",
+        "hop_2_aws:MultiFactorAuthPresent": "\"false\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_028_pivot_outside",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"203.0.113.0/24\"",
+        "hop_2_aws:SourceIp": "\"192.168.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_029_equal_disjoint",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"10.0.0.0/16\"",
+        "hop_2_aws:SourceIp": "\"192.168.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_030_principal_conflict",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_2_aws:PrincipalTag/Dept": "\"Engineering\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_031_cidr_disjoint",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"10.0.0.0/16\"",
+        "hop_2_aws:SourceIp": "\"192.168.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_032_session_contradiction",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_2_aws:SessionTag/Dept": "\"Engineering\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_033_mfa_contradiction",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:MultiFactorAuthPresent": "\"true\"",
+        "hop_2_aws:MultiFactorAuthPresent": "\"false\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_034_pivot_outside",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"203.0.113.0/24\"",
+        "hop_2_aws:SourceIp": "\"192.168.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_035_equal_disjoint",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"10.0.0.0/16\"",
+        "hop_2_aws:SourceIp": "\"192.168.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_036_principal_conflict",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_2_aws:PrincipalTag/Dept": "\"Engineering\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_037_cidr_disjoint",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"10.0.0.0/16\"",
+        "hop_2_aws:SourceIp": "\"192.168.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_038_session_contradiction",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_2_aws:SessionTag/Dept": "\"Engineering\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_039_mfa_contradiction",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:MultiFactorAuthPresent": "\"true\"",
+        "hop_2_aws:MultiFactorAuthPresent": "\"false\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_040_pivot_outside",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"203.0.113.0/24\"",
+        "hop_2_aws:SourceIp": "\"192.168.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_041_equal_disjoint",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"10.0.0.0/16\"",
+        "hop_2_aws:SourceIp": "\"192.168.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_042_principal_conflict",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_2_aws:PrincipalTag/Dept": "\"Engineering\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_043_cidr_disjoint",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"10.0.0.0/16\"",
+        "hop_2_aws:SourceIp": "\"192.168.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_044_session_contradiction",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_2_aws:SessionTag/Dept": "\"Engineering\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_045_mfa_contradiction",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:MultiFactorAuthPresent": "\"true\"",
+        "hop_2_aws:MultiFactorAuthPresent": "\"false\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_046_pivot_outside",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"203.0.113.0/24\"",
+        "hop_2_aws:SourceIp": "\"192.168.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_047_equal_disjoint",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"10.0.0.0/16\"",
+        "hop_2_aws:SourceIp": "\"192.168.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_048_principal_conflict",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_2_aws:PrincipalTag/Dept": "\"Engineering\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_049_cidr_disjoint",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"10.0.0.0/16\"",
+        "hop_2_aws:SourceIp": "\"192.168.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_050_session_contradiction",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_2_aws:SessionTag/Dept": "\"Engineering\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_051_mfa_contradiction",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:MultiFactorAuthPresent": "\"true\"",
+        "hop_2_aws:MultiFactorAuthPresent": "\"false\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_052_pivot_outside",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"203.0.113.0/24\"",
+        "hop_2_aws:SourceIp": "\"192.168.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_053_equal_disjoint",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"10.0.0.0/16\"",
+        "hop_2_aws:SourceIp": "\"192.168.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_054_principal_conflict",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_2_aws:PrincipalTag/Dept": "\"Engineering\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_055_cidr_disjoint",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"10.0.0.0/16\"",
+        "hop_2_aws:SourceIp": "\"192.168.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_056_session_contradiction",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_2_aws:SessionTag/Dept": "\"Engineering\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_057_mfa_contradiction",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:MultiFactorAuthPresent": "\"true\"",
+        "hop_2_aws:MultiFactorAuthPresent": "\"false\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_058_pivot_outside",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"203.0.113.0/24\"",
+        "hop_2_aws:SourceIp": "\"192.168.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_059_equal_disjoint",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"10.0.0.0/16\"",
+        "hop_2_aws:SourceIp": "\"192.168.0.0/16\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unsat_060_principal_conflict",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_2_aws:PrincipalTag/Dept": "\"Engineering\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unk_001",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SessionTag/Dept": "\"Engineering\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unk_002",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:MultiFactorAuthPresent": "\"true\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unk_003",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {},
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unk_004",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {},
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unk_005",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SessionTag/Dept": "\"Finance*\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unk_006",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_sts:ExternalId": "\"ext-123\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unk_007",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {},
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unk_008",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"10.0.0.0/16\"",
+        "hop_2_aws:SourceIp": "\"2001:db8::/32\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unk_009",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:PrincipalOrgID": "\"o-12345678\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unk_010",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SourceIp": "\"invalid-cidr\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unk_011_unconstrained_string",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SessionTag/Dept11": "\"value\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unk_012_unconstrained_bool",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:MultiFactorAuthPresent12": "\"true\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unk_013_missing_reset_init",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {},
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unk_014_unsupported_op",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SessionTag/Dept14": "\"value*\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unk_015_missing_config",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_sts:ExternalId15": "\"ext-123\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unk_016_unconstrained_string",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SessionTag/Dept16": "\"value\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unk_017_unconstrained_bool",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:MultiFactorAuthPresent17": "\"true\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unk_018_missing_reset_init",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {},
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unk_019_unsupported_op",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SessionTag/Dept19": "\"value*\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unk_020_missing_config",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_sts:ExternalId20": "\"ext-123\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unk_021_unconstrained_string",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SessionTag/Dept21": "\"value\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unk_022_unconstrained_bool",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:MultiFactorAuthPresent22": "\"true\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unk_023_missing_reset_init",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {},
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unk_024_unsupported_op",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SessionTag/Dept24": "\"value*\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unk_025_missing_config",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_sts:ExternalId25": "\"ext-123\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unk_026_unconstrained_string",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SessionTag/Dept26": "\"value\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unk_027_unconstrained_bool",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:MultiFactorAuthPresent27": "\"true\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unk_028_missing_reset_init",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {},
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unk_029_unsupported_op",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SessionTag/Dept29": "\"value*\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unk_030_missing_config",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_sts:ExternalId30": "\"ext-123\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unk_031_unconstrained_string",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SessionTag/Dept31": "\"value\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unk_032_unconstrained_bool",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:MultiFactorAuthPresent32": "\"true\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unk_033_missing_reset_init",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {},
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unk_034_unsupported_op",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SessionTag/Dept34": "\"value*\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unk_035_missing_config",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_sts:ExternalId35": "\"ext-123\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unk_036_unconstrained_string",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SessionTag/Dept36": "\"value\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unk_037_unconstrained_bool",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:MultiFactorAuthPresent37": "\"true\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unk_038_missing_reset_init",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {},
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unk_039_unsupported_op",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_aws:SessionTag/Dept39": "\"value*\""
+      },
+      "ground_truth": "SAT"
+    },
+    {
+      "graph_id": "unk_040_missing_config",
+      "size_tier": "small",
+      "status": "SAT",
+      "witness": {
+        "hop_1_sts:ExternalId40": "\"ext-123\""
+      },
+      "ground_truth": "SAT"
+    }
+  ],
+  "dataset_path": "benchmarks\\ccpf_balanced_v2\\balanced_benchmark_v1.json",
+  "dataset_version": "1.0",
+  "dataset_sha256": ""
+}

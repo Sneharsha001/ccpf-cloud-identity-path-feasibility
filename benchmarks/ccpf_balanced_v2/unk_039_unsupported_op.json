@@ -1,0 +1,35 @@
+{
+  "graph_id": "unk_039_unsupported_op",
+  "category": "Unsupported Operator",
+  "expected_status": "UNKNOWN",
+  "rationale": "Unsupported operator - scenario 39",
+  "witness": null,
+  "contradiction_rationale": null,
+  "unknown_rationale": "UNSUPPORTED_WILDCARD_PATTERN_IN_STRINGLIKE: ['value*']",
+  "graph": {
+    "graph_id": "unk_039_unsupported_op",
+    "size_tier": "small",
+    "context_specifications": [
+      {
+        "hop": 1,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "aws:SessionTag/Dept39",
+            "operator": "StringLike",
+            "values": [
+              "value*"
+            ],
+            "scope": "session"
+          }
+        ],
+        "produced_context": []
+      }
+    ],
+    "transitions": [],
+    "context_variables": [],
+    "paths": []
+  }
+}

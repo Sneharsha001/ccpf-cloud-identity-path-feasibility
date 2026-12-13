@@ -1,0 +1,62 @@
+{
+  "graph_id": "sat_001_compatible_cidr_chain",
+  "category": "CIDR Intersection",
+  "expected_status": "SAT",
+  "rationale": "Two compatible CIDR blocks under static origin: 10.0.0.0/16 and 10.0.1.0/24 intersect",
+  "witness": {
+    "aws:SourceIp": "10.0.1.5",
+    "hop_1_SourceIp": "10.0.1.5",
+    "hop_2_SourceIp": "10.0.1.5"
+  },
+  "contradiction_rationale": null,
+  "unknown_rationale": null,
+  "graph": {
+    "graph_id": "sat_001",
+    "size_tier": "small",
+    "context_specifications": [
+      {
+        "hop": 1,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "aws:SourceIp",
+            "operator": "IpAddress",
+            "values": [
+              "10.0.0.0/16"
+            ],
+            "scope": "request"
+          }
+        ],
+        "produced_context": []
+      },
+      {
+        "hop": 2,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "aws:SourceIp",
+            "operator": "IpAddress",
+            "values": [
+              "10.0.1.0/24"
+            ],
+            "scope": "request"
+          }
+        ],
+        "produced_context": []
+      }
+    ],
+    "transitions": [],
+    "context_variables": [
+      {
+        "key": "aws:SourceIp",
+        "scope": "request",
+        "persistence_model": "persistent_under_static_origin_assumption"
+      }
+    ],
+    "paths": []
+  }
+}

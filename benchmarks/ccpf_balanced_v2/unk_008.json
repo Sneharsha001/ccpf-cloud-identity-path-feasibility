@@ -1,0 +1,58 @@
+{
+  "graph_id": "unk_008",
+  "category": "Mixed IP Version",
+  "expected_status": "UNKNOWN",
+  "rationale": "Mixed IPv4 and IPv6 CIDRs under static origin - unsupported",
+  "witness": null,
+  "contradiction_rationale": null,
+  "unknown_rationale": "UNSUPPORTED_MIXED_IP_VERSIONS: Mixed IPv4 and IPv6 in predicate values",
+  "graph": {
+    "graph_id": "unk_008",
+    "size_tier": "small",
+    "context_specifications": [
+      {
+        "hop": 1,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "aws:SourceIp",
+            "operator": "IpAddress",
+            "values": [
+              "10.0.0.0/16"
+            ],
+            "scope": "request"
+          }
+        ],
+        "produced_context": []
+      },
+      {
+        "hop": 2,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "aws:SourceIp",
+            "operator": "IpAddress",
+            "values": [
+              "2001:db8::/32"
+            ],
+            "scope": "request"
+          }
+        ],
+        "produced_context": []
+      }
+    ],
+    "transitions": [],
+    "context_variables": [
+      {
+        "key": "aws:SourceIp",
+        "scope": "request",
+        "persistence_model": "persistent_under_static_origin_assumption"
+      }
+    ],
+    "paths": []
+  }
+}

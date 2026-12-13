@@ -1,0 +1,45 @@
+{
+  "graph_id": "sat_020",
+  "category": "Session Issuer",
+  "expected_status": "SAT",
+  "rationale": "SessionIssuer constraint matches assumed role ARN",
+  "witness": {
+    "aws:SessionIssuer": "arn:aws:iam::123456789012:role/RoleB"
+  },
+  "contradiction_rationale": null,
+  "unknown_rationale": null,
+  "graph": {
+    "graph_id": "sat_020",
+    "size_tier": "small",
+    "context_specifications": [
+      {
+        "hop": 1,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "aws:SessionIssuer",
+            "operator": "StringEquals",
+            "values": [
+              "arn:aws:iam::123456789012:role/RoleB"
+            ],
+            "scope": "session"
+          }
+        ],
+        "produced_context": [
+          {
+            "key": "aws:SessionIssuer",
+            "operation": "SET",
+            "value": "arn:aws:iam::123456789012:role/RoleB",
+            "scope": "session",
+            "attributes": {}
+          }
+        ]
+      }
+    ],
+    "transitions": [],
+    "context_variables": [],
+    "paths": []
+  }
+}

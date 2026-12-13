@@ -1,0 +1,77 @@
+{
+  "graph_id": "sat_016_multi_hop_session_chain",
+  "category": "Session Tag Propagation",
+  "expected_status": "SAT",
+  "rationale": "Session tag persists across 5 standard action hops",
+  "witness": {
+    "aws:SessionTag/Dept": "Engineering"
+  },
+  "contradiction_rationale": null,
+  "unknown_rationale": null,
+  "graph": {
+    "graph_id": "sat_016",
+    "size_tier": "small",
+    "context_specifications": [
+      {
+        "hop": 1,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [],
+        "produced_context": [
+          {
+            "key": "aws:SessionTag/Dept",
+            "operation": "SET",
+            "value": "Engineering",
+            "scope": "session",
+            "attributes": {}
+          }
+        ]
+      },
+      {
+        "hop": 2,
+        "edge_type": "ec2:RunInstances",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [],
+        "produced_context": []
+      },
+      {
+        "hop": 3,
+        "edge_type": "ec2:DescribeInstances",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [],
+        "produced_context": []
+      },
+      {
+        "hop": 4,
+        "edge_type": "s3:GetObject",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [],
+        "produced_context": []
+      },
+      {
+        "hop": 5,
+        "edge_type": "s3:PutObject",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "aws:SessionTag/Dept",
+            "operator": "StringEquals",
+            "values": [
+              "Engineering"
+            ],
+            "scope": "session"
+          }
+        ],
+        "produced_context": []
+      }
+    ],
+    "transitions": [],
+    "context_variables": [],
+    "paths": []
+  }
+}

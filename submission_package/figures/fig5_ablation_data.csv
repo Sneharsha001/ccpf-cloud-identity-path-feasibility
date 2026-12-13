@@ -1,0 +1,6 @@
+Configuration,Accuracy
+baseline,63.75
+no_lifecycle,63.75
+no_clear,63.75
+no_reset,47.34
+no_generation,63.75

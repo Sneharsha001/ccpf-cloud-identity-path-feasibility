@@ -1,0 +1,5 @@
+Scope,Lifecycle,Continuity Rule,Example Keys
+REQUEST,Static Origin,Static Origin Assumption,"SourceIp, RequestTag/*"
+SESSION,STS Token Lifetime,Reset at AssumeRole,"MFA, SessionTag/*, SessionIssuer"
+PRINCIPAL,AssumeRole Boundary,Reset at AssumeRole,"PrincipalTag/*, PrincipalArn"
+CONFIG,Per-Hop Parameter,Hop-Local (Consumed),sts:ExternalId

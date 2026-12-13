@@ -1,0 +1,35 @@
+{
+  "graph_id": "unk_016_unconstrained_string",
+  "category": "Unconstrained Key",
+  "expected_status": "UNKNOWN",
+  "rationale": "StringEquals on unconstrained key - scenario 16",
+  "witness": null,
+  "contradiction_rationale": null,
+  "unknown_rationale": "StringEquals on unconstrained key 'aws:SessionTag/Dept16' on hop 1",
+  "graph": {
+    "graph_id": "unk_016_unconstrained_string",
+    "size_tier": "small",
+    "context_specifications": [
+      {
+        "hop": 1,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "aws:SessionTag/Dept16",
+            "operator": "StringEquals",
+            "values": [
+              "value"
+            ],
+            "scope": "session"
+          }
+        ],
+        "produced_context": []
+      }
+    ],
+    "transitions": [],
+    "context_variables": [],
+    "paths": []
+  }
+}

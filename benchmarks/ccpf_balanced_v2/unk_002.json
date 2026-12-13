@@ -1,0 +1,35 @@
+{
+  "graph_id": "unk_002",
+  "category": "Unconstrained Key",
+  "expected_status": "UNKNOWN",
+  "rationale": "Bool on unconstrained key aws:MultiFactorAuthPresent - never mentioned",
+  "witness": null,
+  "contradiction_rationale": null,
+  "unknown_rationale": "Bool on unconstrained key 'aws:MultiFactorAuthPresent' on hop 1: Cannot verify boolean value on unconstrained key",
+  "graph": {
+    "graph_id": "unk_002",
+    "size_tier": "small",
+    "context_specifications": [
+      {
+        "hop": 1,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "aws:MultiFactorAuthPresent",
+            "operator": "Bool",
+            "values": [
+              "true"
+            ],
+            "scope": "session"
+          }
+        ],
+        "produced_context": []
+      }
+    ],
+    "transitions": [],
+    "context_variables": [],
+    "paths": []
+  }
+}

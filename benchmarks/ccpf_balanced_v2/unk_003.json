@@ -1,0 +1,35 @@
+{
+  "graph_id": "unk_003",
+  "category": "Unconstrained Key",
+  "expected_status": "UNKNOWN",
+  "rationale": "Null on unconstrained key aws:SessionTag/Dept - never mentioned",
+  "witness": null,
+  "contradiction_rationale": null,
+  "unknown_rationale": "Null(true) assertion on hop 1 for 'aws:SessionTag/Dept': Key is unconstrained, cannot verify absence",
+  "graph": {
+    "graph_id": "unk_003",
+    "size_tier": "small",
+    "context_specifications": [
+      {
+        "hop": 1,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "aws:SessionTag/Dept",
+            "operator": "Null",
+            "values": [
+              "true"
+            ],
+            "scope": "session"
+          }
+        ],
+        "produced_context": []
+      }
+    ],
+    "transitions": [],
+    "context_variables": [],
+    "paths": []
+  }
+}

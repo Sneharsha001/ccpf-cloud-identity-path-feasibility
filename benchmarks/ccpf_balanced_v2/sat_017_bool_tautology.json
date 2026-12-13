@@ -1,0 +1,38 @@
+{
+  "graph_id": "sat_017_bool_tautology",
+  "category": "MFA Requirement",
+  "expected_status": "SAT",
+  "rationale": "Bool constraint with both true and false values is tautology, always SAT",
+  "witness": {
+    "aws:MultiFactorAuthPresent": "true"
+  },
+  "contradiction_rationale": null,
+  "unknown_rationale": null,
+  "graph": {
+    "graph_id": "sat_017",
+    "size_tier": "small",
+    "context_specifications": [
+      {
+        "hop": 1,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "aws:MultiFactorAuthPresent",
+            "operator": "Bool",
+            "values": [
+              "true",
+              "false"
+            ],
+            "scope": "session"
+          }
+        ],
+        "produced_context": []
+      }
+    ],
+    "transitions": [],
+    "context_variables": [],
+    "paths": []
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "graph_id": "unsat_009",
+  "category": "PIVOT Transition",
+  "expected_status": "UNSAT",
+  "rationale": "PIVOT rebinds to concrete IP that falls inside denied CIDR",
+  "witness": null,
+  "contradiction_rationale": "Network pivot contradiction on hop 2: Pivot IP 198.51.100.50 is inside denied CIDR 198.51.100.0/24",
+  "unknown_rationale": null,
+  "graph": {
+    "graph_id": "unsat_009",
+    "size_tier": "small",
+    "context_specifications": [
+      {
+        "hop": 1,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "aws:SourceIp",
+            "operator": "IpAddress",
+            "values": [
+              "203.0.113.0/24"
+            ],
+            "scope": "request"
+          }
+        ],
+        "produced_context": [
+          {
+            "key": "network_execution_origin",
+            "operation": "SET",
+            "value": "198.51.100.50",
+            "scope": "request",
+            "attributes": {}
+          },
+          {
+            "key": "aws:SourceIp",
+            "operation": "SET",
+            "value": "198.51.100.50",
+            "scope": "request",
+            "attributes": {}
+          }
+        ]
+      },
+      {
+        "hop": 2,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "aws:SourceIp",
+            "operator": "NotIpAddress",
+            "values": [
+              "198.51.100.0/24"
+            ],
+            "scope": "request"
+          }
+        ],
+        "produced_context": []
+      }
+    ],
+    "transitions": [
+      {
+        "from_hop": 1,
+        "to_hop": 2,
+        "variable": "aws:SourceIp",
+        "relation_type": "PIVOT_TRANSITION"
+      }
+    ],
+    "context_variables": [],
+    "paths": []
+  }
+}

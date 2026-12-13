@@ -1,0 +1,65 @@
+{
+  "graph_id": "unsat_005",
+  "category": "EQUAL Constraint",
+  "expected_status": "UNSAT",
+  "rationale": "EQUAL linkage on SourceIp with disjoint CIDRs",
+  "witness": null,
+  "contradiction_rationale": "Contradictory persistent context under linked origin (static origin or EQUAL SourceIp transitions): CIDRs on hop 1 ([10.0.0.0/16]) are disjoint from hop 2 ([192.168.0.0/16])",
+  "unknown_rationale": null,
+  "graph": {
+    "graph_id": "unsat_005",
+    "size_tier": "small",
+    "context_specifications": [
+      {
+        "hop": 1,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "aws:SourceIp",
+            "operator": "IpAddress",
+            "values": [
+              "10.0.0.0/16"
+            ],
+            "scope": "request"
+          }
+        ],
+        "produced_context": []
+      },
+      {
+        "hop": 2,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "aws:SourceIp",
+            "operator": "IpAddress",
+            "values": [
+              "192.168.0.0/16"
+            ],
+            "scope": "request"
+          }
+        ],
+        "produced_context": []
+      }
+    ],
+    "transitions": [
+      {
+        "from_hop": 1,
+        "to_hop": 2,
+        "variable": "aws:SourceIp",
+        "relation_type": "EQUAL"
+      }
+    ],
+    "context_variables": [
+      {
+        "key": "aws:SourceIp",
+        "scope": "request",
+        "persistence_model": "persistent_under_static_origin_assumption"
+      }
+    ],
+    "paths": []
+  }
+}

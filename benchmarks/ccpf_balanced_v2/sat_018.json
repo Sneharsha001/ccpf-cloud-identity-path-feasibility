@@ -1,0 +1,52 @@
+{
+  "graph_id": "sat_018",
+  "category": "CIDR Intersection",
+  "expected_status": "SAT",
+  "rationale": "Multiple NotIpAddress constraints with compatible allowed range",
+  "witness": {
+    "aws:SourceIp": "10.0.0.5"
+  },
+  "contradiction_rationale": null,
+  "unknown_rationale": null,
+  "graph": {
+    "graph_id": "sat_018",
+    "size_tier": "small",
+    "context_specifications": [
+      {
+        "hop": 1,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "aws:SourceIp",
+            "operator": "IpAddress",
+            "values": [
+              "10.0.0.0/8"
+            ],
+            "scope": "request"
+          },
+          {
+            "key": "aws:SourceIp",
+            "operator": "NotIpAddress",
+            "values": [
+              "192.168.0.0/16",
+              "172.16.0.0/12"
+            ],
+            "scope": "request"
+          }
+        ],
+        "produced_context": []
+      }
+    ],
+    "transitions": [],
+    "context_variables": [
+      {
+        "key": "aws:SourceIp",
+        "scope": "request",
+        "persistence_model": "persistent_under_static_origin_assumption"
+      }
+    ],
+    "paths": []
+  }
+}

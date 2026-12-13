@@ -1,0 +1,43 @@
+{
+  "graph_id": "unk_028_missing_reset_init",
+  "category": "Missing RESET Initializer",
+  "expected_status": "UNKNOWN",
+  "rationale": "RESET missing initializer - scenario 28",
+  "witness": null,
+  "contradiction_rationale": null,
+  "unknown_rationale": "RESET missing initializer value for key 'aws:SessionTag/Dept28'",
+  "graph": {
+    "graph_id": "unk_028_missing_reset_init",
+    "size_tier": "small",
+    "context_specifications": [
+      {
+        "hop": 1,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [],
+        "produced_context": [
+          {
+            "key": "aws:SessionTag/Dept28",
+            "operation": "RESET",
+            "value": "value",
+            "scope": "session",
+            "attributes": {
+              "reset_metadata": {
+                "target_type": "KEY",
+                "target_key": "aws:SessionTag/Dept28",
+                "target_scope": "session",
+                "initializer_source": "NEW_SESSION_ATTRIBUTES",
+                "generation_boundary": 1,
+                "provenance": {}
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "transitions": [],
+    "context_variables": [],
+    "paths": []
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "graph_id": "sat_054_cidr_compatible",
+  "category": "Generated SAT",
+  "expected_status": "SAT",
+  "rationale": "Generated SAT scenario 54 - compatible CIDR constraints",
+  "witness": {
+    "aws:SourceIp": "10.0.0.5"
+  },
+  "contradiction_rationale": null,
+  "unknown_rationale": null,
+  "graph": {
+    "graph_id": "sat_054_cidr_compatible",
+    "size_tier": "small",
+    "context_specifications": [
+      {
+        "hop": 1,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "aws:SourceIp",
+            "operator": "IpAddress",
+            "values": [
+              "10.0.0.0/16"
+            ],
+            "scope": "request"
+          }
+        ],
+        "produced_context": [
+          {
+            "key": "aws:SourceIp",
+            "operation": "SET",
+            "value": "10.0.0.5",
+            "scope": "request",
+            "attributes": {}
+          }
+        ]
+      }
+    ],
+    "transitions": [],
+    "context_variables": [
+      {
+        "key": "aws:SourceIp",
+        "scope": "request",
+        "persistence_model": "persistent_under_static_origin_assumption"
+      }
+    ],
+    "paths": []
+  }
+}

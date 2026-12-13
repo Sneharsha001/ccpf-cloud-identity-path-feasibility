@@ -1,0 +1,53 @@
+{
+  "graph_id": "sat_019",
+  "category": "Request Tag",
+  "expected_status": "SAT",
+  "rationale": "Request tag set and required on subsequent hop",
+  "witness": {
+    "aws:RequestTag/Project": "Alpha"
+  },
+  "contradiction_rationale": null,
+  "unknown_rationale": null,
+  "graph": {
+    "graph_id": "sat_019",
+    "size_tier": "small",
+    "context_specifications": [
+      {
+        "hop": 1,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [],
+        "produced_context": [
+          {
+            "key": "aws:RequestTag/Project",
+            "operation": "SET",
+            "value": "Alpha",
+            "scope": "request",
+            "attributes": {}
+          }
+        ]
+      },
+      {
+        "hop": 2,
+        "edge_type": "s3:PutObject",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "aws:RequestTag/Project",
+            "operator": "StringEquals",
+            "values": [
+              "Alpha"
+            ],
+            "scope": "request"
+          }
+        ],
+        "produced_context": []
+      }
+    ],
+    "transitions": [],
+    "context_variables": [],
+    "paths": []
+  }
+}

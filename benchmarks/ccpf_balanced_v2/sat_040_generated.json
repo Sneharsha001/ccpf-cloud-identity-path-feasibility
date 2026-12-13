@@ -1,0 +1,45 @@
+{
+  "graph_id": "sat_040_generated",
+  "category": "Generated SAT",
+  "expected_status": "SAT",
+  "rationale": "Generated SAT scenario 40 - compatible session tag",
+  "witness": {
+    "aws:SessionTag/Dept": "Engineering"
+  },
+  "contradiction_rationale": null,
+  "unknown_rationale": null,
+  "graph": {
+    "graph_id": "sat_040_gen",
+    "size_tier": "small",
+    "context_specifications": [
+      {
+        "hop": 1,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "aws:SessionTag/Dept",
+            "operator": "StringEquals",
+            "values": [
+              "Engineering"
+            ],
+            "scope": "session"
+          }
+        ],
+        "produced_context": [
+          {
+            "key": "aws:SessionTag/Dept",
+            "operation": "SET",
+            "value": "Engineering",
+            "scope": "session",
+            "attributes": {}
+          }
+        ]
+      }
+    ],
+    "transitions": [],
+    "context_variables": [],
+    "paths": []
+  }
+}

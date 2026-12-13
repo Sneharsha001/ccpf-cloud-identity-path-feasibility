@@ -1,6 +1,6 @@
 # Phase 6: Benchmark Reconciliation Report
 
-**Date:** 2026-11-04  
+**Date:** 2026-12-08  
 **Workspace:** `C:\SNEHARSHA\CCPF\CCPF_UPDATED`
 
 ---
@@ -11,11 +11,11 @@
 
 | Dataset | File | Graphs | Ground Truth | Status |
 |---------|------|--------|--------------|--------|
-| Small | `exp_small_v1.json` | 50 | 50 | YES |
-| Medium | `exp_medium_v1.json` | 50 | 50 | YES |
-| Large | `exp_large_v1.json` | 20 | 20 | YES |
+| Small | `exp_small_v1.json` | 50 | 50 | OK |
+| Medium | `exp_medium_v1.json` | 50 | 50 | OK |
+| Large | `exp_large_v1.json` | 20 | 20 | OK |
 | Edge | `exp_edge_v1.json` | 13 | 20 | 7 extra GT |
-| Extended | `exp_extended_v1.json` | 148 | 148 | YES |
+| Extended | `exp_extended_v1.json` | 148 | 148 | OK |
 | **Total** | | **281** | **288** | **7 stale GT** |
 
 ### 1.2 Historical Size Evolution
@@ -28,7 +28,7 @@
 | Phase 5.2.2 Total | Combined | 290 | 281 | -9 |
 | Phase 5.3 Execution | Experimental | 281 | 281 | Verified |
 
-**Key Finding**: The "140 original" claim in Phase 5.1 was a design target; actual delivery was 133 graphs (7 edge graphs missing). The extended benchmark added 148 (target ~150), giving 281 total.
+**Key Finding:** The "140 original" claim in Phase 5.1 was a design target; actual delivery was 133 graphs (7 edge graphs missing). The extended benchmark added 148 (target ~150), giving 281 total.
 
 ---
 
@@ -92,13 +92,13 @@
 
 ### 4.1 Ground Truth File Mapping
 
-| Ground Truth File | Source Dataset | Results | Graphs in Dataset |
-|-------------------|----------------|---------|-------------------|
-| `exp_small_v1_ground_truth_v1.json` | `exp_small_v1.json` | 50 | 50 YES |
-| `exp_medium_v1_ground_truth_v1.json` | `exp_medium_v1.json` | 50 | 50 YES |
-| `exp_large_v1_ground_truth_v1.json` | `exp_large_v1.json` | 20 | 20 YES |
-| `exp_edge_v1_ground_truth_v1.json` | `exp_edge_v1.json` | **20** | **13** EXTRA |
-| `exp_extended_v1_ground_truth_v1.json` | `exp_extended_v1.json` | 148 | 148 YES |
+| Ground Truth File | Source Dataset | Results | Graphs in Dataset | Status |
+|-------------------|----------------|---------|-------------------|--------|
+| `exp_small_v1_ground_truth_v1.json` | `exp_small_v1.json` | 50 | 50 | OK |
+| `exp_medium_v1_ground_truth_v1.json` | `exp_medium_v1.json` | 50 | 50 | OK |
+| `exp_large_v1_ground_truth_v1.json` | `exp_large_v1.json` | 20 | 20 | OK |
+| `exp_edge_v1_ground_truth_v1.json` | `exp_edge_v1.json` | **20** | **13** | EXTRA |
+| `exp_extended_v1_ground_truth_v1.json` | `exp_extended_v1.json` | 148 | 148 | OK |
 
 ### 4.2 Edge Dataset Discrepancy
 
@@ -112,7 +112,7 @@
 
 ---
 
-## 4. Extended Benchmark Ground Truth Distribution Detail
+## 5. Extended Benchmark Ground Truth Distribution Detail
 
 | Category | SAT | UNSAT | UNKNOWN | Total |
 |----------|-----|-------|---------|-------|
@@ -191,5 +191,5 @@ All datasets follow the same schema:
 
 ---
 
-**Reconciliation Complete**: 2026-11-04  
+**Reconciliation Complete**: 2026-12-08  
 **All benchmark datasets accounted for and mapped.**

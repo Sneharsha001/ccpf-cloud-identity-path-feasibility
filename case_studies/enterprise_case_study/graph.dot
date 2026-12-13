@@ -1,0 +1,52 @@
+digraph EnterpriseCaseStudy {
+    rankdir=LR;
+    node [shape=box, style=filled, fontname="Arial", fontsize=11];
+    edge [fontname="Arial", fontsize=10];
+    
+    // Nodes
+    dev_user [label="dev_user\n(Developer)", fillcolor="#e8f5e9", color="#2e7d32", penwidth=1.5];
+    developer_role [label="DeveloperRole\n(Engineering)", fillcolor="#fff3e0", color="#ef6c00", penwidth=1.5];
+    privileged_role [label="PrivilegedRole\n(Security)", fillcolor="#ffebee", color="#c62828", penwidth=1.5];
+    s3_bucket [label="S3 Bucket\n(Sensitive Data)", fillcolor="#fce4ec", color="#ad1457", penwidth=1.5];
+    
+    // Edges with constraints
+    dev_user -> developer_role [
+        label="Hop 1: sts:AssumeRole\nMFA=true\nSourceIp∈203.0.113.0/24\nProduces:\n  Team=Engineering\n  Project=ProjectAlpha\n  Env=Development",
+        color="#2e7d32",
+        penwidth=2.0,
+        fontname="Arial",
+        fontsize=9
+    ];
+    
+    developer_role -> privileged_role [
+        label="Hop 2: sts:AssumeRole\nRequires:\n  Team=Engineering\n  ExternalId=ext-dev-12345\nProduces:\n  Team=Security\n  Clearance=High\n  RESET Department=Security (gen1)",
+        color="#1565c0",
+        penwidth=2.0,
+        fontname="Arial",
+        fontsize=9
+    ];
+    
+    privileged_role -> s3_bucket [
+        label="Hop 3: s3:PutObject\nRequires:\n  Clearance=High\n  Team=Security\nSAT ✅",
+        color="#c62828",
+        penwidth=2.0,
+        fontname="Arial",
+        fontsize=9
+    ];
+    
+    // Legend
+    subgraph cluster_legend {
+        label="Feasibility Legend";
+        style=dashed;
+        color="#666666";
+        sat [label="SAT (Feasible)", fillcolor="#c8e6c9", shape=box, style=filled];
+        unsat [label="UNSAT (Infeasible)", fillcolor="#ffcdd2", shape=box, style=filled];
+        unknown [label="UNKNOWN (Inconclusive)", fillcolor="#fff9c4", shape=box, style=filled];
+    }
+    
+    // Title
+    labelloc="t";
+    label="Enterprise Case Study: Developer → DeveloperRole → PrivilegedRole → S3 Resource";
+    fontsize=14;
+    fontname="Arial";
+}

@@ -1,0 +1,45 @@
+{
+  "graph_id": "sat_007",
+  "category": "MFA Requirement",
+  "expected_status": "SAT",
+  "rationale": "Bool constraint requiring MFA=true, satisfied by concrete true value",
+  "witness": {
+    "aws:MultiFactorAuthPresent": "true"
+  },
+  "contradiction_rationale": null,
+  "unknown_rationale": null,
+  "graph": {
+    "graph_id": "sat_007",
+    "size_tier": "small",
+    "context_specifications": [
+      {
+        "hop": 1,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "aws:MultiFactorAuthPresent",
+            "operator": "Bool",
+            "values": [
+              "true"
+            ],
+            "scope": "session"
+          }
+        ],
+        "produced_context": [
+          {
+            "key": "aws:MultiFactorAuthPresent",
+            "operation": "SET",
+            "value": "true",
+            "scope": "session",
+            "attributes": {}
+          }
+        ]
+      }
+    ],
+    "transitions": [],
+    "context_variables": [],
+    "paths": []
+  }
+}

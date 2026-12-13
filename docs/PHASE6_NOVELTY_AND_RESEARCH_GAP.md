@@ -32,7 +32,7 @@
 ### 2.1 CCPF vs. Prior Systems
 
 | Capability | PMapper | Cartography | Zelkova | ARF-RT | CCPF (This Work) | Novel? |
-|------------|---------|-------------|---------|--------|------------------|--------|
+|---|---|---|---|---|---|---|
 | Structural reachability | Yes | Yes | No | Yes | Yes (via ARF-RT) | No |
 | Probabilistic ranking | No | No | No | Yes | Yes (inherits) | No |
 | Temporal feasibility (TC1-TC5) | No | No | No | Yes | Yes (inherits) | No |
@@ -50,7 +50,7 @@
 ### 2.2 Novelty Claims Supported by Evidence
 
 | Novelty Claim | Supported By | Evidence Strength |
-|---------------|--------------|-------------------|
+|---|---|---|
 | C1: First formal 4-scope CSP for multi-hop cloud identity feasibility | Comparative table, literature review | **Strong** — no prior work combines 4 scopes + multi-hop + CSP |
 | C2: First restricted deterministic evaluator (RDCE) for BFS integration | Technical docs, implementation | **Strong** — Z3/SMT too heavyweight; RDCE is pure Python, zero-dep |
 | C3: First scoped RESET with generation tracking & provenance | Ablation study, formal model | **Strong** — no prior RESET with generation tracking |
@@ -64,7 +64,7 @@
 ### 2.1 Identified Gaps in Prior Work
 
 | Gap | Prior Work Coverage | CCPF Addresses? |
-|-----|---------------------|-----------------|
+|---|---|---|
 | Multi-hop CSP feasibility | None (single-request only) | **Yes (C1)** |
 | Lightweight CSP for BFS | Z3/SMT too heavy | **Yes (C2)** |
 | Scoped RESET with generations | None | **Yes (C3)** |
@@ -76,23 +76,50 @@
 ### 2.2 Gap Substantiation Assessment
 
 | Gap | Substantiation Level | Evidence |
-|-----|---------------------|----------|
+|---|---|---|
 | Multi-hop CSP feasibility | **Strongly substantiated** | No prior work on multi-hop CSP for cloud identity; all prior work is single-request (Zelkova, Parliament, Cloudsplaining) |
 | Lightweight CSP for BFS | **Strongly substantiated** | Z3/SMT standard but too heavy; RDCE is novel pure-Python restricted evaluator |
 | Scoped RESET with generations | **Strongly substantiated** | No prior work on RESET with generation tracking for AssumeRole boundaries |
 | CSP + probabilistic integration | **Strongly substantiated** | ARF-RT has probabilistic; no prior CSP integration; CCPF is first Mode A integration |
 | Discriminative CSP benchmark | **Strongly substantiated** | No prior discriminative CSP benchmark for cloud identity attack paths |
-| Scope-aware continuity | **Partially substantiated** | Session scope in some works (Zelkova); 4-scope model is novel |
-| RESET with provenance | **Strongly substantiated** | No prior RESET with generation tracking and provenance |
+| Scope-aware context continuity | **Partially substantiated** | Session scope in some works (Zelkova); 4-scope model is novel |
+| RESET with provenance | **Strongly substantiated** | No prior work on RESET with generation tracking and provenance |
 
 ---
 
-## 3. Novelty Assessment by Contribution
+## 2.3 Novelty Assessment by Contribution
 
-### Contribution C1: Formal 4-Scope CSP Model
+| Contribution | Novelty Level | Substantiation |
+|---|---|---|
+| C1: 4-Scope CSP Model | **Novel** | Strong |
+| C2: RDCE Evaluator | **Novel** | Strong |
+| C3: RESET Generations | **Novel** | Strong |
+| C4: Mode A Integration | **Novel** | Strong |
+| C5: Experimental Infra | **Partially Novel** | Medium |
+
+---
+
+## 2. Overlapping Contributions Assessment
+
+| Prior Work | Overlapping Capability | CCPF Distinction |
+|---|---|---|
+| Zelkova (Amazon) | IAM policy CSP, SMT-based | Single-request only; Z3-based (heavy); no path composition |
+| PMapper | Structural reachability, escalation | No CSP; no probabilistic; no temporal |
+| ARF-RT | Probabilistic search, temporal TC1-TC5 | No CCPF context feasibility |
+| Parliament/Cloudsplaining | IAM linting, single-request eval | Static analysis; no path feasibility |
+| SMT-based IAM (Bjørner et al.) | Z3 encoding of IAM | Single-request; Z3-based (heavyweight) |
+| Temporal attack graphs (Noel et al.) | Temporal reasoning | No IAM context; no CSP |
+
+**Conclusion:** No single prior work covers the combination of capabilities that CCPF provides.
+
+---
+
+## 2. Novelty Assessment by Contribution
+
+### 2.1 Contribution C1: 4-Scope CSP Model
 
 | Aspect | Assessment |
-|--------|------------|
+|---|---|
 | **Algorithmic novelty** | **Novel** — First 4-scope (R/S/P/C) CSP for multi-hop cloud identity |
 | **Formal novelty** | **Novel** — First formal scope-aware lifecycle rules (static origin, session carry, principal reset, config per-hop) |
 | **Experimental novelty** | **Novel** — CE1-CE6 counterexamples validate scope semantics |
@@ -103,7 +130,7 @@
 ### Contribution C2: Restricted Deterministic Constraint Evaluator (RDCE)
 
 | Aspect | Assessment |
-|--------|------------|
+|---|---|
 | **Algorithmic novelty** | **Novel** — First pure-Python restricted evaluator for cloud IAM CSP |
 | **Architectural novelty** | **Novel** — Designed for BFS integration (zero-dep, deterministic, sub-ms) |
 | **Soundness contract** | Novel — Mandatory soundness (UNSAT => contradiction); permitted incompleteness (UNKNOWN) |
@@ -114,7 +141,7 @@
 ### Contribution C3: RESET with Generation Tracking
 
 | Aspect | Assessment |
-|--------|------------|
+|---|---|
 | **Algorithmic novelty** | **Novel** — First scoped RESET (KEY/SCOPE) with generation boundary |
 | **Provenance tracking** | **Novel** — First RESET with initializer source + provenance dict |
 | **Historical contradiction** | **Novel** — First detection of gen1=A, gen2=B, req=gen1 contradiction |
@@ -126,9 +153,9 @@
 ### Contribution C4: Mode A Passive Integration
 
 | Aspect | Assessment |
-|--------|------------|
+|---|---|
 | **Architectural novelty** | **Novel** — First CSP layer as passive audit on probabilistic search |
-| **Mode A invariant** | **Novel** — Zero pruning, probability preservation, heap invariance |
+| **Mode A invariant** | **Novel** — Zero pruning, no probability alteration, heap invariance |
 | **Probability decoupling** | **Novel** — Q8 underfloor explicitly separated from UNSAT |
 | **Prior art overlap** | ARF-RT has no CSP; Zelkova/Policy sims are separate tools |
 
@@ -137,7 +164,7 @@
 ### Contribution C5: Experimental Infrastructure
 
 | Aspect | Assessment |
-|--------|------------|
+|---|---|
 | **Benchmark novelty** | **Novel** — First discriminative CSP benchmark for cloud identity (148 extended scenarios) |
 | **Ablation framework** | **Novel** — First functional ablations for CSP components |
 | **Z3 oracle validation** | Partial — Z3 incomplete (99.6% disagreement) |
@@ -150,31 +177,31 @@
 ## 3. Overlapping Contributions Assessment
 
 | Prior Work | Overlapping Capability | CCPF Distinction |
-|------------|----------------------|------------------|
+|---|---|---|
 | Zelkova (Amazon) | IAM policy CSP, SMT-based | Single-request only; Z3-based (heavy); no path composition |
 | PMapper | Structural reachability, escalation | No CSP; no probabilistic; no temporal |
-| ARF-RT | Probabilistic search, temporal TC1-TC5 | No CSP feasibility layer |
+| ARF-RT | Probabilistic search, temporal TC1-TC5 | No CCPF context feasibility |
 | Parliament/Cloudsplaining | IAM linting, single-request eval | Static analysis; no path feasibility |
 | SMT-based IAM (Bjørner et al.) | Z3 encoding of IAM | Single-request; Z3-based (heavyweight) |
 | Temporal attack graphs (Noel et al.) | Temporal reasoning | No IAM context; no CSP |
 
-**Conclusion**: No single prior work covers the combination of (CSP feasibility + probabilistic ranking + temporal context + scoped lifecycle + RESET generations) that CCPF provides.
+**Conclusion:** No single prior work covers the combination of capabilities that CCPF provides.
 
 ---
 
-## 4. Novelty Verdict
+## 3. Novelty Verdict
 
-### 4.1 Overall Assessment
+### 3.1 Overall Assessment
 
 | Contribution | Novelty Level | Substantiation |
-|--------------|---------------|----------------|
+|---|---|---|
 | C1: 4-Scope CSP Model | **Novel** | Strong |
 | C2: RDCE Evaluator | **Novel** | Strong |
 | C3: RESET Generations | **Novel** | Strong |
 | C4: Mode A Integration | **Novel** | Strong |
 | C5: Experimental Infra | **Partially Novel** | Medium |
 
-### 4.2 Overall Research Gap Status
+### 3.2 Overall Research Gap Status
 
 **VERDICT: STRONGLY SUBSTANTIATED**
 
@@ -186,10 +213,10 @@ The research gap is **strongly substantiated** by:
 
 ---
 
-## 5. Limitations to Novelty Claims
+## 4. Known Limitations to Novelty Claims
 
 | Limitation | Impact on Novelty |
-|------------|-------------------|
+|---|---|
 | Z3 oracle incomplete | C5 validation partial; cannot claim independent solver validation |
 | 90%+ UNKNOWN rate | C5 discriminative power limited; benchmark design issue |
 | Benchmark synthetic | C5 ecological validity limited; no real-world trace validation |
@@ -198,15 +225,15 @@ The research gap is **strongly substantiated** by:
 
 ---
 
-## 5. Final Novelty Verdict
+## 4. Final Novelty Verdict
 
 **OVERALL: RESEARCH GAP STRONGLY SUBSTANTIATED**
 
 The research gap is **strongly substantiated**. CCPF provides 4 novel technical contributions (C1-C4) and 1 partially novel experimental contribution (C5). The combination of (CSP feasibility + probabilistic ranking + temporal context + scoped lifecycle + RESET generations) in a single system with passive Mode A integration has no precedent in the literature.
 
-**Recommendation**: Proceed with paper drafting emphasizing C1-C4 as core technical contributions, C5 as experimental contribution with acknowledged limitations.
+**Recommendation:** Proceed with paper drafting emphasizing C1-C4 as core technical contributions, C5 as experimental contribution with acknowledged limitations.
 
 ---
 
-**Validation Completed**: 2026-11-04  
-**Status**: Research gap strongly substantiated — proceed with paper drafting
+**Validation Completed:** 2026-11-04  
+**Status:** Research gap strongly substantiated — proceed with paper drafting

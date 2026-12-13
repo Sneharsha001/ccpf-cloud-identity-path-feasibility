@@ -1,0 +1,35 @@
+{
+  "graph_id": "unk_032_unconstrained_bool",
+  "category": "Unconstrained Key",
+  "expected_status": "UNKNOWN",
+  "rationale": "Bool on unconstrained key - scenario 32",
+  "witness": null,
+  "contradiction_rationale": null,
+  "unknown_rationale": "Bool on unconstrained key 'aws:MultiFactorAuthPresent32' on hop 1",
+  "graph": {
+    "graph_id": "unk_032_unconstrained_bool",
+    "size_tier": "small",
+    "context_specifications": [
+      {
+        "hop": 1,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "aws:MultiFactorAuthPresent32",
+            "operator": "Bool",
+            "values": [
+              "true"
+            ],
+            "scope": "session"
+          }
+        ],
+        "produced_context": []
+      }
+    ],
+    "transitions": [],
+    "context_variables": [],
+    "paths": []
+  }
+}

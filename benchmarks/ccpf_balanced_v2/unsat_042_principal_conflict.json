@@ -1,0 +1,58 @@
+{
+  "graph_id": "unsat_042_principal_conflict",
+  "category": "Principal Tag Conflict",
+  "expected_status": "UNSAT",
+  "rationale": "Principal tag conflict via IDENTITY_DERIVATION - scenario 42",
+  "witness": null,
+  "contradiction_rationale": "Principal tag contradiction across AssumeRole",
+  "unknown_rationale": null,
+  "graph": {
+    "graph_id": "unsat_042_principal_conflict",
+    "size_tier": "small",
+    "context_specifications": [
+      {
+        "hop": 1,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [],
+        "produced_context": [
+          {
+            "key": "aws:PrincipalTag/Dept",
+            "operation": "SET",
+            "value": "Sales",
+            "scope": "principal",
+            "attributes": {}
+          }
+        ]
+      },
+      {
+        "hop": 2,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "aws:PrincipalTag/Dept",
+            "operator": "StringEquals",
+            "values": [
+              "Engineering"
+            ],
+            "scope": "principal"
+          }
+        ],
+        "produced_context": []
+      }
+    ],
+    "transitions": [
+      {
+        "from_hop": 1,
+        "to_hop": 2,
+        "variable": "aws:PrincipalTag/Dept",
+        "relation_type": "IDENTITY_DERIVATION"
+      }
+    ],
+    "context_variables": [],
+    "paths": []
+  }
+}

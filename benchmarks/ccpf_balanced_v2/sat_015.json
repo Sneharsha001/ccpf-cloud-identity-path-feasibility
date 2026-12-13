@@ -1,0 +1,71 @@
+{
+  "graph_id": "sat_015",
+  "category": "External-ID Constraint",
+  "expected_status": "SAT",
+  "rationale": "ExternalId EQUAL across hops with same value",
+  "witness": {
+    "sts:ExternalId": "ext-123"
+  },
+  "contradiction_rationale": null,
+  "unknown_rationale": null,
+  "graph": {
+    "graph_id": "sat_015",
+    "size_tier": "small",
+    "context_specifications": [
+      {
+        "hop": 1,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "sts:ExternalId",
+            "operator": "StringEquals",
+            "values": [
+              "ext-123"
+            ],
+            "scope": "config"
+          }
+        ],
+        "produced_context": [
+          {
+            "key": "sts:ExternalId",
+            "operation": "SET",
+            "value": "ext-123",
+            "scope": "config",
+            "attributes": {
+              "caller_config": true
+            }
+          }
+        ]
+      },
+      {
+        "hop": 2,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "sts:ExternalId",
+            "operator": "StringEquals",
+            "values": [
+              "ext-123"
+            ],
+            "scope": "config"
+          }
+        ],
+        "produced_context": []
+      }
+    ],
+    "transitions": [
+      {
+        "from_hop": 1,
+        "to_hop": 2,
+        "variable": "sts:ExternalId",
+        "relation_type": "EQUAL"
+      }
+    ],
+    "context_variables": [],
+    "paths": []
+  }
+}

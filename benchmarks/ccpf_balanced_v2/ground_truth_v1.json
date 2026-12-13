@@ -1,0 +1,1411 @@
+{
+  "version": "1.0",
+  "benchmark": "balanced_benchmark_v1",
+  "seed": "0xccpf2026",
+  "results": [
+    {
+      "graph_id": "sat_001",
+      "expected_status": "SAT",
+      "rationale": "Two compatible CIDR blocks under static origin: 10.0.0.0/16 and 10.0.1.0/24 intersect",
+      "witness": {
+        "aws:SourceIp": "10.0.1.5",
+        "hop_1_SourceIp": "10.0.1.5",
+        "hop_2_SourceIp": "10.0.1.5"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_002",
+      "expected_status": "SAT",
+      "rationale": "Subnet CIDR fully contained in parent: 10.0.1.0/24 subset of 10.0.0.0/16",
+      "witness": {
+        "aws:SourceIp": "10.0.1.10"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_003",
+      "expected_status": "SAT",
+      "rationale": "Multiple CIDRs on same hop, one compatible with static origin",
+      "witness": {
+        "aws:SourceIp": "10.0.0.5"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_004",
+      "expected_status": "SAT",
+      "rationale": "PIVOT rebinds SourceIp from network_execution_origin to concrete IP inside allowed CIDR",
+      "witness": {
+        "hop_1_SourceIp": "203.0.113.0/24",
+        "hop_2_SourceIp": "198.51.100.50",
+        "aws:SourceIp": "198.51.100.50"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_005",
+      "expected_status": "SAT",
+      "rationale": "EQUAL linkage on SourceIp with compatible CIDRs under static origin",
+      "witness": {
+        "aws:SourceIp": "10.0.0.5"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_006",
+      "expected_status": "SAT",
+      "rationale": "Session tag set on hop 1, carried over to hop 2, compatible value required on hop 3",
+      "witness": {
+        "aws:SessionTag/Dept": "Engineering"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_007",
+      "expected_status": "SAT",
+      "rationale": "Bool constraint requiring MFA=true, satisfied by concrete true value",
+      "witness": {
+        "aws:MultiFactorAuthPresent": "true"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_008",
+      "expected_status": "SAT",
+      "rationale": "CONFIG scope ExternalId provided and matches requirement",
+      "witness": {
+        "sts:ExternalId": "ext-123"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_009",
+      "expected_status": "SAT",
+      "rationale": "Principal tag on assumed role matches requirement",
+      "witness": {
+        "aws:PrincipalTag/Dept": "Engineering"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_010",
+      "expected_status": "SAT",
+      "rationale": "RESET establishes new generation with valid initializer, later requirement matches new generation",
+      "witness": {
+        "aws:SessionTag/Dept": "Engineering"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_011",
+      "expected_status": "SAT",
+      "rationale": "Three-hop chain with compatible CIDRs under static origin",
+      "witness": {
+        "aws:SourceIp": "10.0.0.5"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_012",
+      "expected_status": "SAT",
+      "rationale": "IpAddress allows 10.0.0.0/16, NotIpAddress denies 192.168.0.0/16 - compatible",
+      "witness": {
+        "aws:SourceIp": "10.0.0.5"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_013",
+      "expected_status": "SAT",
+      "rationale": "RESET session tag across AssumeRole boundary with valid initializer",
+      "witness": {
+        "aws:SessionTag/Dept": "Engineering"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_014",
+      "expected_status": "SAT",
+      "rationale": "Principal tag reset on AssumeRole with target role attributes",
+      "witness": {
+        "aws:PrincipalTag/Dept": "Engineering"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_015",
+      "expected_status": "SAT",
+      "rationale": "ExternalId EQUAL across hops with same value",
+      "witness": {
+        "sts:ExternalId": "ext-123"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_016",
+      "expected_status": "SAT",
+      "rationale": "Session tag persists across 5 standard action hops",
+      "witness": {
+        "aws:SessionTag/Dept": "Engineering"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_017",
+      "expected_status": "SAT",
+      "rationale": "Bool constraint with both true and false values is tautology, always SAT",
+      "witness": {
+        "aws:MultiFactorAuthPresent": "true"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_018",
+      "expected_status": "SAT",
+      "rationale": "Multiple NotIpAddress constraints with compatible allowed range",
+      "witness": {
+        "aws:SourceIp": "10.0.0.5"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_019",
+      "expected_status": "SAT",
+      "rationale": "Request tag set and required on subsequent hop",
+      "witness": {
+        "aws:RequestTag/Project": "Alpha"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_020",
+      "expected_status": "SAT",
+      "rationale": "SessionIssuer constraint matches assumed role ARN",
+      "witness": {
+        "aws:SessionIssuer": "arn:aws:iam::123456789012:role/RoleB"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_021_cidr_compatible",
+      "expected_status": "SAT",
+      "rationale": "Generated SAT scenario 21 - compatible CIDR constraints",
+      "witness": {
+        "aws:SourceIp": "10.0.0.5"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_022_session_tag_compatible",
+      "expected_status": "SAT",
+      "rationale": "Generated SAT scenario 22 - compatible session tag",
+      "witness": {
+        "aws:SessionTag/Dept": "Engineering"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_023_mfa_satisfied",
+      "expected_status": "SAT",
+      "rationale": "Generated SAT scenario 23 - MFA satisfied",
+      "witness": {
+        "aws:MultiFactorAuthPresent": "true"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_024_cidr_compatible",
+      "expected_status": "SAT",
+      "rationale": "Generated SAT scenario 24 - compatible CIDR constraints",
+      "witness": {
+        "aws:SourceIp": "10.0.0.5"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_025_session_tag_compatible",
+      "expected_status": "SAT",
+      "rationale": "Generated SAT scenario 25 - compatible session tag",
+      "witness": {
+        "aws:SessionTag/Dept": "Engineering"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_026_mfa_satisfied",
+      "expected_status": "SAT",
+      "rationale": "Generated SAT scenario 26 - MFA satisfied",
+      "witness": {
+        "aws:MultiFactorAuthPresent": "true"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_027_cidr_compatible",
+      "expected_status": "SAT",
+      "rationale": "Generated SAT scenario 27 - compatible CIDR constraints",
+      "witness": {
+        "aws:SourceIp": "10.0.0.5"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_028_session_tag_compatible",
+      "expected_status": "SAT",
+      "rationale": "Generated SAT scenario 28 - compatible session tag",
+      "witness": {
+        "aws:SessionTag/Dept": "Engineering"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_029_mfa_satisfied",
+      "expected_status": "SAT",
+      "rationale": "Generated SAT scenario 29 - MFA satisfied",
+      "witness": {
+        "aws:MultiFactorAuthPresent": "true"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_030_cidr_compatible",
+      "expected_status": "SAT",
+      "rationale": "Generated SAT scenario 30 - compatible CIDR constraints",
+      "witness": {
+        "aws:SourceIp": "10.0.0.5"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_031_session_tag_compatible",
+      "expected_status": "SAT",
+      "rationale": "Generated SAT scenario 31 - compatible session tag",
+      "witness": {
+        "aws:SessionTag/Dept": "Engineering"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_032_mfa_satisfied",
+      "expected_status": "SAT",
+      "rationale": "Generated SAT scenario 32 - MFA satisfied",
+      "witness": {
+        "aws:MultiFactorAuthPresent": "true"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_033_cidr_compatible",
+      "expected_status": "SAT",
+      "rationale": "Generated SAT scenario 33 - compatible CIDR constraints",
+      "witness": {
+        "aws:SourceIp": "10.0.0.5"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_034_session_tag_compatible",
+      "expected_status": "SAT",
+      "rationale": "Generated SAT scenario 34 - compatible session tag",
+      "witness": {
+        "aws:SessionTag/Dept": "Engineering"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_035_mfa_satisfied",
+      "expected_status": "SAT",
+      "rationale": "Generated SAT scenario 35 - MFA satisfied",
+      "witness": {
+        "aws:MultiFactorAuthPresent": "true"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_036_cidr_compatible",
+      "expected_status": "SAT",
+      "rationale": "Generated SAT scenario 36 - compatible CIDR constraints",
+      "witness": {
+        "aws:SourceIp": "10.0.0.5"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_037_session_tag_compatible",
+      "expected_status": "SAT",
+      "rationale": "Generated SAT scenario 37 - compatible session tag",
+      "witness": {
+        "aws:SessionTag/Dept": "Engineering"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_038_mfa_satisfied",
+      "expected_status": "SAT",
+      "rationale": "Generated SAT scenario 38 - MFA satisfied",
+      "witness": {
+        "aws:MultiFactorAuthPresent": "true"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_039_cidr_compatible",
+      "expected_status": "SAT",
+      "rationale": "Generated SAT scenario 39 - compatible CIDR constraints",
+      "witness": {
+        "aws:SourceIp": "10.0.0.5"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_040_session_tag_compatible",
+      "expected_status": "SAT",
+      "rationale": "Generated SAT scenario 40 - compatible session tag",
+      "witness": {
+        "aws:SessionTag/Dept": "Engineering"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_041_mfa_satisfied",
+      "expected_status": "SAT",
+      "rationale": "Generated SAT scenario 41 - MFA satisfied",
+      "witness": {
+        "aws:MultiFactorAuthPresent": "true"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_042_cidr_compatible",
+      "expected_status": "SAT",
+      "rationale": "Generated SAT scenario 42 - compatible CIDR constraints",
+      "witness": {
+        "aws:SourceIp": "10.0.0.5"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_043_session_tag_compatible",
+      "expected_status": "SAT",
+      "rationale": "Generated SAT scenario 43 - compatible session tag",
+      "witness": {
+        "aws:SessionTag/Dept": "Engineering"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_044_mfa_satisfied",
+      "expected_status": "SAT",
+      "rationale": "Generated SAT scenario 44 - MFA satisfied",
+      "witness": {
+        "aws:MultiFactorAuthPresent": "true"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_045_cidr_compatible",
+      "expected_status": "SAT",
+      "rationale": "Generated SAT scenario 45 - compatible CIDR constraints",
+      "witness": {
+        "aws:SourceIp": "10.0.0.5"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_046_session_tag_compatible",
+      "expected_status": "SAT",
+      "rationale": "Generated SAT scenario 46 - compatible session tag",
+      "witness": {
+        "aws:SessionTag/Dept": "Engineering"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_047_mfa_satisfied",
+      "expected_status": "SAT",
+      "rationale": "Generated SAT scenario 47 - MFA satisfied",
+      "witness": {
+        "aws:MultiFactorAuthPresent": "true"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_048_cidr_compatible",
+      "expected_status": "SAT",
+      "rationale": "Generated SAT scenario 48 - compatible CIDR constraints",
+      "witness": {
+        "aws:SourceIp": "10.0.0.5"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_049_session_tag_compatible",
+      "expected_status": "SAT",
+      "rationale": "Generated SAT scenario 49 - compatible session tag",
+      "witness": {
+        "aws:SessionTag/Dept": "Engineering"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_050_mfa_satisfied",
+      "expected_status": "SAT",
+      "rationale": "Generated SAT scenario 50 - MFA satisfied",
+      "witness": {
+        "aws:MultiFactorAuthPresent": "true"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_051_cidr_compatible",
+      "expected_status": "SAT",
+      "rationale": "Generated SAT scenario 51 - compatible CIDR constraints",
+      "witness": {
+        "aws:SourceIp": "10.0.0.5"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_052_session_tag_compatible",
+      "expected_status": "SAT",
+      "rationale": "Generated SAT scenario 52 - compatible session tag",
+      "witness": {
+        "aws:SessionTag/Dept": "Engineering"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_053_mfa_satisfied",
+      "expected_status": "SAT",
+      "rationale": "Generated SAT scenario 53 - MFA satisfied",
+      "witness": {
+        "aws:MultiFactorAuthPresent": "true"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_054_cidr_compatible",
+      "expected_status": "SAT",
+      "rationale": "Generated SAT scenario 54 - compatible CIDR constraints",
+      "witness": {
+        "aws:SourceIp": "10.0.0.5"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_055_session_tag_compatible",
+      "expected_status": "SAT",
+      "rationale": "Generated SAT scenario 55 - compatible session tag",
+      "witness": {
+        "aws:SessionTag/Dept": "Engineering"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_056_mfa_satisfied",
+      "expected_status": "SAT",
+      "rationale": "Generated SAT scenario 56 - MFA satisfied",
+      "witness": {
+        "aws:MultiFactorAuthPresent": "true"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_057_cidr_compatible",
+      "expected_status": "SAT",
+      "rationale": "Generated SAT scenario 57 - compatible CIDR constraints",
+      "witness": {
+        "aws:SourceIp": "10.0.0.5"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_058_session_tag_compatible",
+      "expected_status": "SAT",
+      "rationale": "Generated SAT scenario 58 - compatible session tag",
+      "witness": {
+        "aws:SessionTag/Dept": "Engineering"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_059_mfa_satisfied",
+      "expected_status": "SAT",
+      "rationale": "Generated SAT scenario 59 - MFA satisfied",
+      "witness": {
+        "aws:MultiFactorAuthPresent": "true"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "sat_060_cidr_compatible",
+      "expected_status": "SAT",
+      "rationale": "Generated SAT scenario 60 - compatible CIDR constraints",
+      "witness": {
+        "aws:SourceIp": "10.0.0.5"
+      },
+      "contradiction_rationale": null,
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_001",
+      "expected_status": "UNSAT",
+      "rationale": "Disjoint CIDR blocks 10.0.0.0/16 and 192.168.0.0/16 under static origin",
+      "witness": null,
+      "contradiction_rationale": "Contradictory persistent context under linked origin (static origin): CIDRs on hop 1 ([10.0.0.0/16]) are disjoint from hop 2 ([192.168.0.0/16])",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_002",
+      "expected_status": "UNSAT",
+      "rationale": "Session tag set to 'Sales' on hop 1, but hop 2 requires 'Engineering'",
+      "witness": null,
+      "contradiction_rationale": "Session string contradiction on hop 2 (session scope) for 'aws:SessionTag/Dept': Active value Sales clashes with required {'Engineering'}",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_003",
+      "expected_status": "UNSAT",
+      "rationale": "Bool constraint requires both true and false across hops",
+      "witness": null,
+      "contradiction_rationale": "Boolean identity contradiction on hop 2 for 'aws:MultiFactorAuthPresent': Active domain {True} clashes with required {False}",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_004",
+      "expected_status": "UNSAT",
+      "rationale": "PIVOT rebinds SourceIp to 198.51.100.50, but hop 2 requires 192.168.0.0/16",
+      "witness": null,
+      "contradiction_rationale": "Network pivot contradiction on hop 2: Pivot IP 198.51.100.50 is outside allowed CIDRs [192.168.0.0/16]",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_005",
+      "expected_status": "UNSAT",
+      "rationale": "EQUAL linkage on SourceIp with disjoint CIDRs",
+      "witness": null,
+      "contradiction_rationale": "Contradictory persistent context under linked origin (static origin or EQUAL SourceIp transitions): CIDRs on hop 1 ([10.0.0.0/16]) are disjoint from hop 2 ([192.168.0.0/16])",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_006",
+      "expected_status": "UNSAT",
+      "rationale": "Principal tag set to 'Sales' on hop 1, but hop 2 requires 'Engineering' via IDENTITY_DERIVATION",
+      "witness": null,
+      "contradiction_rationale": "Identity derivation contradiction across AssumeRole (hop 1 -> 2): Derived principal tag 'Sales' for 'aws:PrincipalTag/Dept' contradicts required set {'Engineering'}",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_007",
+      "expected_status": "UNSAT",
+      "rationale": "Null(true) requires key absent, but key is PRESENT",
+      "witness": null,
+      "contradiction_rationale": "Null(true) assertion failed on hop 1 for 'aws:SessionTag/Dept': Key is present with concrete value",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_008",
+      "expected_status": "UNSAT",
+      "rationale": "Null(false) requires key present, but key is explicitly ABSENT via CLEAR",
+      "witness": null,
+      "contradiction_rationale": "Null(false) assertion failed on hop 1 for 'aws:SessionTag/Dept': Key is explicitly absent",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_009",
+      "expected_status": "UNSAT",
+      "rationale": "PIVOT rebinds to concrete IP that falls inside denied CIDR",
+      "witness": null,
+      "contradiction_rationale": "Network pivot contradiction on hop 2: Pivot IP 198.51.100.50 is inside denied CIDR 198.51.100.0/24",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_010",
+      "expected_status": "UNSAT",
+      "rationale": "RESET gen1 sets Dept=Sales, RESET gen2 sets Dept=Engineering, requirement checks gen1 value",
+      "witness": null,
+      "contradiction_rationale": "Historical RESET contradiction: generation 1 had value 'Sales', generation 2 has value 'Engineering', but requirement checks generation 1 value",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_011_equal_disjoint",
+      "expected_status": "UNSAT",
+      "rationale": "EQUAL linkage with disjoint CIDRs - scenario 11",
+      "witness": null,
+      "contradiction_rationale": "EQUAL linkage with disjoint CIDRs",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_012_principal_conflict",
+      "expected_status": "UNSAT",
+      "rationale": "Principal tag conflict via IDENTITY_DERIVATION - scenario 12",
+      "witness": null,
+      "contradiction_rationale": "Principal tag contradiction across AssumeRole",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_013_cidr_disjoint",
+      "expected_status": "UNSAT",
+      "rationale": "Disjoint CIDR under static origin - scenario 13",
+      "witness": null,
+      "contradiction_rationale": "CIDR intersection empty under static origin",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_014_session_contradiction",
+      "expected_status": "UNSAT",
+      "rationale": "Session tag contradiction - scenario 14",
+      "witness": null,
+      "contradiction_rationale": "Session string contradiction: active value clashes with required",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_015_mfa_contradiction",
+      "expected_status": "UNSAT",
+      "rationale": "MFA Bool contradiction - scenario 15",
+      "witness": null,
+      "contradiction_rationale": "Boolean identity contradiction: true vs false",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_016_pivot_outside",
+      "expected_status": "UNSAT",
+      "rationale": "PIVOT rebind outside allowed CIDR - scenario 16",
+      "witness": null,
+      "contradiction_rationale": "Pivot IP outside allowed CIDRs",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_017_equal_disjoint",
+      "expected_status": "UNSAT",
+      "rationale": "EQUAL linkage with disjoint CIDRs - scenario 17",
+      "witness": null,
+      "contradiction_rationale": "EQUAL linkage with disjoint CIDRs",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_018_principal_conflict",
+      "expected_status": "UNSAT",
+      "rationale": "Principal tag conflict via IDENTITY_DERIVATION - scenario 18",
+      "witness": null,
+      "contradiction_rationale": "Principal tag contradiction across AssumeRole",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_019_cidr_disjoint",
+      "expected_status": "UNSAT",
+      "rationale": "Disjoint CIDR under static origin - scenario 19",
+      "witness": null,
+      "contradiction_rationale": "CIDR intersection empty under static origin",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_020_session_contradiction",
+      "expected_status": "UNSAT",
+      "rationale": "Session tag contradiction - scenario 20",
+      "witness": null,
+      "contradiction_rationale": "Session string contradiction: active value clashes with required",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_021_mfa_contradiction",
+      "expected_status": "UNSAT",
+      "rationale": "MFA Bool contradiction - scenario 21",
+      "witness": null,
+      "contradiction_rationale": "Boolean identity contradiction: true vs false",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_022_pivot_outside",
+      "expected_status": "UNSAT",
+      "rationale": "PIVOT rebind outside allowed CIDR - scenario 22",
+      "witness": null,
+      "contradiction_rationale": "Pivot IP outside allowed CIDRs",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_023_equal_disjoint",
+      "expected_status": "UNSAT",
+      "rationale": "EQUAL linkage with disjoint CIDRs - scenario 23",
+      "witness": null,
+      "contradiction_rationale": "EQUAL linkage with disjoint CIDRs",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_024_principal_conflict",
+      "expected_status": "UNSAT",
+      "rationale": "Principal tag conflict via IDENTITY_DERIVATION - scenario 24",
+      "witness": null,
+      "contradiction_rationale": "Principal tag contradiction across AssumeRole",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_025_cidr_disjoint",
+      "expected_status": "UNSAT",
+      "rationale": "Disjoint CIDR under static origin - scenario 25",
+      "witness": null,
+      "contradiction_rationale": "CIDR intersection empty under static origin",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_026_session_contradiction",
+      "expected_status": "UNSAT",
+      "rationale": "Session tag contradiction - scenario 26",
+      "witness": null,
+      "contradiction_rationale": "Session string contradiction: active value clashes with required",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_027_mfa_contradiction",
+      "expected_status": "UNSAT",
+      "rationale": "MFA Bool contradiction - scenario 27",
+      "witness": null,
+      "contradiction_rationale": "Boolean identity contradiction: true vs false",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_028_pivot_outside",
+      "expected_status": "UNSAT",
+      "rationale": "PIVOT rebind outside allowed CIDR - scenario 28",
+      "witness": null,
+      "contradiction_rationale": "Pivot IP outside allowed CIDRs",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_029_equal_disjoint",
+      "expected_status": "UNSAT",
+      "rationale": "EQUAL linkage with disjoint CIDRs - scenario 29",
+      "witness": null,
+      "contradiction_rationale": "EQUAL linkage with disjoint CIDRs",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_030_principal_conflict",
+      "expected_status": "UNSAT",
+      "rationale": "Principal tag conflict via IDENTITY_DERIVATION - scenario 30",
+      "witness": null,
+      "contradiction_rationale": "Principal tag contradiction across AssumeRole",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_031_cidr_disjoint",
+      "expected_status": "UNSAT",
+      "rationale": "Disjoint CIDR under static origin - scenario 31",
+      "witness": null,
+      "contradiction_rationale": "CIDR intersection empty under static origin",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_032_session_contradiction",
+      "expected_status": "UNSAT",
+      "rationale": "Session tag contradiction - scenario 32",
+      "witness": null,
+      "contradiction_rationale": "Session string contradiction: active value clashes with required",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_033_mfa_contradiction",
+      "expected_status": "UNSAT",
+      "rationale": "MFA Bool contradiction - scenario 33",
+      "witness": null,
+      "contradiction_rationale": "Boolean identity contradiction: true vs false",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_034_pivot_outside",
+      "expected_status": "UNSAT",
+      "rationale": "PIVOT rebind outside allowed CIDR - scenario 34",
+      "witness": null,
+      "contradiction_rationale": "Pivot IP outside allowed CIDRs",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_035_equal_disjoint",
+      "expected_status": "UNSAT",
+      "rationale": "EQUAL linkage with disjoint CIDRs - scenario 35",
+      "witness": null,
+      "contradiction_rationale": "EQUAL linkage with disjoint CIDRs",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_036_principal_conflict",
+      "expected_status": "UNSAT",
+      "rationale": "Principal tag conflict via IDENTITY_DERIVATION - scenario 36",
+      "witness": null,
+      "contradiction_rationale": "Principal tag contradiction across AssumeRole",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_037_cidr_disjoint",
+      "expected_status": "UNSAT",
+      "rationale": "Disjoint CIDR under static origin - scenario 37",
+      "witness": null,
+      "contradiction_rationale": "CIDR intersection empty under static origin",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_038_session_contradiction",
+      "expected_status": "UNSAT",
+      "rationale": "Session tag contradiction - scenario 38",
+      "witness": null,
+      "contradiction_rationale": "Session string contradiction: active value clashes with required",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_039_mfa_contradiction",
+      "expected_status": "UNSAT",
+      "rationale": "MFA Bool contradiction - scenario 39",
+      "witness": null,
+      "contradiction_rationale": "Boolean identity contradiction: true vs false",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_040_pivot_outside",
+      "expected_status": "UNSAT",
+      "rationale": "PIVOT rebind outside allowed CIDR - scenario 40",
+      "witness": null,
+      "contradiction_rationale": "Pivot IP outside allowed CIDRs",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_041_equal_disjoint",
+      "expected_status": "UNSAT",
+      "rationale": "EQUAL linkage with disjoint CIDRs - scenario 41",
+      "witness": null,
+      "contradiction_rationale": "EQUAL linkage with disjoint CIDRs",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_042_principal_conflict",
+      "expected_status": "UNSAT",
+      "rationale": "Principal tag conflict via IDENTITY_DERIVATION - scenario 42",
+      "witness": null,
+      "contradiction_rationale": "Principal tag contradiction across AssumeRole",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_043_cidr_disjoint",
+      "expected_status": "UNSAT",
+      "rationale": "Disjoint CIDR under static origin - scenario 43",
+      "witness": null,
+      "contradiction_rationale": "CIDR intersection empty under static origin",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_044_session_contradiction",
+      "expected_status": "UNSAT",
+      "rationale": "Session tag contradiction - scenario 44",
+      "witness": null,
+      "contradiction_rationale": "Session string contradiction: active value clashes with required",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_045_mfa_contradiction",
+      "expected_status": "UNSAT",
+      "rationale": "MFA Bool contradiction - scenario 45",
+      "witness": null,
+      "contradiction_rationale": "Boolean identity contradiction: true vs false",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_046_pivot_outside",
+      "expected_status": "UNSAT",
+      "rationale": "PIVOT rebind outside allowed CIDR - scenario 46",
+      "witness": null,
+      "contradiction_rationale": "Pivot IP outside allowed CIDRs",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_047_equal_disjoint",
+      "expected_status": "UNSAT",
+      "rationale": "EQUAL linkage with disjoint CIDRs - scenario 47",
+      "witness": null,
+      "contradiction_rationale": "EQUAL linkage with disjoint CIDRs",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_048_principal_conflict",
+      "expected_status": "UNSAT",
+      "rationale": "Principal tag conflict via IDENTITY_DERIVATION - scenario 48",
+      "witness": null,
+      "contradiction_rationale": "Principal tag contradiction across AssumeRole",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_049_cidr_disjoint",
+      "expected_status": "UNSAT",
+      "rationale": "Disjoint CIDR under static origin - scenario 49",
+      "witness": null,
+      "contradiction_rationale": "CIDR intersection empty under static origin",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_050_session_contradiction",
+      "expected_status": "UNSAT",
+      "rationale": "Session tag contradiction - scenario 50",
+      "witness": null,
+      "contradiction_rationale": "Session string contradiction: active value clashes with required",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_051_mfa_contradiction",
+      "expected_status": "UNSAT",
+      "rationale": "MFA Bool contradiction - scenario 51",
+      "witness": null,
+      "contradiction_rationale": "Boolean identity contradiction: true vs false",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_052_pivot_outside",
+      "expected_status": "UNSAT",
+      "rationale": "PIVOT rebind outside allowed CIDR - scenario 52",
+      "witness": null,
+      "contradiction_rationale": "Pivot IP outside allowed CIDRs",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_053_equal_disjoint",
+      "expected_status": "UNSAT",
+      "rationale": "EQUAL linkage with disjoint CIDRs - scenario 53",
+      "witness": null,
+      "contradiction_rationale": "EQUAL linkage with disjoint CIDRs",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_054_principal_conflict",
+      "expected_status": "UNSAT",
+      "rationale": "Principal tag conflict via IDENTITY_DERIVATION - scenario 54",
+      "witness": null,
+      "contradiction_rationale": "Principal tag contradiction across AssumeRole",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_055_cidr_disjoint",
+      "expected_status": "UNSAT",
+      "rationale": "Disjoint CIDR under static origin - scenario 55",
+      "witness": null,
+      "contradiction_rationale": "CIDR intersection empty under static origin",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_056_session_contradiction",
+      "expected_status": "UNSAT",
+      "rationale": "Session tag contradiction - scenario 56",
+      "witness": null,
+      "contradiction_rationale": "Session string contradiction: active value clashes with required",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_057_mfa_contradiction",
+      "expected_status": "UNSAT",
+      "rationale": "MFA Bool contradiction - scenario 57",
+      "witness": null,
+      "contradiction_rationale": "Boolean identity contradiction: true vs false",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_058_pivot_outside",
+      "expected_status": "UNSAT",
+      "rationale": "PIVOT rebind outside allowed CIDR - scenario 58",
+      "witness": null,
+      "contradiction_rationale": "Pivot IP outside allowed CIDRs",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_059_equal_disjoint",
+      "expected_status": "UNSAT",
+      "rationale": "EQUAL linkage with disjoint CIDRs - scenario 59",
+      "witness": null,
+      "contradiction_rationale": "EQUAL linkage with disjoint CIDRs",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unsat_060_principal_conflict",
+      "expected_status": "UNSAT",
+      "rationale": "Principal tag conflict via IDENTITY_DERIVATION - scenario 60",
+      "witness": null,
+      "contradiction_rationale": "Principal tag contradiction across AssumeRole",
+      "unknown_rationale": null
+    },
+    {
+      "graph_id": "unk_001",
+      "expected_status": "UNKNOWN",
+      "rationale": "StringEquals on unconstrained key aws:SessionTag/Dept - never mentioned",
+      "witness": null,
+      "contradiction_rationale": null,
+      "unknown_rationale": "StringEquals on unconstrained key 'aws:SessionTag/Dept' on hop 1: Cannot verify equality on never-mentioned key"
+    },
+    {
+      "graph_id": "unk_002",
+      "expected_status": "UNKNOWN",
+      "rationale": "Bool on unconstrained key aws:MultiFactorAuthPresent - never mentioned",
+      "witness": null,
+      "contradiction_rationale": null,
+      "unknown_rationale": "Bool on unconstrained key 'aws:MultiFactorAuthPresent' on hop 1: Cannot verify boolean value on unconstrained key"
+    },
+    {
+      "graph_id": "unk_003",
+      "expected_status": "UNKNOWN",
+      "rationale": "Null on unconstrained key aws:SessionTag/Dept - never mentioned",
+      "witness": null,
+      "contradiction_rationale": null,
+      "unknown_rationale": "Null(true) assertion on hop 1 for 'aws:SessionTag/Dept': Key is unconstrained, cannot verify absence"
+    },
+    {
+      "graph_id": "unk_004",
+      "expected_status": "UNKNOWN",
+      "rationale": "RESET operation missing required initializer value in provenance",
+      "witness": null,
+      "contradiction_rationale": null,
+      "unknown_rationale": "RESET missing initializer value for key 'aws:SessionTag/Dept' from source 'NEW_SESSION_ATTRIBUTES'"
+    },
+    {
+      "graph_id": "unk_005",
+      "expected_status": "UNKNOWN",
+      "rationale": "StringLike with wildcard - not in Tier 2 safe fragment",
+      "witness": null,
+      "contradiction_rationale": null,
+      "unknown_rationale": "UNSUPPORTED_WILDCARD_PATTERN_IN_STRINGLIKE: ['Finance*']"
+    },
+    {
+      "graph_id": "unk_006",
+      "expected_status": "UNKNOWN",
+      "rationale": "ExternalId required but no caller config provided",
+      "witness": null,
+      "contradiction_rationale": null,
+      "unknown_rationale": "StringEquals on unconstrained key 'sts:ExternalId' on hop 1: Cannot verify equality on never-mentioned key"
+    },
+    {
+      "graph_id": "unk_007",
+      "expected_status": "UNKNOWN",
+      "rationale": "CLEAR on unsupported (scope, key) combination - not in Tier 2 registry",
+      "witness": null,
+      "contradiction_rationale": null,
+      "unknown_rationale": "CLEAR operation on unsupported (scope, key): (session, aws:SessionTag/Dept)"
+    },
+    {
+      "graph_id": "unk_008",
+      "expected_status": "UNKNOWN",
+      "rationale": "Mixed IPv4 and IPv6 CIDRs under static origin - unsupported",
+      "witness": null,
+      "contradiction_rationale": null,
+      "unknown_rationale": "UNSUPPORTED_MIXED_IP_VERSIONS: Mixed IPv4 and IPv6 in predicate values"
+    },
+    {
+      "graph_id": "unk_009",
+      "expected_status": "UNKNOWN",
+      "rationale": "StringEquals on unsupported key aws:PrincipalOrgID - not in Tier 2 registry",
+      "witness": null,
+      "contradiction_rationale": null,
+      "unknown_rationale": "StringEquals on unconstrained key 'aws:PrincipalOrgID' on hop 1: Cannot verify equality on never-mentioned key"
+    },
+    {
+      "graph_id": "unk_010",
+      "expected_status": "UNKNOWN",
+      "rationale": "Malformed CIDR value - not parseable",
+      "witness": null,
+      "contradiction_rationale": null,
+      "unknown_rationale": "MALFORMED_CIDR_VALUE: 'invalid-cidr'"
+    },
+    {
+      "graph_id": "unk_011_unconstrained_string",
+      "expected_status": "UNKNOWN",
+      "rationale": "StringEquals on unconstrained key - scenario 11",
+      "witness": null,
+      "contradiction_rationale": null,
+      "unknown_rationale": "StringEquals on unconstrained key 'aws:SessionTag/Dept11' on hop 1"
+    },
+    {
+      "graph_id": "unk_012_unconstrained_bool",
+      "expected_status": "UNKNOWN",
+      "rationale": "Bool on unconstrained key - scenario 12",
+      "witness": null,
+      "contradiction_rationale": null,
+      "unknown_rationale": "Bool on unconstrained key 'aws:MultiFactorAuthPresent12' on hop 1"
+    },
+    {
+      "graph_id": "unk_013_missing_reset_init",
+      "expected_status": "UNKNOWN",
+      "rationale": "RESET missing initializer - scenario 13",
+      "witness": null,
+      "contradiction_rationale": null,
+      "unknown_rationale": "RESET missing initializer value for key 'aws:SessionTag/Dept13'"
+    },
+    {
+      "graph_id": "unk_014_unsupported_op",
+      "expected_status": "UNKNOWN",
+      "rationale": "Unsupported operator - scenario 14",
+      "witness": null,
+      "contradiction_rationale": null,
+      "unknown_rationale": "UNSUPPORTED_WILDCARD_PATTERN_IN_STRINGLIKE: ['value*']"
+    },
+    {
+      "graph_id": "unk_015_missing_config",
+      "expected_status": "UNKNOWN",
+      "rationale": "Missing caller config for ExternalId - scenario 15",
+      "witness": null,
+      "contradiction_rationale": null,
+      "unknown_rationale": "StringEquals on unconstrained key 'sts:ExternalId15' on hop 1"
+    },
+    {
+      "graph_id": "unk_016_unconstrained_string",
+      "expected_status": "UNKNOWN",
+      "rationale": "StringEquals on unconstrained key - scenario 16",
+      "witness": null,
+      "contradiction_rationale": null,
+      "unknown_rationale": "StringEquals on unconstrained key 'aws:SessionTag/Dept16' on hop 1"
+    },
+    {
+      "graph_id": "unk_017_unconstrained_bool",
+      "expected_status": "UNKNOWN",
+      "rationale": "Bool on unconstrained key - scenario 17",
+      "witness": null,
+      "contradiction_rationale": null,
+      "unknown_rationale": "Bool on unconstrained key 'aws:MultiFactorAuthPresent17' on hop 1"
+    },
+    {
+      "graph_id": "unk_018_missing_reset_init",
+      "expected_status": "UNKNOWN",
+      "rationale": "RESET missing initializer - scenario 18",
+      "witness": null,
+      "contradiction_rationale": null,
+      "unknown_rationale": "RESET missing initializer value for key 'aws:SessionTag/Dept18'"
+    },
+    {
+      "graph_id": "unk_019_unsupported_op",
+      "expected_status": "UNKNOWN",
+      "rationale": "Unsupported operator - scenario 19",
+      "witness": null,
+      "contradiction_rationale": null,
+      "unknown_rationale": "UNSUPPORTED_WILDCARD_PATTERN_IN_STRINGLIKE: ['value*']"
+    },
+    {
+      "graph_id": "unk_020_missing_config",
+      "expected_status": "UNKNOWN",
+      "rationale": "Missing caller config for ExternalId - scenario 20",
+      "witness": null,
+      "contradiction_rationale": null,
+      "unknown_rationale": "StringEquals on unconstrained key 'sts:ExternalId20' on hop 1"
+    },
+    {
+      "graph_id": "unk_021_unconstrained_string",
+      "expected_status": "UNKNOWN",
+      "rationale": "StringEquals on unconstrained key - scenario 21",
+      "witness": null,
+      "contradiction_rationale": null,
+      "unknown_rationale": "StringEquals on unconstrained key 'aws:SessionTag/Dept21' on hop 1"
+    },
+    {
+      "graph_id": "unk_022_unconstrained_bool",
+      "expected_status": "UNKNOWN",
+      "rationale": "Bool on unconstrained key - scenario 22",
+      "witness": null,
+      "contradiction_rationale": null,
+      "unknown_rationale": "Bool on unconstrained key 'aws:MultiFactorAuthPresent22' on hop 1"
+    },
+    {
+      "graph_id": "unk_023_missing_reset_init",
+      "expected_status": "UNKNOWN",
+      "rationale": "RESET missing initializer - scenario 23",
+      "witness": null,
+      "contradiction_rationale": null,
+      "unknown_rationale": "RESET missing initializer value for key 'aws:SessionTag/Dept23'"
+    },
+    {
+      "graph_id": "unk_024_unsupported_op",
+      "expected_status": "UNKNOWN",
+      "rationale": "Unsupported operator - scenario 24",
+      "witness": null,
+      "contradiction_rationale": null,
+      "unknown_rationale": "UNSUPPORTED_WILDCARD_PATTERN_IN_STRINGLIKE: ['value*']"
+    },
+    {
+      "graph_id": "unk_025_missing_config",
+      "expected_status": "UNKNOWN",
+      "rationale": "Missing caller config for ExternalId - scenario 25",
+      "witness": null,
+      "contradiction_rationale": null,
+      "unknown_rationale": "StringEquals on unconstrained key 'sts:ExternalId25' on hop 1"
+    },
+    {
+      "graph_id": "unk_026_unconstrained_string",
+      "expected_status": "UNKNOWN",
+      "rationale": "StringEquals on unconstrained key - scenario 26",
+      "witness": null,
+      "contradiction_rationale": null,
+      "unknown_rationale": "StringEquals on unconstrained key 'aws:SessionTag/Dept26' on hop 1"
+    },
+    {
+      "graph_id": "unk_027_unconstrained_bool",
+      "expected_status": "UNKNOWN",
+      "rationale": "Bool on unconstrained key - scenario 27",
+      "witness": null,
+      "contradiction_rationale": null,
+      "unknown_rationale": "Bool on unconstrained key 'aws:MultiFactorAuthPresent27' on hop 1"
+    },
+    {
+      "graph_id": "unk_028_missing_reset_init",
+      "expected_status": "UNKNOWN",
+      "rationale": "RESET missing initializer - scenario 28",
+      "witness": null,
+      "contradiction_rationale": null,
+      "unknown_rationale": "RESET missing initializer value for key 'aws:SessionTag/Dept28'"
+    },
+    {
+      "graph_id": "unk_029_unsupported_op",
+      "expected_status": "UNKNOWN",
+      "rationale": "Unsupported operator - scenario 29",
+      "witness": null,
+      "contradiction_rationale": null,
+      "unknown_rationale": "UNSUPPORTED_WILDCARD_PATTERN_IN_STRINGLIKE: ['value*']"
+    },
+    {
+      "graph_id": "unk_030_missing_config",
+      "expected_status": "UNKNOWN",
+      "rationale": "Missing caller config for ExternalId - scenario 30",
+      "witness": null,
+      "contradiction_rationale": null,
+      "unknown_rationale": "StringEquals on unconstrained key 'sts:ExternalId30' on hop 1"
+    },
+    {
+      "graph_id": "unk_031_unconstrained_string",
+      "expected_status": "UNKNOWN",
+      "rationale": "StringEquals on unconstrained key - scenario 31",
+      "witness": null,
+      "contradiction_rationale": null,
+      "unknown_rationale": "StringEquals on unconstrained key 'aws:SessionTag/Dept31' on hop 1"
+    },
+    {
+      "graph_id": "unk_032_unconstrained_bool",
+      "expected_status": "UNKNOWN",
+      "rationale": "Bool on unconstrained key - scenario 32",
+      "witness": null,
+      "contradiction_rationale": null,
+      "unknown_rationale": "Bool on unconstrained key 'aws:MultiFactorAuthPresent32' on hop 1"
+    },
+    {
+      "graph_id": "unk_033_missing_reset_init",
+      "expected_status": "UNKNOWN",
+      "rationale": "RESET missing initializer - scenario 33",
+      "witness": null,
+      "contradiction_rationale": null,
+      "unknown_rationale": "RESET missing initializer value for key 'aws:SessionTag/Dept33'"
+    },
+    {
+      "graph_id": "unk_034_unsupported_op",
+      "expected_status": "UNKNOWN",
+      "rationale": "Unsupported operator - scenario 34",
+      "witness": null,
+      "contradiction_rationale": null,
+      "unknown_rationale": "UNSUPPORTED_WILDCARD_PATTERN_IN_STRINGLIKE: ['value*']"
+    },
+    {
+      "graph_id": "unk_035_missing_config",
+      "expected_status": "UNKNOWN",
+      "rationale": "Missing caller config for ExternalId - scenario 35",
+      "witness": null,
+      "contradiction_rationale": null,
+      "unknown_rationale": "StringEquals on unconstrained key 'sts:ExternalId35' on hop 1"
+    },
+    {
+      "graph_id": "unk_036_unconstrained_string",
+      "expected_status": "UNKNOWN",
+      "rationale": "StringEquals on unconstrained key - scenario 36",
+      "witness": null,
+      "contradiction_rationale": null,
+      "unknown_rationale": "StringEquals on unconstrained key 'aws:SessionTag/Dept36' on hop 1"
+    },
+    {
+      "graph_id": "unk_037_unconstrained_bool",
+      "expected_status": "UNKNOWN",
+      "rationale": "Bool on unconstrained key - scenario 37",
+      "witness": null,
+      "contradiction_rationale": null,
+      "unknown_rationale": "Bool on unconstrained key 'aws:MultiFactorAuthPresent37' on hop 1"
+    },
+    {
+      "graph_id": "unk_038_missing_reset_init",
+      "expected_status": "UNKNOWN",
+      "rationale": "RESET missing initializer - scenario 38",
+      "witness": null,
+      "contradiction_rationale": null,
+      "unknown_rationale": "RESET missing initializer value for key 'aws:SessionTag/Dept38'"
+    },
+    {
+      "graph_id": "unk_039_unsupported_op",
+      "expected_status": "UNKNOWN",
+      "rationale": "Unsupported operator - scenario 39",
+      "witness": null,
+      "contradiction_rationale": null,
+      "unknown_rationale": "UNSUPPORTED_WILDCARD_PATTERN_IN_STRINGLIKE: ['value*']"
+    },
+    {
+      "graph_id": "unk_040_missing_config",
+      "expected_status": "UNKNOWN",
+      "rationale": "Missing caller config for ExternalId - scenario 40",
+      "witness": null,
+      "contradiction_rationale": null,
+      "unknown_rationale": "StringEquals on unconstrained key 'sts:ExternalId40' on hop 1"
+    }
+  ]
+}

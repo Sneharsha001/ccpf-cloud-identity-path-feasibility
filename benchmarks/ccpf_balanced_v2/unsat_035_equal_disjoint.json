@@ -1,0 +1,65 @@
+{
+  "graph_id": "unsat_035_equal_disjoint",
+  "category": "EQUAL Constraint",
+  "expected_status": "UNSAT",
+  "rationale": "EQUAL linkage with disjoint CIDRs - scenario 35",
+  "witness": null,
+  "contradiction_rationale": "EQUAL linkage with disjoint CIDRs",
+  "unknown_rationale": null,
+  "graph": {
+    "graph_id": "unsat_035_equal_disjoint",
+    "size_tier": "small",
+    "context_specifications": [
+      {
+        "hop": 1,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "aws:SourceIp",
+            "operator": "IpAddress",
+            "values": [
+              "10.0.0.0/16"
+            ],
+            "scope": "request"
+          }
+        ],
+        "produced_context": []
+      },
+      {
+        "hop": 2,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "aws:SourceIp",
+            "operator": "IpAddress",
+            "values": [
+              "192.168.0.0/16"
+            ],
+            "scope": "request"
+          }
+        ],
+        "produced_context": []
+      }
+    ],
+    "transitions": [
+      {
+        "from_hop": 1,
+        "to_hop": 2,
+        "variable": "aws:SourceIp",
+        "relation_type": "EQUAL"
+      }
+    ],
+    "context_variables": [
+      {
+        "key": "aws:SourceIp",
+        "scope": "request",
+        "persistence_model": "persistent_under_static_origin_assumption"
+      }
+    ],
+    "paths": []
+  }
+}

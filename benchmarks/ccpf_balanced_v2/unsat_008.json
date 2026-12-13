@@ -1,0 +1,43 @@
+{
+  "graph_id": "unsat_008",
+  "category": "Null Constraint",
+  "expected_status": "UNSAT",
+  "rationale": "Null(false) requires key present, but key is explicitly ABSENT via CLEAR",
+  "witness": null,
+  "contradiction_rationale": "Null(false) assertion failed on hop 1 for 'aws:SessionTag/Dept': Key is explicitly absent",
+  "unknown_rationale": null,
+  "graph": {
+    "graph_id": "unsat_008",
+    "size_tier": "small",
+    "context_specifications": [
+      {
+        "hop": 1,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "aws:SessionTag/Dept",
+            "operator": "Null",
+            "values": [
+              "false"
+            ],
+            "scope": "session"
+          }
+        ],
+        "produced_context": [
+          {
+            "key": "aws:SessionTag/Dept",
+            "operation": "CLEAR",
+            "value": "",
+            "scope": "session",
+            "attributes": {}
+          }
+        ]
+      }
+    ],
+    "transitions": [],
+    "context_variables": [],
+    "paths": []
+  }
+}

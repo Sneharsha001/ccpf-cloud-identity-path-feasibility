@@ -1,0 +1,58 @@
+{
+  "graph_id": "unsat_006_principal_tag_conflict",
+  "category": "Principal Tag Conflict",
+  "expected_status": "UNSAT",
+  "rationale": "Principal tag set to 'Sales' on hop 1, but hop 2 requires 'Engineering' via IDENTITY_DERIVATION",
+  "witness": null,
+  "contradiction_rationale": "Identity derivation contradiction across AssumeRole (hop 1 -> 2): Derived principal tag 'Sales' for 'aws:PrincipalTag/Dept' contradicts required set {'Engineering'}",
+  "unknown_rationale": null,
+  "graph": {
+    "graph_id": "unsat_006",
+    "size_tier": "small",
+    "context_specifications": [
+      {
+        "hop": 1,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [],
+        "produced_context": [
+          {
+            "key": "aws:PrincipalTag/Dept",
+            "operation": "SET",
+            "value": "Sales",
+            "scope": "principal",
+            "attributes": {}
+          }
+        ]
+      },
+      {
+        "hop": 2,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "aws:PrincipalTag/Dept",
+            "operator": "StringEquals",
+            "values": [
+              "Engineering"
+            ],
+            "scope": "principal"
+          }
+        ],
+        "produced_context": []
+      }
+    ],
+    "transitions": [
+      {
+        "from_hop": 1,
+        "to_hop": 2,
+        "variable": "aws:PrincipalTag/Dept",
+        "relation_type": "IDENTITY_DERIVATION"
+      }
+    ],
+    "context_variables": [],
+    "paths": []
+  }
+}

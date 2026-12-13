@@ -465,7 +465,7 @@ evaluator = RestrictedDeterministicConstraintEvaluator(
 )
 ```
 
-### 6.2 Ablation Effects
+### 7.2 Ablation Effects
 
 | Flag | Code Path Affected |
 |------|-------------------|
@@ -524,4 +524,8 @@ class ResetMetadata:
 ---
 
 **Document Status**: Complete - Architecture and Algorithms documented  
-**Date**: 2026-11-04
+**Date**: 2026-11-04"""
+
+with open(r"C:\SNEHARSHA\CCPF\CCPF_UPDATED\docs\PHASE6_ARCHITECTURE_AND_ALGORITHMS.md", "w", encoding="utf-8") as f:
+    f.write(content)
+print("File written successfully")

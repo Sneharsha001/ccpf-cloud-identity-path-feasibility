@@ -1,7 +1,7 @@
 # Phase 6: Formal Methodology
 
-**Date:** 2026-11-04  
-**Workspace:** `C:\\SNEHARSHA\\CCPF\\CCPF_UPDATED`
+**Date:** 2026-12-08  
+**Workspace:** `C:\SNEHARSHA\CCPF\CCPF_UPDATED`
 
 ---
 
@@ -11,16 +11,16 @@
 
 A cloud identity attack graph is a directed graph $G = (V, E)$ where:
 - $V = V_U \cup V_R \cup V_A$ (Users, Roles, Actions)
-- $E \subseteq V \times V$ (directed edges representing allowed transitions)
+- $E \subseteq V 	imes V$ (directed edges representing allowed transitions)
 
 Each edge $e \in E$ has attributes:
-- $e.\text{edge\_type} \in \{\text{sts:AssumeRole}, \text{S3:PutObject}, \text{EC2:RunInstances}, \dots\}$
-- $e.\text{properties\_json}$: IAM condition constraints
-- $e.\text{constraints}$: Set of constraint IDs from correlation components
+- $e.	ext{edge\_type} \in \{	ext{sts:AssumeRole}, 	ext{S3:PutObject}, 	ext{EC2:RunInstances}, \dots\}$
+- $e.	ext{properties\_json}$: IAM condition constraints
+- $e.	ext{constraints}$: Set of constraint IDs from correlation components
 
 ### 1.2 Path Definition
 
-A path $P_n = \langle e_1, e_2, \dots, e_n \rangle$ is a sequence of edges where $\text{dst}(e_i) = \text{src}(e_{i+1})$.
+A path $P_n = \langle e_1, e_2, \dots, e_n angle$ is a sequence of edges where $	ext{dst}(e_i) = 	ext{src}(e_{i+1})$.
 
 ---
 
@@ -39,12 +39,12 @@ The context state at step $i$ is a tuple $\Sigma_i = (\mathcal{R}_i, \mathcal{S}
 
 ### 2.2 State Transition Function
 
-For transition $e_{i-1} \to e_i$:
-$$\Sigma_i = \tau(\Sigma_{i-1}, e_i) = \text{Frame}(\Sigma_{i-1}, e_i) \cup \text{Prod}(e_i)$$
+For transition $e_{i-1} 	o e_i$:
+$$\Sigma_i = 	au(\Sigma_{i-1}, e_i) = 	ext{Frame}(\Sigma_{i-1}, e_i) \cup 	ext{Prod}(e_i)$$
 
 Where:
-- $\text{Frame}(\Sigma_{i-1}, e_i)$: Preserved variables per scope continuity rules
-- $\text{Prod}(e_i)$: New state produced by edge traversal
+- $	ext{Frame}(\Sigma_{i-1}, e_i)$: Preserved variables per scope continuity rules
+- $	ext{Prod}(e_i)$: New state produced by edge traversal
 
 ---
 
@@ -52,32 +52,32 @@ Where:
 
 ### 3.1 Required Context
 
-For edge $e_i$ with constraints $\text{Cond}(e_i)$:
-$$\text{Req}(e_i, \Sigma_i) \equiv \bigwedge_{c \in \text{Cond}(e_i)} \text{Eval}(c, \Sigma_i)$$
+For edge $e_i$ with constraints $	ext{Cond}(e_i)$:
+$$	ext{Req}(e_i, \Sigma_i) \equiv igwedge_{c \in 	ext{Cond}(e_i)} 	ext{Eval}(c, \Sigma_i)$$
 
 Each condition $c$ has:
-- $c.\text{key}$: Context key (e.g., `aws:SourceIp`)
-- $c.\text{operator}$: IAM operator (e.g., `IpAddress`, `StringEquals`, `Bool`, `Null`)
-- $c.\text{values}$: Required values
-- $c.\text{scope}$: Target scope $\in \{\mathcal{R}, \mathcal{S}, \mathcal{P}, \mathcal{C}\}$
+- $c.	ext{key}$: Context key (e.g., `aws:SourceIp`)
+- $c.	ext{operator}$: IAM operator (e.g., `IpAddress`, `StringEquals`, `Bool`, `Null`)
+- $c.	ext{values}$: Required values
+- $c.	ext{scope}$: Target scope $\in \{\mathcal{R}, \mathcal{S}, \mathcal{P}, \mathcal{C}\}$
 
 ### 3.2 Transition Constraints
 
-For transition $e_{i-1} \to e_i$:
-$$\text{Trans}(e_{i-1}, e_i, \Sigma_{i-1}, \Sigma_i) \equiv \bigwedge_{t \in \text{Transitions}(e_{i-1}, e_i)} \text{Eval}(t, \Sigma_{i-1}, \Sigma_i)$$
+For transition $e_{i-1} 	o e_i$:
+$$	ext{Trans}(e_{i-1}, e_i, \Sigma_{i-1}, \Sigma_i) \equiv igwedge_{t \in 	ext{Transitions}(e_{i-1}, e_i)} 	ext{Eval}(t, \Sigma_{i-1}, \Sigma_i)$$
 
 Transition types:
 - **EQUAL**: $\Sigma_{i-1}[v] = \Sigma_i[v]$ for variable $v$
-- **PIVOT_TRANSITION**: $\mathcal{R}_i(\text{SourceIp}) = \text{Prod}(e_{i-1})[\text{network\_execution\_origin}]$
-- **IDENTITY_DERIVATION**: $\mathcal{P}_i[v] = \text{Prod}(e_{i-1})[v]$ for principal variables
+- **PIVOT_TRANSITION**: $\mathcal{R}_i(	ext{SourceIp}) = 	ext{Prod}(e_{i-1})[	ext{network\_execution\_origin}]$
+- **IDENTITY_DERIVATION**: $\mathcal{P}_i[v] = 	ext{Prod}(e_{i-1})[v]$ for principal variables
 - **ROLE_ASSUMPTION**: Same as IDENTITY_DERIVATION for principal variables
 
 ### 3.3 Path Constraint Store
 
-For path $P_n = \langle e_1, \dots, e_n \rangle$:
-$$\Phi(P_n) = \bigwedge_{i=1}^n \text{Req}(e_i, \Sigma_i) \land \bigwedge_{i=2}^n \text{Trans}(e_{i-1}, e_i, \Sigma_{i-1}, \Sigma_i)$$
+For path $P_n = \langle e_1, \dots, e_n angle$:
+$$\Phi(P_n) = igwedge_{i=1}^n 	ext{Req}(e_i, \Sigma_i) \land igwedge_{i=2}^n 	ext{Trans}(e_{i-1}, e_i, \Sigma_{i-1}, \Sigma_i)$$
 
-**Incremental Property**: $\Phi(P_{n+1}) = \Phi(P_n) \land \text{Trans}(e_n, e_{n+1}) \land \text{Req}(e_{n+1})$
+**Incremental Property**: $\Phi(P_{n+1}) = \Phi(P_n) \land 	ext{Trans}(e_n, e_{n+1}) \land 	ext{Req}(e_{n+1})$
 
 ---
 
@@ -85,18 +85,19 @@ $$\Phi(P_n) = \bigwedge_{i=1}^n \text{Req}(e_i, \Sigma_i) \land \bigwedge_{i=2}^
 
 ### 4.1 Three-Valued Logic
 
-$$\text{EvalFeasibility}(\Phi(P)) \in \{\text{SAT}, \text{UNSAT}, \text{UNKNOWN}\}$$
+$$	ext{EvalFeasibility}(\Phi(P)) \in \{	ext{SAT}, 	ext{UNSAT}, 	ext{UNKNOWN}\}$$
 
 ### 4.2 Formal Definitions
 
 **SAT**:
-$$\text{EvalFeasibility}(\Phi) = \text{SAT} \iff \exists \sigma \in \mathcal{D}_\Sigma : \sigma \models \Phi$$
+$$	ext{EvalFeasibility}(\Phi) = 	ext{SAT} \iff \exists \sigma \in \mathcal{D}_\Sigma : \sigma \models \Phi$$
 
 **UNSAT**:
-$$\text{EvalFeasibility}(\Phi) = \text{UNSAT} \iff \neg \exists \sigma \in \mathcal{D}_\Sigma : \sigma \models \Phi \iff \Phi \vdash \bot$$
+$$	ext{EvalFeasibility}(\Phi) = 	ext{UNSAT} \iff 
+eg \exists \sigma \in \mathcal{D}_\Sigma : \sigma \models \Phi \iff \Phi dash ot$$
 
 **UNKNOWN**:
-$$\text{EvalFeasibility}(\Phi) = \text{UNKNOWN} \iff \text{neither SAT nor UNSAT can be soundly established}$$
+$$	ext{EvalFeasibility}(\Phi) = 	ext{UNKNOWN} \iff 	ext{neither SAT nor UNSAT can be soundly established}$$
 
 Reasons for UNKNOWN:
 - Missing `properties_json` or sidecar context
@@ -107,10 +108,10 @@ Reasons for UNKNOWN:
 ### 4.3 Decision 9 Semantics (UNCONSTRAINED Handling)
 
 For any key $k$ that is UNCONSTRAINED in the current context:
-- $\text{StringEquals}(k, V) \to \text{UNKNOWN}$
-- $\text{Bool}(k, V) \to \text{UNKNOWN}$
-- $\text{Null}(k, V) \to \text{UNKNOWN}$
-- $\text{IpAddress}(k, V) \to \text{UNKNOWN}$ (if no IP constraint established)
+- $	ext{StringEquals}(k, V) 	o 	ext{UNKNOWN}$
+- $	ext{Bool}(k, V) 	o 	ext{UNKNOWN}$
+- $	ext{Null}(k, V) 	o 	ext{UNKNOWN}$
+- $	ext{IpAddress}(k, V) 	o 	ext{UNKNOWN}$ (if no IP constraint established)
 
 **Rationale**: Cannot verify constraints on never-mentioned keys. Conservative fallback to baseline.
 
@@ -121,7 +122,7 @@ For any key $k$ that is UNCONSTRAINED in the current context:
 ### 4.1 Request Scope ($\mathcal{R}$)
 - **Variables**: `aws:SourceIp`, `aws:CurrentTime`, `aws:UserAgent`, `aws:RequestTag/*`
 - **Continuity**: Static origin assumption (explicit fixture assumption)
-  - With assumption: $\forall i,j: \mathcal{R}_i(\text{IP}) = \mathcal{R}_j(\text{IP})$
+  - With assumption: $orall i,j: \mathcal{R}_i(	ext{IP}) = \mathcal{R}_j(	ext{IP})$
   - Without assumption: Independent free variables per hop
 - **Transition**: Preserved under static origin; else fresh per hop
 
@@ -184,37 +185,37 @@ For any key $k$ that is UNCONSTRAINED in the current context:
 
 ---
 
-## 6. Transition Types
+## 5. Transition Types
 
-### 6.1 EQUAL Linkage
-$$\text{EQUAL}(v): \quad \Sigma_i[v] = \Sigma_{i-1}[v]$$
+### 5.1 EQUAL Linkage
+$$	ext{EQUAL}(v): \quad \Sigma_i[v] = \Sigma_{i-1}[v]$$
 - Used for: `aws:SourceIp`, `aws:SessionTag/*`, `sts:ExternalId`, etc.
 - Static origin assumption makes `aws:SourceIp` EQUAL by default
 
-### 6.2 PIVOT_TRANSITION
-$$\text{PIVOT}(\text{SourceIp}): \quad \mathcal{R}_i(\text{SourceIp}) = \text{Prod}(e_{i-1})[\text{network\_execution\_origin}]$$
+### 5.2 PIVOT_TRANSITION
+$$	ext{PIVOT}(	ext{SourceIp}): \quad \mathcal{R}_i(	ext{SourceIp}) = 	ext{Prod}(e_{i-1})[	ext{network\_execution\_origin}]$$
 - Rebinds request-scoped IP from network execution origin
 - Requires `network_execution_origin` produced at previous hop
 
-### 6.3 IDENTITY_DERIVATION / ROLE_ASSUMPTION
-$$\text{IDENTITY}(v): \quad \mathcal{P}_i[v] = \text{Prod}(e_{i-1})[v]$$
+### 5.3 IDENTITY_DERIVATION / ROLE_ASSUMPTION
+$$	ext{IDENTITY}(v): \quad \mathcal{P}_i[v] = 	ext{Prod}(e_{i-1})[v]$$
 - Principal attributes derived from assumed role
 - Principal tags reset; new role's tags become $\mathcal{P}_i$
 
 ---
 
-## 6. Feasibility Evaluation Algorithm
+## 5. Feasibility Evaluation Algorithm
 
-### 6.1 Restricted Deterministic Constraint Evaluator (RDCE)
+### 5.1 Restricted Deterministic Constraint Evaluator (RDCE)
 
 **Input**: `PathEvaluationInput` with hops, transitions, scenario assumptions  
 **Output**: `PathEvaluationResult` with status, witness, rationale
 
-### 6.2 Evaluation Procedure
+### 5.2 Evaluation Procedure
 
 1. **Validate Input**: Hop sequence, transition endpoints, supported transition types
 2. **Initialize Stores**: Per-hop $\mathcal{R}, \mathcal{S}, \mathcal{P}, \mathcal{C}$, boolean domains, CIDR constraints
-3. **For each hop $i = 1 \to n$**:
+3. **For each hop $i = 1 	o n$**:
    a. Apply frame/carry from $i-1$ (with AssumeRole boundary logic)
    b. Apply transition constraints (EQUAL, PIVOT, IDENTITY)
    c. Evaluate required context predicates (cidr, bool, string, null)
@@ -223,7 +224,7 @@ $$\text{IDENTITY}(v): \quad \mathcal{P}_i[v] = \text{Prod}(e_{i-1})[v]$$
 4. **Apply IP Resolution**: Static origin, PIVOT rebound, CIDR intersection
 5. **Return Result**: SAT (with witness), UNSAT (with contradiction rationale), UNKNOWN (with rationale)
 
-### 6.3 Ablation Flags
+### 5.3 Ablation Flags
 
 | Flag | Effect |
 |------|--------|
@@ -234,42 +235,45 @@ $$\text{IDENTITY}(v): \quad \mathcal{P}_i[v] = \text{Prod}(e_{i-1})[v]$$
 
 ---
 
-## 7. Search Integration
+## 6. Search Integration
 
-### 7.1 Feasibility Factor
+### 6.1 Feasibility Factor
 
-$$F(\Phi) = \begin{cases} 1.0 & \text{if SAT or UNKNOWN} \\\\ 0.0 & \text{if UNSAT} \end{cases}$$
+$$F(\Phi) = egin{cases} 1.0 & 	ext{if SAT or UNKNOWN} \ 0.0 & 	ext{if UNSAT} \end{cases}$$
 
-### 7.2 Path Score Update
+### 5.2 Path Score Update
 
-$$p_{\text{worst\_q8}}(P_{n+1}) = \frac{p_{\text{worst\_q8}}(P_n) \times \text{edge\_p\_q8}}{Q8} \times F(\Phi(P_{n+1}))$$
+$$p_{	ext{worst\_q8}}(P_{n+1}) = rac{p_{	ext{worst\_q8}}(P_n) 	imes 	ext{edge\_p\_q8}}{Q8} 	imes F(\Phi(P_{n+1}))$$
 
-### 7.3 Critical Invariants
+### 5.3 Critical Invariants
 
-1. **Q8 underflow $\neq$ UNSAT**: $p_{\text{worst\_q8}} = 0 \not\implies \text{UNSAT}$
+1. **Q8 underflow $
+eq$ UNSAT**: $p_{	ext{worst\_q8}} = 0 
+ot\implies 	ext{UNSAT}$
 2. **UNKNOWN preserves probability**: $F = 1.0$ for UNKNOWN
 3. **Zero pruning in Mode A**: UNSAT logged but not pruned
 
 ---
 
-## 8. Soundness and Completeness
+## 6. Soundness and Completeness
 
-### 8.1 Soundness (Mandatory)
+### 6.1 Soundness (Mandatory)
 
-$$\text{RDCE}(\Phi) = \text{UNSAT} \implies \Phi \vdash \bot$$
+$$	ext{RDCE}(\Phi) = 	ext{UNSAT} \implies \Phi dash ot$$
 
 Every UNSAT verdict is a mathematically indisputable contradiction.
 
-### 8.2 Incompleteness (Permitted)
+### 5.2 Incompleteness (Permitted)
 
-$$\Phi \vdash \bot \;\not\implies\; \text{RDCE}(\Phi) = \text{UNSAT}$$
+$$\Phi dash ot \;
+ot\implies\; 	ext{RDCE}(\Phi) = 	ext{UNSAT}$$
 
 RDCE returns UNKNOWN for:
 - Unsupported operators/keys
 - Missing metadata
 - Complex/unmodeled constraints
 
-### 8.3 Tier 2 Safe Fragment Registry
+### 5.3 Tier 2 Safe Fragment Registry
 
 | Scope | Key Pattern | Supported Operators |
 |-------|-------------|---------------------|
@@ -283,7 +287,7 @@ RDCE returns UNKNOWN for:
 
 ---
 
-## 8. Counterexample Definitions (CE1-CE6)
+## 6. Counterexample Definitions (CE1-CE6)
 
 | CE | Description | Expected | Validates |
 |----|-------------|----------|-----------|
@@ -296,5 +300,5 @@ RDCE returns UNKNOWN for:
 
 ---
 
-**Document Status**: Complete - Formal methodology documented  
-**Date**: 2026-11-04
+**Document Status**: Complete — Formal methodology documented  
+**Date**: 2026-12-04

@@ -1,0 +1,35 @@
+{
+  "graph_id": "unk_025_missing_config",
+  "category": "Missing Caller Config",
+  "expected_status": "UNKNOWN",
+  "rationale": "Missing caller config for ExternalId - scenario 25",
+  "witness": null,
+  "contradiction_rationale": null,
+  "unknown_rationale": "StringEquals on unconstrained key 'sts:ExternalId25' on hop 1",
+  "graph": {
+    "graph_id": "unk_025_missing_config",
+    "size_tier": "small",
+    "context_specifications": [
+      {
+        "hop": 1,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "sts:ExternalId25",
+            "operator": "StringEquals",
+            "values": [
+              "ext-123"
+            ],
+            "scope": "config"
+          }
+        ],
+        "produced_context": []
+      }
+    ],
+    "transitions": [],
+    "context_variables": [],
+    "paths": []
+  }
+}

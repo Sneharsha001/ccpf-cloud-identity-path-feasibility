@@ -1,0 +1,5 @@
+From,To,Operation
+CloudTrail/IAM Logs,ARF-RT Engine,Ingestion
+ARF-RT Engine,CCPF Bridge,Candidate Evaluation
+CCPF Bridge,RDCE Evaluator,Feasibility Check
+RDCE Evaluator,Top-K Paths,Annotation

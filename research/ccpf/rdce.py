@@ -1149,32 +1149,33 @@ class RestrictedDeterministicConstraintEvaluator:
 
                 # Load caller-supplied CONFIG inputs for this hop (if provided)
                 if hop.caller_config_inputs:
-                    for key, value in hop.caller_config_inputs.items():
-                        if isinstance(value, str):
-                            # Find the predicate for this key to determine the correct scope
-                            pred_scope = None
-                            for pred in hop.required_context:
-                                if pred.key == key:
-                                    pred_scope = pred.scope
-                                    break
-                            import sys
-                            print(f"DEBUG CALLER_CONFIG: hop={hop_num}, key={key}, value={value}, pred_scope={pred_scope}", file=sys.stderr)
-                            if pred_scope == ContextScope.SESSION:
-                                hop_session_keys[hop_num][key] = make_present(value)
-                                print(f"  -> Set in hop_session_keys[{hop_num}]", file=sys.stderr)
-                            elif pred_scope == ContextScope.REQUEST:
-                                hop_request_keys[hop_num][key] = make_present(value)
-                                print(f"  -> Set in hop_request_keys[{hop_num}]", file=sys.stderr)
-                            elif pred_scope == ContextScope.CONFIG:
-                                hop_config_keys[hop_num][key] = make_present(value)
-                                print(f"  -> Set in hop_config_keys[{hop_num}]", file=sys.stderr)
-                            elif pred_scope == ContextScope.PRINCIPAL:
-                                hop_principal_keys[hop_num][key] = make_present(value)
-                                print(f"  -> Set in hop_principal_keys[{hop_num}]", file=sys.stderr)
-                            else:
-                                # Default to CONFIG for backward compatibility
-                                hop_config_keys[hop_num][key] = make_present(value)
-                                print(f"  -> Set in hop_config_keys[{hop_num}] (default)", file=sys.stderr)
+                    for key, caller_input in hop.caller_config_inputs.inputs.items():
+                        # CallerConfigInput has .value attribute with the actual string value
+                        value = caller_input.value if caller_input.value is not None else ""
+                        # Find the predicate for this key to determine the correct scope
+                        pred_scope = None
+                        for pred in hop.required_context:
+                            if pred.key == key:
+                                pred_scope = pred.scope
+                                break
+                        import sys
+                        print(f"DEBUG CALLER_CONFIG: hop={hop_num}, key={key}, value={value}, pred_scope={pred_scope}", file=sys.stderr)
+                        if pred_scope == ContextScope.SESSION:
+                            hop_session_keys[hop_num][key] = make_present(value)
+                            print(f"  -> Set in hop_session_keys[{hop_num}]", file=sys.stderr)
+                        elif pred_scope == ContextScope.REQUEST:
+                            hop_request_keys[hop_num][key] = make_present(value)
+                            print(f"  -> Set in hop_request_keys[{hop_num}]", file=sys.stderr)
+                        elif pred_scope == ContextScope.CONFIG:
+                            hop_config_keys[hop_num][key] = make_present(value)
+                            print(f"  -> Set in hop_config_keys[{hop_num}]", file=sys.stderr)
+                        elif pred_scope == ContextScope.PRINCIPAL:
+                            hop_principal_keys[hop_num][key] = make_present(value)
+                            print(f"  -> Set in hop_principal_keys[{hop_num}]", file=sys.stderr)
+                        else:
+                            # Default to CONFIG for backward compatibility
+                            hop_config_keys[hop_num][key] = make_present(value)
+                            print(f"  -> Set in hop_config_keys[{hop_num}] (default)", file=sys.stderr)
 
                 # Evaluate required context predicates (PRECONDITIONS) for this hop
                 for pred in hop.required_context:
@@ -1906,6 +1907,11 @@ class RestrictedDeterministicConstraintEvaluator:
                                     hop_idx=hop_idx,
                                     start_time=start_time,
                                     reset_session_keys=reset_session_keys,
+                                    path_id=input_data.path_id,
+                                    hop_principal_keys=hop_principal_keys,
+                                    hop_session_keys=hop_session_keys,
+                                    hop_config_keys=hop_config_keys,
+                                    hop_request_keys=hop_request_keys,
                                 )
                                 if result:
                                     return result
@@ -1920,6 +1926,11 @@ class RestrictedDeterministicConstraintEvaluator:
                                     hop_idx=hop_idx,
                                     start_time=start_time,
                                     reset_session_keys=reset_session_keys,
+                                    path_id=input_data.path_id,
+                                    hop_principal_keys=hop_principal_keys,
+                                    hop_session_keys=hop_session_keys,
+                                    hop_config_keys=hop_config_keys,
+                                    hop_request_keys=hop_request_keys,
                                 )
                                 if result:
                                     return result
@@ -2496,6 +2507,11 @@ class RestrictedDeterministicConstraintEvaluator:
         hop_idx: int,
         start_time: float,
         reset_session_keys: Dict[int, Dict[str, str]],
+        path_id: str,
+        hop_principal_keys: Dict[int, Dict[str, KeyStatus]],
+        hop_session_keys: Dict[int, Dict[str, KeyStatus]],
+        hop_config_keys: Dict[int, Dict[str, KeyStatus]],
+        hop_request_keys: Dict[int, Dict[str, KeyStatus]],
     ) -> Optional[PathEvaluationResult]:
         """Apply a KEY-level RESET for a single key with generation tracking."""
         # Ablation check: if no_generation, use generation=0 and skip generation tracking
@@ -2539,7 +2555,7 @@ class RestrictedDeterministicConstraintEvaluator:
             # Missing initializer value - return UNKNOWN
             elapsed_ms = (time.perf_counter() - start_time) * 1000.0
             return PathEvaluationResult(
-                path_id=input_data.path_id if 'input_data' in dir(self) else "unknown",
+                path_id=path_id,
                 status=FeasibilityStatus.UNKNOWN,
                 unknown_rationale=(
                     f"RESET missing initializer value for key '{key}' from source '{initializer_source.value}'"
@@ -2575,6 +2591,11 @@ class RestrictedDeterministicConstraintEvaluator:
         hop_idx: int,
         start_time: float,
         reset_session_keys: Dict[int, Dict[str, str]],
+        path_id: str,
+        hop_principal_keys: Dict[int, Dict[str, KeyStatus]],
+        hop_session_keys: Dict[int, Dict[str, KeyStatus]],
+        hop_config_keys: Dict[int, Dict[str, KeyStatus]],
+        hop_request_keys: Dict[int, Dict[str, KeyStatus]],
     ) -> Optional[PathEvaluationResult]:
         """Apply a SCOPE-level RESET for all registered keys in a scope."""
         # Get all registered keys for this scope
@@ -2585,7 +2606,7 @@ class RestrictedDeterministicConstraintEvaluator:
             if key not in provenance or not isinstance(provenance.get(key), str):
                 elapsed_ms = (time.perf_counter() - start_time) * 1000.0
                 return PathEvaluationResult(
-                    path_id=input_data.path_id if 'input_data' in dir(self) else "unknown",
+                    path_id=path_id,
                     status=FeasibilityStatus.UNKNOWN,
                     unknown_rationale=(
                         f"SCOPE-level RESET incomplete: missing initializer for key '{key}' "
@@ -2609,6 +2630,11 @@ class RestrictedDeterministicConstraintEvaluator:
                 hop_idx=hop_idx,
                 start_time=start_time,
                 reset_session_keys=reset_session_keys,
+                path_id=path_id,
+                hop_principal_keys=hop_principal_keys,
+                hop_session_keys=hop_session_keys,
+                hop_config_keys=hop_config_keys,
+                hop_request_keys=hop_request_keys,
             )
             if result:
                 return result  # Error from _apply_key_reset
@@ -2631,6 +2657,25 @@ def load_sidecar_context(sidecar_path: Union[str, Path]) -> PathEvaluationInput:
     for cv in context_vars_json:
         if cv.get("persistence_model") == "persistent_under_static_origin_assumption":
             scenario_assumptions["static_origin_assumption"] = True
+
+    caller_config_inputs_json = data.get("caller_config_inputs", {})
+    caller_config_inputs: Dict[int, HopCallerInputs] = {}
+    for hop_str, hop_data in caller_config_inputs_json.items():
+        hop_num = int(hop_str)
+        inputs = {}
+        for key, input_data in hop_data.get("inputs", {}).items():
+            status_str = input_data.get("status", "missing").lower()
+            try:
+                status_enum = ConfigInputStatus(status_str)
+            except ValueError:
+                status_enum = ConfigInputStatus.MISSING
+            inputs[key] = CallerConfigInput(
+                key=input_data.get("key", key),
+                status=status_enum,
+                value=input_data.get("value"),
+                validation_error=input_data.get("validation_error"),
+            )
+        caller_config_inputs[hop_num] = HopCallerInputs(hop=hop_num, inputs=inputs)
 
     hops: List[HopContextSpec] = []
     path_hops = data.get("path_under_evaluation", [])
@@ -2667,13 +2712,15 @@ def load_sidecar_context(sidecar_path: Union[str, Path]) -> PathEvaluationInput:
                 scope_enum = ContextScope(scope_str)
             except ValueError:
                 scope_enum = ContextScope.UNKNOWN
+            # Extract attributes dict (may contain reset_metadata)
+            attributes = pc.get("attributes", {})
             produced_mods.append(
                 ProducedStateModification(
                     key=pc.get("key", ""),
                     operation=pc.get("operation", "SET"),
                     value=pc.get("value", ""),
                     scope=scope_enum,
-                    attributes={k: v for k, v in pc.items() if k not in ("key", "operation", "value", "scope")},
+                    attributes=attributes,
                     description=pc.get("description"),
                 )
             )
@@ -2686,6 +2733,7 @@ def load_sidecar_context(sidecar_path: Union[str, Path]) -> PathEvaluationInput:
                 dst_node_id=dst_id,
                 required_context=required_preds,
                 produced_context=produced_mods,
+                caller_config_inputs=caller_config_inputs.get(hop_num),
             )
         )
 
@@ -2707,6 +2755,7 @@ def load_sidecar_context(sidecar_path: Union[str, Path]) -> PathEvaluationInput:
         hops=hops,
         transition_constraints=transitions,
         scenario_assumptions=scenario_assumptions,
+        caller_config_inputs=caller_config_inputs,
     )
 
 

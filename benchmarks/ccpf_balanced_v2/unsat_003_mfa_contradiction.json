@@ -1,0 +1,52 @@
+{
+  "graph_id": "unsat_003_mfa_contradiction",
+  "category": "MFA Contradiction",
+  "expected_status": "UNSAT",
+  "rationale": "Bool constraint requires both true and false across hops",
+  "witness": null,
+  "contradiction_rationale": "Boolean identity contradiction on hop 2 for 'aws:MultiFactorAuthPresent': Active domain {True} clashes with required {False}",
+  "unknown_rationale": null,
+  "graph": {
+    "graph_id": "unsat_003",
+    "size_tier": "small",
+    "context_specifications": [
+      {
+        "hop": 1,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "aws:MultiFactorAuthPresent",
+            "operator": "Bool",
+            "values": [
+              "true"
+            ],
+            "scope": "session"
+          }
+        ],
+        "produced_context": []
+      },
+      {
+        "hop": 2,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "aws:MultiFactorAuthPresent",
+            "operator": "Bool",
+            "values": [
+              "false"
+            ],
+            "scope": "session"
+          }
+        ],
+        "produced_context": []
+      }
+    ],
+    "transitions": [],
+    "context_variables": [],
+    "paths": []
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "graph_id": "unsat_002_session_tag_contradiction",
+  "category": "Session Tag Conflict",
+  "expected_status": "UNSAT",
+  "rationale": "Session tag set to 'Sales' on hop 1, but hop 2 requires 'Engineering'",
+  "witness": null,
+  "contradiction_rationale": "Session string contradiction on hop 2 (session scope) for 'aws:SessionTag/Dept': Active value Sales clashes with required {'Engineering'}",
+  "unknown_rationale": null,
+  "graph": {
+    "graph_id": "unsat_002",
+    "size_tier": "small",
+    "context_specifications": [
+      {
+        "hop": 1,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [],
+        "produced_context": [
+          {
+            "key": "aws:SessionTag/Dept",
+            "operation": "SET",
+            "value": "Sales",
+            "scope": "session",
+            "attributes": {}
+          }
+        ]
+      },
+      {
+        "hop": 2,
+        "edge_type": "s3:PutObject",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "aws:SessionTag/Dept",
+            "operator": "StringEquals",
+            "values": [
+              "Engineering"
+            ],
+            "scope": "session"
+          }
+        ],
+        "produced_context": []
+      }
+    ],
+    "transitions": [],
+    "context_variables": [],
+    "paths": []
+  }
+}

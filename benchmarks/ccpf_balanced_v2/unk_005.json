@@ -1,0 +1,35 @@
+{
+  "graph_id": "unk_005",
+  "category": "Unsupported Operator",
+  "expected_status": "UNKNOWN",
+  "rationale": "StringLike with wildcard - not in Tier 2 safe fragment",
+  "witness": null,
+  "contradiction_rationale": null,
+  "unknown_rationale": "UNSUPPORTED_WILDCARD_PATTERN_IN_STRINGLIKE: ['Finance*']",
+  "graph": {
+    "graph_id": "unk_005",
+    "size_tier": "small",
+    "context_specifications": [
+      {
+        "hop": 1,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "aws:SessionTag/Dept",
+            "operator": "StringLike",
+            "values": [
+              "Finance*"
+            ],
+            "scope": "session"
+          }
+        ],
+        "produced_context": []
+      }
+    ],
+    "transitions": [],
+    "context_variables": [],
+    "paths": []
+  }
+}

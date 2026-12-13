@@ -1,0 +1,35 @@
+{
+  "graph_id": "unk_006",
+  "category": "Missing Caller Config",
+  "expected_status": "UNKNOWN",
+  "rationale": "ExternalId required but no caller config provided",
+  "witness": null,
+  "contradiction_rationale": null,
+  "unknown_rationale": "StringEquals on unconstrained key 'sts:ExternalId' on hop 1: Cannot verify equality on never-mentioned key",
+  "graph": {
+    "graph_id": "unk_006",
+    "size_tier": "small",
+    "context_specifications": [
+      {
+        "hop": 1,
+        "edge_type": "sts:AssumeRole",
+        "src_node_id": "src",
+        "dst_node_id": "dst",
+        "required_context": [
+          {
+            "key": "sts:ExternalId",
+            "operator": "StringEquals",
+            "values": [
+              "ext-123"
+            ],
+            "scope": "config"
+          }
+        ],
+        "produced_context": []
+      }
+    ],
+    "transitions": [],
+    "context_variables": [],
+    "paths": []
+  }
+}
