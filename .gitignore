@@ -128,7 +128,6 @@ activemq-data/
 *.sage.py
 
 # Environments
-.env
 .envrc
 .venv
 venv/
@@ -167,7 +166,6 @@ cython_debug/
 .abstra/
 
 # Visual Studio Code
-.vscode/
 
 # Ruff stuff:
 .ruff_cache/
@@ -255,7 +253,6 @@ coverage.xml
 
 # IDE
 .idea/
-.vscode/
 
 # OS
 .DS_Store
@@ -270,3 +267,5 @@ Thumbs.db
 *.tmp
 *.temp
 tempCodeRunnerFile.py
+config.bat
+node_modules
